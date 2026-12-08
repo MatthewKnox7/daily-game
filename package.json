@@ -1,0 +1,19 @@
+{
+  "name": "borderlines",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A daily geography grouping puzzle. Static site in site/, authoring tools in tools/.",
+  "type": "module",
+  "scripts": {
+    "check": "node tools/check.mjs --check",
+    "build": "node tools/check.mjs",
+    "report": "node tools/check.mjs --report",
+    "serve": "python3 -m http.server 8000 -d site",
+    "icons": "node tools/icons.mjs",
+    "test": "node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0",
+    "world-countries": "^5.1.0"
+  }
+}

@@ -1,2 +1,192 @@
-# daily-game
-daily game tester
+# Borderlines
+
+A daily geography puzzle. Sixteen places (countries, capitals, rivers, islands, mountain ranges, seas) hide four groups of four. Find what links them before you make four mistakes.
+
+Everyone gets the same puzzle each day, and a new one starts at local midnight. It is a static site: no accounts, no tracking, no ads, and it works offline once loaded.
+
+## How to play
+
+- Select four tiles you think belong together, then press **Submit**.
+- A correct group is revealed with its theme. A wrong one costs a mistake. You have four.
+- **One away** means three of your four belong to the same group.
+- Many tiles look as if they fit two groups, but only one arrangement works.
+
+Each puzzle has one group at each of four levels, shown with a terrain colour, an icon and its name, so colour is never the only cue:
+
+| Level | Name | Difficulty |
+| --- | --- | --- |
+| 1 | Sea | The gentlest group |
+| 2 | Forest | A little harder |
+| 3 | Desert | Tricky |
+| 4 | Mountain | The trickiest group |
+
+Puzzles get a little harder from Monday to Sunday.
+
+**Example.** *African rivers*: Nile, Congo, Zambezi, Niger. The trap: Niger is also a landlocked country, and Congo is the name of two countries.
+
+Your results are kept in your browser (`localStorage`): played, win rate, current and best streak, and mistakes per solved puzzle. **Share result** sends a grid of coloured squares, one row per guess, with the puzzle number. On phones it opens the share sheet; elsewhere it copies to the clipboard.
+
+```
+Borderlines No. 3
+Solved with 1 mistake
+🟦🟦🟦🟩
+🟫🟫🟫🟫
+🟨🟨🟨🟨
+🟩🟩🟩🟩
+🟦🟦🟦🟦
+```
+
+## Run it locally
+
+The site is plain HTML, CSS and JavaScript modules in `site/`, with no build step. Modules need a web server (opening `index.html` as a file will not work):
+
+```bash
+python3 -m http.server 8000 -d site
+```
+
+Then open http://localhost:8000. Any static server will do, e.g. `npx serve site`.
+
+## Tests
+
+`tests/e2e.mjs` serves `site/` and plays the game in headless Chromium at 375×812, 320×568 and 1440×900, in light and dark mode. It covers:
+
+- a full win and a loss;
+- sharing (both the share sheet and the clipboard);
+- a reload part-way through;
+- keyboard-only play;
+- no sideways scrolling, no clipped tile labels, touch targets of at least 44px, and text contrast of at least 4.5:1.
+
+Screenshots are saved to `test-results/`.
+
+```bash
+npm install
+```
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm test
+```
+
+## Adding puzzles
+
+Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The checker builds `site/js/puzzles.js`, which is the only file the game reads. Never edit `site/js/puzzles.js` by hand.
+
+| File | What it holds |
+| --- | --- |
+| `tools/content/puzzles.mjs` | Every puzzle: four groups, each `[category id, four tiles]`, from Sea to Mountain. |
+| `tools/content/categories.mjs` | The category bank. Country categories are computed from `tools/data/countries.json`; the rest are member lists. Each has `members`, `maybe` (arguable, so never used beside that category) and `no` (checked non-members). |
+| `tools/content/tiles.mjs` | Every tile that appears, with what else it can be (river, island, region, city…). The checker refuses a tile with no entry, so each new tile is looked at once. |
+| `tools/content/decisions.mjs` | Hand-checked answers to the checker's questions, e.g. "is Corsica a region of Italy?" (no). New answers go at the top of the `MORE` list. |
+
+### Steps
+
+1. **Add the puzzle** to the end of `tools/content/puzzles.mjs`. This is the first one:
+   ```js
+   { groups: [
+     ['rivers-africa', 'Nile', 'Zambezi', 'Limpopo', 'Niger'],
+     ['landlocked', 'Bolivia', 'Mongolia', 'Nepal', 'Chad'],
+     ['four-letter-capitals', 'Lima', 'Bern', 'Oslo', 'Doha'],
+     ['anagram-countries', 'Peru', 'Yemen', 'Spain', 'Oman'],
+   ] },
+   ```
+2. **Give any new tile** an entry in `tiles.mjs`, listing every other kind of place it could be.
+3. **Run the checker**:
+   ```bash
+   node tools/check.mjs --check
+   ```
+   It stops at anything it can't settle and says what to do. A typical message is: *undecided: does "Sicily" fit "Regions of Spain"?* Answer it in `decisions.mjs` or in the category itself.
+4. **Build** the site's puzzle file and the schedule:
+   ```bash
+   node tools/check.mjs
+   ```
+   Commit `site/js/puzzles.js` and `tools/schedule.md` along with your content changes. CI fails if they are out of date.
+
+### What the checker requires
+
+- Every tile clearly fits its own group.
+- No tile is arguable for any group in its puzzle. For example, Kosovo is never used beside a border category.
+- There is exactly one way to split the 16 tiles into the four groups.
+- A category used again repeats at most one tile from each earlier group, so a returning theme is a new puzzle.
+
+It also counts red herrings: tiles that really do fit a second group. Every puzzle should have at least two, and the checker warns when one doesn't. Herrings are safest when all the double-fitters for a pair of groups sit on the same side. For example, Mali and Burkina Faso both border Ivory Coast and lie on the Prime Meridian, so both go in the border group, and the Prime Meridian group gets tiles that fit only there.
+
+Other useful commands:
+
+```bash
+node tools/check.mjs --report
+```
+
+```bash
+node tools/check.mjs --questions
+```
+
+```bash
+node tools/suggest.mjs spec.json
+```
+
+- `--report` prints every puzzle with its traps.
+- `--questions` lists every pair still waiting for a hand-checked answer.
+- `suggest.mjs` takes a pool of candidate tiles for each of four categories and finds 16-tile selections with exactly one solution and the most red herrings. Its header explains the format.
+
+### The schedule
+
+Puzzle No. 1 is Monday 7 December 2026 (`EPOCH` in `tools/check.mjs`). The checker sorts puzzles into seven difficulty bands, from Monday to Sunday, and writes the order to `tools/schedule.md` for review. After the last puzzle the cycle starts again. Adding puzzles reshuffles days that haven't been played yet, so add them in whole weeks where you can.
+
+### Country data
+
+`tools/data/countries.json` (names, capitals, borders, landlocked status) is generated from the [world-countries](https://github.com/mledoze/countries) dataset, with hand-checked corrections listed in `tools/build-countries.mjs`. To rebuild it:
+
+```bash
+npm install && node tools/build-countries.mjs
+```
+
+## Deploy to GitHub Pages
+
+The workflow in `.github/workflows/pages.yml` runs the puzzle checker and the browser tests on every pull request. On every push to `main` it does the same, then publishes `site/`.
+
+1. On GitHub, open the repository and go to **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Merge to `main`, or run the workflow by hand from **Actions → Check and deploy → Run workflow**.
+4. When the *Deploy to GitHub Pages* job finishes, the game is live at **https://matthewknox7.github.io/daily-game/**. The link also appears on the job and in Settings → Pages.
+
+All paths in the site are relative, so it works under a sub-path like this with no configuration.
+
+## Project layout
+
+```
+site/                 the game (what gets published)
+  index.html
+  css/style.css
+  js/main.js          rendering, input, storage, sharing
+  js/logic.js         rules, daily seed, stats, share text (no DOM)
+  js/puzzles.js       generated by tools/check.mjs
+  sw.js               offline support (network first, cache fallback)
+  fonts/ icons/
+tools/
+  check.mjs           checker and scheduler
+  suggest.mjs         authoring helper
+  icons.mjs           renders the PNG icons from favicon.svg
+  build-countries.mjs rebuilds tools/data/countries.json
+  content/            puzzles, categories, tiles, decisions
+  schedule.md         generated: which puzzle runs on which day, with its traps
+tests/e2e.mjs         browser tests
+```
+
+## Accessibility
+
+- Works with mouse, touch or keyboard. Arrow keys move around the grid, Space or Enter selects, and every control is reachable with Tab.
+- Feedback ("One away", group revealed, mistakes left) is announced to screen readers through a polite live region.
+- Group levels are always named in words as well as shown in colour.
+- Respects `prefers-reduced-motion` and the system light or dark setting. Text meets WCAG AA contrast in both themes.
+- Laid out for screens from 320px wide upwards, with safe-area insets for notched phones. Zoom is never blocked.
+
+## Credits
+
+- **Country data:** [mledoze/countries](https://github.com/mledoze/countries) (the `world-countries` package), licensed under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Corrections and every other fact in the puzzles were checked by hand against standard references.
+- **Fonts**, both self-hosted under the SIL Open Font License 1.1 (licence files are in `site/fonts/`):
+  - [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) by the Braille Institute of America;
+  - [Source Serif 4](https://github.com/adobe-fonts/source-serif) by Adobe.
+- Icons are hand-drawn SVG.

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Borderlines: a daily geography puzzle</title>
+  <meta name="description" content="Sixteen places, four hidden groups. A new geography grouping puzzle every day.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f3eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Borderlines">
+  <meta property="og:description" content="Sixteen places, four hidden groups. A new geography puzzle every day.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#board">Skip to the puzzle</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <button class="icon-btn" id="help-btn" type="button" aria-label="How to play" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.85.85c0 1.7-2.45 2.2-2.45 3.85"/><circle class="dot" cx="12" cy="17.2" r="0.6"/></svg>
+      </button>
+      <div class="brand">
+        <h1 class="wordmark">Borderlines</h1>
+        <p class="edition" id="edition">Daily geography puzzle</p>
+      </div>
+      <button class="icon-btn" id="stats-btn" type="button" aria-label="Statistics" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V5M15 20v-9M20 20V8"/></svg>
+      </button>
+    </div>
+    <div class="boundary" aria-hidden="true"></div>
+  </header>
+
+  <main id="board" class="board" tabindex="-1">
+    <noscript><p class="noscript">Borderlines needs JavaScript to run.</p></noscript>
+
+    <div class="play">
+      <p class="lede" id="lede">Find four groups of four.</p>
+
+      <div class="status" role="status" aria-live="polite" aria-atomic="true">
+        <div class="toast" id="toast" hidden></div>
+      </div>
+
+      <section class="key key-mobile" id="solved" aria-label="Solved groups"></section>
+
+      <div class="grid" id="grid" role="group" aria-label="Tiles. Select four that belong together." aria-describedby="grid-hint"></div>
+      <p class="visually-hidden" id="grid-hint">Use the arrow keys to move between tiles and Space or Enter to select.</p>
+
+      <div class="tries" id="tries">
+        <span class="tries-label">Mistakes left</span>
+        <span class="scalebar" id="scalebar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="visually-hidden" id="tries-sr"></span>
+      </div>
+
+      <div class="controls" id="controls">
+        <button type="button" class="btn" id="shuffle-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5c2 0 3.2 1 4.3 2.7l1.4 2.2c1.1 1.8 2.3 2.8 4.3 2.8H20M4 17h3.5c1.3 0 2.2-.4 3-1.2M14 8.2c.8-.8 1.7-1.2 3-1.2H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></svg>
+          <span>Shuffle</span>
+        </button>
+        <button type="button" class="btn" id="clear-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+          <span>Deselect</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="submit-btn">Submit</button>
+      </div>
+
+      <section class="result" id="result" hidden aria-labelledby="result-title">
+        <h2 class="result-title" id="result-title" tabindex="-1"></h2>
+        <p class="result-sub" id="result-sub"></p>
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="share-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11v8.5h12V11"/></svg>
+            <span>Share result</span>
+          </button>
+          <button type="button" class="btn" id="result-stats-btn">See statistics</button>
+        </div>
+        <p class="countdown">Next puzzle in <time id="countdown">--:--:--</time></p>
+      </section>
+    </div>
+
+    <aside class="key key-desktop" id="legend" aria-label="Key"></aside>
+  </main>
+
+  <footer class="colophon">
+    <p>A new puzzle every day at midnight, your time. No tracking, no ads.</p>
+  </footer>
+
+  <dialog class="sheet" id="help-dialog" aria-labelledby="help-title">
+    <div class="sheet-inner">
+      <header class="sheet-head">
+        <h2 id="help-title" tabindex="-1" autofocus>How to play</h2>
+        <button class="icon-btn close-btn" type="button" aria-label="Close" data-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+        </button>
+      </header>
+      <p class="sheet-lede">Sixteen places hide four groups of four. Find what links them.</p>
+      <ul class="rules">
+        <li>Select four tiles you think belong together, then press <strong>Submit</strong>.</li>
+        <li>Get it right and the group&rsquo;s theme is revealed. You can make <strong>four mistakes</strong>.</li>
+        <li><strong>One away</strong> means three of your four belong to the same group.</li>
+        <li>Plenty of tiles look as if they fit two groups, but only one arrangement works.</li>
+      </ul>
+      <div class="example" aria-label="Example">
+        <p class="example-label">Example</p>
+        <div class="example-tiles" aria-hidden="true">
+          <span>Nile</span><span>Congo</span><span>Zambezi</span><span>Niger</span>
+        </div>
+        <div class="band band-1 example-band">
+          <span class="band-level"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sea"/></svg>Sea</span>
+          <span class="band-title">African rivers</span>
+          <span class="band-tiles">Nile, Congo, Zambezi, Niger</span>
+        </div>
+        <p class="example-note">The trap: Niger is also a landlocked country, and Congo is the name of two countries.</p>
+      </div>
+      <h3 class="sheet-sub">Four levels</h3>
+      <p class="sheet-small">Every puzzle has one group at each level, from the gentlest to the trickiest. Puzzles get a little harder from Monday to Sunday.</p>
+      <ul class="levels" id="levels-list"></ul>
+      <button type="button" class="btn btn-primary btn-wide" data-close>Play</button>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="stats-dialog" aria-labelledby="stats-title">
+    <div class="sheet-inner">
+      <header class="sheet-head">
+        <h2 id="stats-title" tabindex="-1" autofocus>Statistics</h2>
+        <button class="icon-btn close-btn" type="button" aria-label="Close" data-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+        </button>
+      </header>
+      <dl class="figures" id="figures"></dl>
+      <h3 class="sheet-sub" id="dist-title">Mistakes per solved puzzle</h3>
+      <ol class="dist" id="dist" aria-labelledby="dist-title"></ol>
+      <div class="stats-foot" id="stats-foot">
+        <p class="countdown">Next puzzle in <time id="countdown-2">--:--:--</time></p>
+        <button type="button" class="btn btn-primary" id="share-btn-2">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11v8.5h12V11"/></svg>
+          <span>Share result</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-sea" viewBox="0 0 24 24"><path d="M3 9c1.5 0 1.5-1.5 3-1.5S7.5 9 9 9s1.5-1.5 3-1.5S13.5 9 15 9s1.5-1.5 3-1.5S19.5 9 21 9M3 14c1.5 0 1.5-1.5 3-1.5s1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5M3 19c1.5 0 1.5-1.5 3-1.5s1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5"/></symbol>
+    <symbol id="i-forest" viewBox="0 0 24 24"><path d="M8 3 3.5 11h3L3 17h10l-3.5-6h3L8 3ZM8 17v4M16.5 6 13 12.5h2.2L12.5 17h8l-2.7-4.5H20L16.5 6ZM16.5 17v4"/></symbol>
+    <symbol id="i-desert" viewBox="0 0 24 24"><circle cx="17" cy="6.5" r="2.5"/><path d="M2.5 17c3-4 6.5-5.5 10-3.5 2.6 1.5 5 1.6 9 .3M2.5 21c4-2.2 8-2.4 12-.8 2.4 1 4.6 1 7-.2"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2.5 20 9 8l3.2 5.6L15 9l6.5 11h-19ZM7 12.2l2 1.6 2-1.3"/></symbol>
+  </svg>
+</body>
+</html>
