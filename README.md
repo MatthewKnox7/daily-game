@@ -10,6 +10,7 @@ Everyone gets the same puzzle each day, and a new one starts at local midnight. 
 - A correct group is revealed with its theme. A wrong one costs a mistake. You have four.
 - **One away** means three of your four belong to the same group.
 - Many tiles look as if they fit two groups, but only one arrangement works.
+- Stuck? **Hint** gives a nudge towards one group's theme without naming it. Each hint costs a mistake, and there are none on your last try.
 
 Each puzzle has one group at each of four difficulty levels. A solved group shows its level as a colour, a small four-bar meter and a word, so colour is never the only cue. The colours only say how hard a group is: they are never a clue to the theme.
 
@@ -26,12 +27,15 @@ Puzzles get a little harder from Monday to Sunday.
 
 **Archive.** Tap the date under the title to open a calendar of every puzzle so far, back to No. 1 on 1 December 2026. Solved days are inked in, unsolved ones hatched, and started ones marked with a dot. Pick a day to play it or look back at how you did. Archive games are saved separately and don't count towards your statistics or streak. An archive puzzle has its own address (for example `#7` for No. 7), so the browser's Back button works and an archive result shares a link to that day.
 
-Your results are kept in your browser (`localStorage`): played, win rate, current and best streak, and mistakes per solved puzzle. **Share result** sends a grid of coloured squares, one row per guess, with the puzzle number. On phones it opens the share sheet; elsewhere it copies to the clipboard.
+**Hints.** The Hint button opens a sheet with one hint per difficulty level. Taking one costs a mistake (so a game with a hint is never "Flawless", and counts with its mistakes in the statistics), and the hint stays on the board until that group is found. Hints are written in `tools/content/hints.mjs`, one per category, and the checker refuses any hint that shares a word with its group's title or names one of the puzzle's tiles.
+
+Your results are kept in your browser (`localStorage`): played, win rate, current and best streak, and mistakes per solved puzzle. **Share result** sends a grid of coloured squares, one row per guess, with the puzzle number. A hint shows as 💡 beside the colour of the group it was for, at the point it was taken. On phones it opens the share sheet; elsewhere it copies to the clipboard.
 
 ```
 Borderlines No. 3
-Solved with 1 mistake
+Solved with 1 mistake and 1 hint
 🟦🟦🟦🟩
+💡🟫
 🟫🟫🟫🟫
 🟨🟨🟨🟨
 🟩🟩🟩🟩
@@ -81,6 +85,7 @@ Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The ch
 | `tools/content/puzzles.mjs` | Every puzzle: four groups, each `[category id, four tiles]`, from Easy to Hardest. |
 | `tools/content/categories.mjs` | The category bank. Country categories are computed from `tools/data/countries.json`; the rest are member lists. Each has `members`, `maybe` (arguable, so never used beside that category) and `no` (checked non-members). |
 | `tools/content/tiles.mjs` | Every tile that appears, with what else it can be (river, island, region, city…). The checker refuses a tile with no entry, so each new tile is looked at once. |
+| `tools/content/hints.mjs` | One hint per category: a nudge towards the theme that must not give it away. Every `border-*` category shares one. |
 | `tools/content/decisions.mjs` | Hand-checked answers to the checker's questions, e.g. "is Corsica a region of Italy?" (no). New answers go at the top of the `MORE` list. |
 
 ### Steps
@@ -94,7 +99,7 @@ Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The ch
      ['anagram-countries', 'Peru', 'Yemen', 'Spain', 'Oman'],
    ] },
    ```
-2. **Give any new tile** an entry in `tiles.mjs`, listing every other kind of place it could be.
+2. **Give any new tile** an entry in `tiles.mjs`, listing every other kind of place it could be. A new category also needs a hint in `hints.mjs`.
 3. **Run the checker**:
    ```bash
    node tools/check.mjs --check
@@ -112,6 +117,7 @@ Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The ch
 - No tile is arguable for any group in its puzzle. For example, Kosovo is never used beside a border category.
 - There is exactly one way to split the 16 tiles into the four groups.
 - A category used again repeats at most one tile from each earlier group, so a returning theme is a new puzzle.
+- Every group has a hint that doesn't give it away: no word shared with the group's title (so "Canals" can't hint "canal") and none of the puzzle's tiles.
 
 It also counts red herrings: tiles that really do fit a second group. Every puzzle should have at least two, and the checker warns when one doesn't. Herrings are safest when all the double-fitters for a pair of groups sit on the same side. For example, Mali and Burkina Faso both border Ivory Coast and lie on the Prime Meridian, so both go in the border group, and the Prime Meridian group gets tiles that fit only there.
 

@@ -10,7 +10,8 @@
 //   2. no tile is arguable for any group in the puzzle;
 //   3. exactly ONE way exists to split the 16 tiles into the four categories;
 //   4. every tile/category pair the data can't settle has been decided by hand;
-//   5. a category used again repeats at most one tile from each earlier group.
+//   5. a category used again repeats at most one tile from each earlier group;
+//   6. every group has a hint that gives away neither its title nor any tile.
 // It also counts red herrings: tiles that genuinely fit another group too,
 // and decoys that look like they might (e.g. a river that isn't African).
 
@@ -20,6 +21,7 @@ import CATEGORIES from './content/categories.mjs';
 import READINGS from './content/tiles.mjs';
 import PUZZLES from './content/puzzles.mjs';
 import DECISIONS from './content/decisions.mjs';
+import HINTS from './content/hints.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const COUNTRIES = JSON.parse(readFileSync(new URL('tools/data/countries.json', ROOT), 'utf8'));
@@ -285,6 +287,36 @@ PUZZLES.forEach((p, i) => p.groups.forEach(([id, ...tiles]) => {
   seenGroups.get(id).push([i, tiles]);
 }));
 
+// Hints: present for every category in use, and never a giveaway.
+const HINT_STOP = new Set(['countries', 'country', 'capital', 'capitals', 'city', 'cities', 'their', 'they', 'them',
+  'that', 'with', 'share', 'named', 'after', 'also', 'more', 'than', 'through', 'along', 'made', 'which', 'what',
+  'place', 'places', 'every', 'each', 'there', 'from', 'into', 'once', 'part']);
+const stem = (w) => w.replace(/(ies)$/, 'y').replace(/(es|s)$/, '');
+const words = (s) => (s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().match(/[a-z]+/g) || [])
+  .filter((w) => w.length >= 4 && !HINT_STOP.has(w)).map(stem);
+const hintFor = (id) => HINTS[id] ?? (id.startsWith('border-') ? HINTS['border-*'] : undefined);
+const catById = new Map(CATEGORIES.map((c) => [c.id, c]));
+const missingHints = [...catUse.keys()].filter((id) => !hintFor(id));
+if (missingHints.length) {
+  failed++;
+  console.log(`
+✗ No hint in tools/content/hints.mjs for: ${missingHints.join(', ')}`);
+}
+PUZZLES.forEach((p, i) => p.groups.forEach(([id]) => {
+  const hint = hintFor(id);
+  if (!hint) return;
+  const title = catById.get(id)?.title || '';
+  const leaks = words(hint).filter((w) => words(title).includes(w));
+  const allTiles = p.groups.flatMap(([, ...ts]) => ts);
+  const said = allTiles.filter((t) => new RegExp(`(^|[^a-z])${norm(t).replace(/[^a-z0-9]/g, '')}([^a-z]|$)`)
+    .test(hint.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ')));
+  if (leaks.length || said.length) {
+    failed++;
+    console.log(`
+✗ Puzzle ${i + 1}: the hint for "${title}" gives too much away (${[...leaks, ...said].join(', ')})`);
+  }
+}));
+
 const overusedCats = [...catUse].filter(([, n]) => n > 3);
 const overusedTiles = [...tileUse].filter(([, n]) => n > 3);
 
@@ -346,13 +378,15 @@ if (lead) schedule.unshift(...schedule.splice(weeks * 7 - lead, lead));
 const clashes = schedule.filter((e, k) => k > 0 && clash(schedule[k - 1], e)).length;
 if (clashes) console.log(`Note: ${clashes} days share a category with the day before.`);
 
+// Each group: [title, level, tiles, hint, note?]
 const out = schedule.map(({ p, r }) => r.groups
   .map((g, gi) => ({ g, level: r.levels[gi] }))
   .sort((a, b) => a.level - b.level)
   .map(({ g, level }) => {
     const title = g.cat.title;
+    const hint = hintFor(g.cat.id);
     const note = (p.notes && p.notes[g.id]) || (g.cat.note ? g.cat.note(g.tiles) : undefined);
-    return note ? [title, level, g.tiles, note] : [title, level, g.tiles];
+    return note ? [title, level, g.tiles, hint, note] : [title, level, g.tiles, hint];
   }));
 
 const day = (n) => {
@@ -372,7 +406,7 @@ if (!args.has('--check')) {
     const date = day(k);
     const wd = new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
     lines.push(`## No. ${k + 1} · ${wd} ${date} · difficulty ${score.toFixed(1)}`);
-    out[k].forEach(([title, level, tiles, note]) => lines.push(`- L${level} **${title}**: ${tiles.join(', ')}${note ? ` (${note})` : ''}`));
+    out[k].forEach(([title, level, tiles, hint, note]) => lines.push(`- L${level} **${title}**: ${tiles.join(', ')}${note ? ` (${note})` : ''}. Hint: “${hint}”`));
     if (r.herrings.length) lines.push(`- Traps: ${r.herrings.join('; ')}`);
     if (r.decoys.length) lines.push(`- Decoys: ${r.decoys.join('; ')}`);
     lines.push('');

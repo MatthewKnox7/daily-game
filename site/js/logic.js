@@ -121,7 +121,8 @@ export function newGame(puzzle, day) {
     selected: [],
     solved: [],      // group indices, in the order they were found
     guesses: [],     // arrays of four tiles, in the order submitted
-    mistakes: 0,
+    mistakes: 0,     // wrong guesses plus hints taken
+    hints: [],       // { group, at }: the group hinted, and how many guesses had been made then
     status: 'playing', // 'playing' | 'won' | 'lost'
   };
 }
@@ -135,6 +136,9 @@ export function isValidGame(game, puzzle, day) {
   if (!game.order.every((t) => all.has(t))) return false;
   if (!game.selected.every((t) => game.order.includes(t))) return false;
   if (!game.solved.every((i) => Number.isInteger(i) && i >= 0 && i < 4)) return false;
+  // Games saved before hints existed have none.
+  if (game.hints !== undefined && !(Array.isArray(game.hints)
+    && game.hints.every((h) => h && Number.isInteger(h.group) && h.group >= 0 && h.group < 4 && Number.isInteger(h.at) && h.at >= 0))) return false;
   const placed = game.order.length + game.solved.length * 4;
   if (game.status === 'playing' && placed !== 16) return false;
   return ['playing', 'won', 'lost'].includes(game.status);
@@ -186,6 +190,37 @@ export function applyGuess(puzzle, game, tiles) {
   return { game: next, result };
 }
 
+/* ---------- Hints ---------- */
+
+/** Hints never cost the last try: one is allowed only while two or more mistakes are left. */
+export function hintsAllowed(game) {
+  return game.status === 'playing' && MAX_MISTAKES - game.mistakes >= 2;
+}
+
+/** Can the hint for this group be taken now? */
+export function canHint(game, group) {
+  const hints = game.hints || [];
+  return hintsAllowed(game) && !game.solved.includes(group) && !hints.some((h) => h.group === group);
+}
+
+/** Take a hint for a group. It costs one mistake. Returns the new game, or null if not allowed. */
+export function applyHint(game, group) {
+  if (!canHint(game, group)) return null;
+  const next = structuredClone(game);
+  next.hints = [...(game.hints || []), { group, at: game.guesses.length }];
+  next.mistakes += 1;
+  return next;
+}
+
+/** "no mistakes", "2 mistakes", "1 hint", "1 mistake and 2 hints": hints are counted apart from wrong guesses. */
+export function costPhrase(game) {
+  const h = (game.hints || []).length;
+  const m = game.mistakes - h;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  if (!h) return m ? plural(m, 'mistake') : 'no mistakes';
+  return m ? `${plural(m, 'mistake')} and ${plural(h, 'hint')}` : plural(h, 'hint');
+}
+
 /* ---------- Stats ---------- */
 
 export function emptyStats() {
@@ -231,10 +266,16 @@ export function recordResult(stats, game) {
 
 export function shareText(puzzle, game, url) {
   const groupOf = groupLookup(puzzle);
-  const rows = game.guesses.map((g) => g.map((t) => LEVELS[puzzle.groups[groupOf[t]].level - 1].square).join(''));
-  const m = game.mistakes;
-  const line = game.status === 'won'
-    ? (m === 0 ? 'Solved with no mistakes' : `Solved with ${m} mistake${m === 1 ? '' : 's'}`)
-    : 'Not solved this time';
+  const square = (gi) => LEVELS[puzzle.groups[gi].level - 1].square;
+  const hints = game.hints || [];
+  // A hint shows as a bulb beside the colour of the group it was for, where it was taken.
+  const hintRows = (at) => hints.filter((h) => h.at === at).map((h) => `\u{1F4A1}${square(h.group)}`);
+  const rows = [];
+  game.guesses.forEach((g, i) => {
+    rows.push(...hintRows(i));
+    rows.push(g.map((t) => square(groupOf[t])).join(''));
+  });
+  rows.push(...hintRows(game.guesses.length));
+  const line = game.status === 'won' ? `Solved with ${costPhrase(game)}` : 'Not solved this time';
   return [`Borderlines No. ${game.day}`, line, ...rows, url].filter(Boolean).join('\n');
 }

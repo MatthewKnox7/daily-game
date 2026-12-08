@@ -159,7 +159,7 @@ async function layoutChecks(page, label) {
 }
 
 async function contrastChecks(page, label) {
-  const pairs = await contrasts(page, '#grid .tile-label, .btn, .wordmark, .edition, .lede, .tries-label, .colophon p, .band-title, .band-tiles, .band-level, .slot-name, .slot-hint, .archive-label, .pill-btn, .text-btn, .result-more');
+  const pairs = await contrasts(page, '#grid .tile-label, .btn, .wordmark, .edition, .lede, .tries-label, .colophon p, .band-title, .band-tiles, .band-level, .slot-name, .slot-hint, .archive-label, .pill-btn, .text-btn, .result-more, .hint-btn, .hint-text, .hint-level, .hint-found, .hint-left');
   const bad = pairs.filter((p) => contrast(p.fg, p.bg) < 4.5).map((p) => `${p.text} ${contrast(p.fg, p.bg).toFixed(2)}`);
   check(bad.length === 0, `${label}: text contrast at least 4.5:1 (${bad.slice(0, 5).join('; ')})`);
 }
@@ -426,6 +426,68 @@ async function scenarioArchive(browser, opts) {
   await context.close();
 }
 
+async function scenarioHints(browser, opts) {
+  const { context, page, errors, name } = await newPage(browser, opts);
+  await step(`${name} hints`, async () => {
+    await dismissHelp(page);
+    const groups = await answer(page);
+    const hard = groups.findIndex((g) => g.level === 3);
+    const hint = await page.evaluate((i) => window.__borderlines.puzzle.groups[i].hint, hard);
+    check(typeof hint === 'string' && hint.length > 5, `${name}: every group has a hint`);
+
+    await page.locator('#hint-btn').click();
+    await page.waitForFunction(() => document.getElementById('hint-dialog').open);
+    check(await page.locator('#hint-list button[data-group]:not([disabled])').count() === 4, `${name}: four hints on offer`);
+    await page.locator(`#hint-list button[data-group="${hard}"]`).click();
+    check((await state(page)).mistakes === 1, `${name}: a hint costs a mistake`);
+    check((await page.locator('#hint-list .hint-text').textContent()) === hint, `${name}: the hint is shown in the sheet`);
+    check(/^3 mistakes left$/.test(await page.locator('#hint-left').textContent()), `${name}: the sheet says 3 mistakes left`);
+    check(await page.evaluate(() => document.activeElement.classList.contains('hint-text')), `${name}: focus moves to the hint`);
+    await page.waitForTimeout(500);
+    await contrastChecks(page, `${name} hint sheet`);
+    await page.screenshot({ path: `${OUT}${name}-sheet.png` });
+    await page.locator('#hint-dialog .btn-wide').click();
+    await closed(page, '#hint-dialog');
+
+    // The hint stays on the board: in the key's slot on desktop, above the grid on phones.
+    const onBoard = await page.$$eval('#hint-notes .hint-text, #legend .slot .hint-text', (els) => els.filter((e) => e.getClientRects().length).map((e) => e.textContent));
+    check(onBoard.length === 1 && onBoard[0].endsWith(hint), `${name}: the hint shows on the board (${onBoard.join(' | ')})`);
+    check(await page.locator('#tries-sr').textContent() === '3 of 4', `${name}: the scale bar drops to 3`);
+    await layoutChecks(page, `${name} with a hint`);
+    await contrastChecks(page, `${name} with a hint`);
+    await page.screenshot({ path: `${OUT}${name}-board.png`, fullPage: true });
+
+    // Two wrong guesses leave one try: no more hints.
+    const [a, b] = groups.filter((_, i) => i !== hard);
+    await guess(page, [a.tiles[0], a.tiles[1], b.tiles[0], b.tiles[1]]);
+    await guess(page, [a.tiles[2], a.tiles[3], b.tiles[2], b.tiles[3]]);
+    check((await state(page)).mistakes === 3, `${name}: three mistakes, one of them a hint`);
+    await page.reload();
+    await page.waitForFunction(() => window.__borderlines);
+    check((await state(page)).hints.length === 1, `${name}: hints survive a reload`);
+    await page.locator('#hint-btn').click();
+    await page.waitForFunction(() => document.getElementById('hint-dialog').open);
+    check(await page.locator('#hint-list button[data-group]:not([disabled])').count() === 0, `${name}: no hints on the last try`);
+    check(await page.locator('#hint-last').isVisible(), `${name}: the sheet says why`);
+    await page.keyboard.press('Escape');
+    await closed(page, '#hint-dialog');
+
+    // Solve it: the result and share text count the hint apart from the mistakes.
+    for (const g of groups) await guess(page, g.tiles);
+    check((await state(page)).status === 'won', `${name}: still solvable after a hint`);
+    check((await page.locator('#result-sub').textContent()) === 'All four groups, with 2 mistakes and 1 hint.', `${name}: result mentions the hint`);
+    await page.waitForFunction(() => document.getElementById('stats-dialog').open, null, { timeout: 5000 });
+    await page.locator('#share-btn-2').click();
+    await page.waitForTimeout(100);
+    const shared = await page.evaluate(async () => window.__shared || (await navigator.clipboard.readText().catch(() => '')));
+    const lines = shared.split('\n');
+    check(lines[1] === 'Solved with 2 mistakes and 1 hint', `${name}: share line counts the hint (${lines[1]})`);
+    check(lines[2] === '\u{1F4A1}\u{1F7E8}', `${name}: share grid starts with the hint, marked with its colour (${lines[2]})`);
+  });
+  check(errors.length === 0, `${name}: no console errors (${errors.join(' | ')})`);
+  await context.close();
+}
+
 /** Someone who played before the archive existed, when 8 December was No. 2. */
 async function scenarioMigration(browser, opts) {
   const { context, page, errors, name } = await newPage(browser, { ...opts, reducedMotion: 'reduce' });
@@ -483,6 +545,7 @@ for (const run of runs) {
   await scenarioLossAndReload(browser, { ...run, name: `${run.name}-loss` });
   if (!run.device) await scenarioKeyboard(browser, { ...run, name: `${run.name}-kbd` });
   await scenarioArchive(browser, { ...run, name: `${run.name}-archive` });
+  await scenarioHints(browser, { ...run, name: `${run.name}-hints` });
   if (run.name === 'desktop-light') await scenarioMigration(browser, { ...run, name: `${run.name}-migration` });
 }
 await browser.close();
