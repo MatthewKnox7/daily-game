@@ -99,5 +99,21 @@ add([], 'Orange', 'Snake', 'Main', 'Wear', 'Superior', 'Michigan', 'Ontario', 'A
   'Suriname', 'Malawi', 'Albert', 'Washington', 'Santiago', 'Constance', 'Moselle', 'Somme', 'Dordogne', 'Lot',
   'Hormuz', 'Messina', 'Hudson', 'Mackenzie', 'Colorado', 'Ob', 'Don', 'Murray', 'Davis', 'Niagara', 'Welland',
   'Aqaba', 'California', 'Alaska', 'Columbia', 'Tennessee', 'Delaware', 'Kingston', 'Ceylon', 'Zaire', 'Cook');
+add([], 'Honduras', 'Nicaragua', 'Costa Rica', 'Turkmenistan', 'Uzbekistan', 'Kyrgyzstan', 'North Korea', 'Asunción', 'Castries', 'Port Moresby', 'Yamoussoukro', 'Paramaribo', 'Tunis', 'Minsk', 'Seoul', 'Mekong', 'Brunei', 'Timor-Leste', 'Bangladesh', 'Narmada', 'Krishna', 'Kaveri', 'Liechtenstein', 'United Kingdom', 'Canada', 'United States');
+add(['river'], 'Belize', 'Kabul');
+add(['province'], 'Buenos Aires');
+add([], 'Volta', 'Okavango', 'Angola', 'Mozambique', 'Nigeria', 'Senegal', 'Tajikistan', 'Egypt', 'Libya', 'Syria', 'Iraq', 'Indiana', 'Pennsylvania', 'Mississippi', 'Missouri', 'Arkansas', 'British Columbia', 'Saskatchewan', 'Nova Scotia', 'Minneapolis', 'St Paul', 'Davenport', 'Dubuque', 'Maui', 'Oahu', 'Kauai', 'Molokai', 'Kos', 'Mykonos', 'Santorini', 'Lesbos', 'New Guinea', 'Usedom', 'Saint Martin');
+add(['gulf'], 'St Lawrence');
+add(['city'], 'Quebec');
+add(['province'], 'Tierra del Fuego');
+add([], 'Florida', 'Maine', 'Bosphorus', 'Korea', 'Lisbon', 'Prague', 'Warsaw', 'Balaton', 'Vänern', 'Alps', 'Vosges', 'Ardennes', 'Kampala', 'Lusaka', 'Kigali', 'Luanda', 'Canberra', 'Abuja', 'Islamabad', 'Karachi', 'Lagos', 'Almaty', 'Bombay', 'Madras', 'Peking', 'Calcutta');
+add(['city'], 'Genoa');
+add(['territory'], 'Gibraltar');
+add(['island'], 'Taiwan');
+add(['town'], 'Ohrid');
+add(['region'], 'Rio de Janeiro');
+add([], 'Kathmandu', 'Dhaka', 'Beijing', 'Kangchenjunga', 'Cho Oyu', 'Dhaulagiri', 'Manaslu', 'Paris', 'Manila', 'Tehran', 'Malé', 'Morocco', 'Mauritania', 'Basque Country', 'Castile', 'Dodoma', 'Asmara', 'Mogadishu', 'Eritrea', 'Sudan', 'DR Congo', 'South Sudan', 'Danube', 'Dnieper', 'Dniester', 'Southern Bug', 'Ulm', 'Linz', 'Passau', 'Novi Sad', 'Snowy', 'Derwent', 'Dominican Republic', 'South Korea', 'Stockholm', 'Copenhagen', 'Helsinki', 'Bellingshausen', 'Cabot', 'La Pérouse', 'Nassau', 'Roseau');
+add(['city'], 'Valencia');
+add(['island'], 'Tsushima');
 
 export default T;

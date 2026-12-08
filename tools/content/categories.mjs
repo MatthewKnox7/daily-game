@@ -109,6 +109,7 @@ export default [
   {
     id: 'arctic-circle', title: 'Reach inside the Arctic Circle', kind: 'country', level: 3,
     test: inList('USA', 'CAN', 'DNK', 'ISL', 'NOR', 'SWE', 'FIN', 'RUS'),
+    maybeIso: ['DNK'], // only through Greenland
     types: ['territory'],
     members: ['Greenland', 'Svalbard'],
     no: { 'Faroe Islands': 'south of the Arctic Circle' },
@@ -243,7 +244,7 @@ export default [
     test: tileIn(['Bratislava', 'Budapest', 'Moscow', 'Athens', 'Muscat', 'Rabat', 'Ashgabat', 'Bucharest', 'Khartoum', 'Santiago', 'Santo Domingo', 'Antananarivo', 'Paramaribo', 'Nassau', 'Basseterre']),
     // fish, toms and pens: technically animals, too obscure to rely on either way
     maybeIso: ['NZL', 'STP', 'URY', 'TZA', 'PSE', 'KHM', 'DNK', 'CHE'],
-    note: (tiles) => tiles.map((t) => ({ Bratislava: 'BRATislava', Budapest: 'budAPEst', Moscow: 'mosCOW', Athens: 'atHENs', Muscat: 'musCAT', Rabat: 'raBAT', Ashgabat: 'ashgaBAT', Bucharest: 'bucHAREst', Khartoum: 'kHARToum', Santiago: 'sANTiago', 'Santo Domingo': 'sANTo Domingo', Antananarivo: 'ANTananarivo', Paramaribo: 'paRAMaribo', Nassau: 'nASSau', Basseterre: 'BASSeterre' }[t] || t)).join(', '),
+    note: (tiles) => tiles.map((t) => ({ Bratislava: 'bRATislava', Budapest: 'budAPEst', Moscow: 'mosCOW', Athens: 'atHENs', Muscat: 'musCAT', Rabat: 'raBAT', Ashgabat: 'ashgaBAT', Bucharest: 'bucHAREst', Khartoum: 'kHARToum', Santiago: 'sANTiago', 'Santo Domingo': 'sANTo Domingo', Antananarivo: 'ANTananarivo', Paramaribo: 'paRAMaribo', Nassau: 'nASSau', Basseterre: 'BASSeterre' }[t] || t)).join(', '),
   },
   {
     id: 'nordic-capitals', title: 'Nordic capitals', kind: 'capital', level: 1,
@@ -479,7 +480,9 @@ export default [
       'Zante', 'Kefalonia', 'Ithaca', 'Samos', 'Chios', 'Patmos', 'Skiathos', 'Hydra', 'Delos', 'Milos', 'Ios',
       'Aegina', 'Euboea', 'Lemnos', 'Thassos', 'Symi', 'Karpathos', 'Kythira', 'Andros', 'Tinos', 'Syros', 'Sifnos',
       'Amorgos', 'Kalymnos', 'Leros', 'Ikaria', 'Skopelos', 'Skyros', 'Lefkada', 'Paxos', 'Spetses', 'Poros',
-      'Salamis', 'Thera'],
+      'Salamis', 'Thera', 'Alonissos', 'Kastellorizo', 'Folegandros', 'Antiparos', 'Serifos', 'Kimolos', 'Astypalaia',
+      'Nisyros', 'Tilos', 'Halki', 'Kasos', 'Samothrace', 'Psara', 'Ithaki', 'Cephalonia', 'Mytilene', 'Kerkyra'],
+    closed: true, // a list this long covers any Greek island a puzzle would use
     no: {},
   },
   {
@@ -523,14 +526,21 @@ export default [
   {
     id: 'italian-islands', title: 'Italian islands', kind: 'set', level: 1, types: ['island'],
     members: ['Sicily', 'Sardinia', 'Elba', 'Capri', 'Ischia', 'Lampedusa', 'Stromboli', 'Lipari', 'Vulcano',
-      'Procida', 'Giglio', 'Pantelleria', 'Salina', 'Murano', 'Burano', 'Lido', 'Panarea', 'Ustica', 'Favignana'],
+      'Procida', 'Giglio', 'Pantelleria', 'Salina', 'Murano', 'Burano', 'Lido', 'Panarea', 'Ustica', 'Favignana',
+      'Ponza', 'Montecristo', 'Pianosa', 'Capraia', 'Filicudi', 'Alicudi', 'Levanzo', 'Marettimo', 'Linosa', 'Asinara',
+      'Giudecca', 'Torcello', 'Ventotene', 'Lampione', 'Maddalena', 'Caprera', 'San Pietro', 'Isola Bella', 'Tremiti'],
+    closed: true,
     no: {},
   },
   {
     id: 'scottish-islands', title: 'Scottish islands', kind: 'set', level: 1, types: ['island'],
     members: ['Skye', 'Mull', 'Islay', 'Arran', 'Lewis', 'Harris', 'Jura', 'Iona', 'Tiree', 'Coll', 'Barra', 'Bute',
       'Rum', 'Eigg', 'Muck', 'Canna', 'Unst', 'Yell', 'Hoy', 'Staffa', 'Colonsay', 'Gigha', 'Raasay', 'Lismore',
-      'Ulva', 'Fetlar', 'Foula', 'Fair Isle', 'St Kilda', 'Benbecula', 'Orkney', 'Shetland', 'Uist'],
+      'Ulva', 'Fetlar', 'Foula', 'Fair Isle', 'St Kilda', 'Benbecula', 'Orkney', 'Shetland', 'Uist', 'Eriskay',
+      'Vatersay', 'Berneray', 'Scalpay', 'Rousay', 'Sanday', 'Westray', 'Stronsay', 'Bressay', 'Whalsay', 'Ailsa Craig',
+      'Cumbrae', 'Kerrera', 'Seil', 'Soay', 'Handa', 'Inchcolm', 'Isle of May', 'Bass Rock', 'Stroma', 'Shapinsay',
+      'Hirta', 'Mingulay', 'Luing', 'Easdale', 'Lunga', 'Taransay', 'Rona', 'Mainland', 'North Uist', 'South Uist'],
+    closed: true,
     no: {},
   },
   {
@@ -592,7 +602,11 @@ export default [
     id: 'andean-peaks', title: 'Andean peaks', kind: 'set', level: 2, types: ['mountain'],
     members: ['Aconcagua', 'Chimborazo', 'Cotopaxi', 'Huascarán', 'Ojos del Salado', 'Illimani', 'Fitz Roy',
       'Tupungato', 'Sajama', 'Llullaillaco', 'Yerupajá', 'Alpamayo', 'El Misti', 'Licancabur', 'Cayambe',
-      'Antisana', 'Tungurahua', 'Pichincha', 'Nevado del Ruiz', 'Cerro Torre', 'Huayna Potosí', 'Pico Bolívar'],
+      'Antisana', 'Tungurahua', 'Pichincha', 'Nevado del Ruiz', 'Cerro Torre', 'Huayna Potosí', 'Pico Bolívar',
+      'Ampato', 'Coropuna', 'Parinacota', 'Ausangate', 'Salcantay', 'Chachani', 'Lanín', 'Osorno', 'Villarrica',
+      'Tolima', 'Sangay', 'Monte Pissis', 'Mercedario', 'Incahuasi', 'Marmolejo', 'Ubinas', 'Sabancaya', 'Misti',
+      'Pico Cristóbal Colón', 'Huandoy', 'Siula Grande', 'Bonete', 'Socompa', 'Lascar', 'Guallatiri', 'Tronador'],
+    closed: true,
     no: {},
   },
   {
@@ -613,8 +627,7 @@ export default [
   {
     id: 'peaks-people', title: 'Peaks named after people', kind: 'set', level: 3, types: ['mountain'],
     members: ['Everest', 'Kosciuszko', 'Vinson', 'Rainier', 'Whitney', 'Logan', 'Elbert', 'Cook', 'Stanley',
-      'Fitz Roy', 'Hood', 'Baker', 'Wilhelm', 'Carstensz', 'Pico Bolívar', 'St Helens', 'Mount St Helens', 'McKinley',
-      'Kinabalu'],
+      'Fitz Roy', 'Hood', 'Baker', 'Wilhelm', 'Carstensz', 'Pico Bolívar', 'St Helens', 'Mount St Helens', 'McKinley'],
     // named after a local ruler, or a legendary king, depending on the story
     maybe: ['Kazbek', 'Ararat'],
     no: { Elbrus: 'from the Iranian Alborz', Teide: 'from the Guanche Echeyde', Taranaki: 'Māori', Olympus: 'myth, not a person', Snowdon: 'snow hill', 'Ben Nevis': 'from the River Nevis', Denali: 'Koyukon for the high one' },
@@ -944,7 +957,7 @@ export default [
       'Christiania', 'Rangoon', 'Dacca', 'Bytown', 'Pressburg', 'Smyrna', 'Angora', 'New Amsterdam', 'York',
       'Lourenço Marques', 'Tsaritsyn', 'Sverdlovsk', 'Frunze', 'Alma-Ata', 'Akmola', 'Nur-Sultan', 'Bathurst',
       'Usumbura', 'Fort-Lamy', 'Yedo', 'Tenochtitlan', 'Pile o’ Bones'],
-    maybe: ['Kiev', 'Ceylon', 'Formosa', 'Burma', 'Siam', 'Persia'],
+    maybe: ['Kiev'], // an older spelling of a current name
     no: {},
   },
   {
@@ -1161,7 +1174,11 @@ export default [
     id: 'african-peaks', title: 'African mountains', kind: 'set', level: 2, types: ['mountain'],
     members: ['Kilimanjaro', 'Kenya', 'Stanley', 'Meru', 'Elgon', 'Cameroon', 'Toubkal', 'Ras Dashen', 'Mulanje',
       'Margherita', 'Emi Koussi', 'Karisimbi', 'Nyiragongo', 'Speke', 'Thabana Ntlenyana', 'Kinangop', 'Table Mountain',
-      'Fogo', 'Mount Kenya', 'Simien', 'Kilimanjaro'],
+      'Fogo', 'Mount Kenya', 'Simien', 'Nyamuragira', 'Mikeno', 'Muhavura', 'Ol Doinyo Lengai', 'Longonot', 'Kibo',
+      'Mawenzi', 'Sapitwa', 'Inyangani', 'Mafadi', 'Jebel Marra', 'Tahat', 'Pico Basilé', 'Imatong', 'Kinyeti', 'Moco',
+      'Brandberg', 'Hanang', 'Satima', 'Emin', 'Gessi', 'Luigi di Savoia', 'Tullu Dimtu', 'Champagne Castle',
+      'Ayachi', 'Mgoun', 'Kilimanjaro'],
+    closed: true,
     maybe: ['Teide', 'Baker'], // the Canaries are Spanish; two Mount Bakers
     no: {},
   },

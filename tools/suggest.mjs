@@ -12,10 +12,18 @@ import PUZZLES from './content/puzzles.mjs';
 
 const spec = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const top = Number(process.argv[3] || 5);
+const LIMIT = Number(process.env.LIMIT || 4); // most uses a tile may have, counting this one
 const cats = spec.map(([id]) => { const c = CAT.get(id); if (!c) throw new Error(`unknown category ${id}`); return c; });
 
 const used = new Map();
-for (const p of PUZZLES) for (const [, ...ts] of p.groups) for (const t of ts) used.set(t, (used.get(t) || 0) + 1);
+const earlier = new Map(); // category id -> tile lists already used with it
+for (const p of PUZZLES) for (const [id, ...ts] of p.groups) {
+  for (const t of ts) used.set(t, (used.get(t) || 0) + 1);
+  if (!earlier.has(id)) earlier.set(id, []);
+  earlier.get(id).push(ts);
+}
+// A group may repeat at most one tile from an earlier group of the same category.
+const fresh = (gi, g) => (earlier.get(cats[gi].id) || []).every((ts) => g.filter((t) => ts.includes(t)).length <= 1);
 
 const pool = [...new Set(spec.flatMap(([, ...ts]) => ts))];
 const row = new Map();
@@ -38,7 +46,7 @@ const combos = (arr, k) => {
   (function go(s, acc) { if (acc.length === k) { out.push(acc.slice()); return; } for (let i = s; i < arr.length; i++) { acc.push(arr[i]); go(i + 1, acc); acc.pop(); } })(0, []);
   return out;
 };
-const C = pools.map((p) => combos(p, 4));
+const C = pools.map((p, gi) => combos(p, 4).filter((g) => fresh(gi, g) && g.every((t) => (used.get(t) || 0) < LIMIT)));
 const results = [];
 for (const a of C[0]) for (const b of C[1]) for (const c of C[2]) for (const d of C[3]) {
   const groups = [a, b, c, d];

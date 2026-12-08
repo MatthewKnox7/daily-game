@@ -40,6 +40,14 @@ for (const c of Object.values(COUNTRIES)) {
   for (const a of c.capitalAlt) push(capitalByName, a, { iso: c.iso, alt: true });
 }
 
+// A repeated key in decisions.mjs would silently drop the earlier entry.
+{
+  const src = readFileSync(new URL('tools/content/decisions.mjs', ROOT), 'utf8');
+  const keys = [...src.matchAll(/^  '([a-z0-9-]+)':/gm)].map((m) => m[1]);
+  const dup = keys.filter((k, i) => keys.indexOf(k) !== i);
+  if (dup.length) throw new Error(`decisions.mjs: repeated keys ${dup.join(', ')}`);
+}
+
 // Hand decisions recorded in decisions.mjs: tiles reviewed and found not to fit (no)
 // or to fit only arguably (maybe).
 for (const c of CATEGORIES) {

@@ -82,7 +82,9 @@
  "ARE": {
   "iso": "ARE",
   "name": "United Arab Emirates",
-  "aliases": [],
+  "aliases": [
+   "UAE"
+  ],
   "capital": "Abu Dhabi",
   "capitalAliases": [],
   "capitalAlt": [],

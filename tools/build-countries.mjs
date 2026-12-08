@@ -32,7 +32,7 @@ const ALIASES = {
   USA: ['USA', 'America'], NLD: ['Holland'], VAT: ['Vatican', 'Holy See'], LKA: ['Ceylon'],
   THA: ['Siam'], IRN: ['Persia'], BHS: ['The Bahamas'], GMB: ['The Gambia'], KOR: ['Korea'],
   PRK: ['Korea'], FSM: ['Federated States of Micronesia'], STP: ['São Tomé', 'Sao Tome'],
-  SMR: ['San Marino'], DOM: ['Dominican Republic'],
+  SMR: ['San Marino'], DOM: ['Dominican Republic'], ARE: ['UAE'],
 };
 
 // Capital cities as a tile would show them. `alt` lists second or disputed capitals:
