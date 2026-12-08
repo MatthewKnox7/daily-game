@@ -206,7 +206,7 @@ function renderResult() {
     els.resultSub.textContent = m === 0 ? 'All four groups, no mistakes.' : `All four groups, with ${m} mistake${m === 1 ? '' : 's'}.`;
   } else {
     els.resultTitle.textContent = 'Out of tries';
-    els.resultSub.textContent = `You found ${game.solved.length} of 4 groups. The rest are shown above.`;
+    els.resultSub.textContent = `You found ${game.solved.length} of 4 groups. The ones you missed are marked “not found”.`;
   }
 }
 

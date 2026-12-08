@@ -112,6 +112,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* The hidden attribute always wins over a component's own display value. */
+[hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
@@ -288,7 +290,11 @@ svg { display: block; }
   color: var(--on-ink);
   font-weight: 700;
   font-size: 0.95rem;
-  white-space: nowrap;
+  /* Short messages stay on one line; long group titles wrap inside the screen. */
+  width: max-content;
+  max-width: min(30rem, calc(100vw - 32px));
+  text-align: center;
+  text-wrap: balance;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   animation: toast-in 180ms var(--ease);
 }
@@ -632,6 +638,7 @@ svg { display: block; }
   font-family: var(--serif);
   font-weight: 600;
   font-size: 1.55rem;
+  outline: none; /* focused on open so reading starts at the top; not interactive */
 }
 .sheet-lede { margin: 0 0 10px; font-size: 1.05rem; }
 .sheet-sub {
@@ -705,7 +712,8 @@ svg { display: block; }
   margin: 12px 0 4px;
   text-align: center;
 }
-.figures div { display: flex; flex-direction: column-reverse; }
+/* Number above label; numbers stay level even when a label wraps. */
+.figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .figures dt { font-size: 0.8125rem; color: var(--ink-2); line-height: 1.2; }
 .figures dd {
   margin: 0;
