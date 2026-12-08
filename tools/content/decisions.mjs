@@ -99,6 +99,9 @@ const D = {
 
 // Later answers, merged into the table above (a category may appear more than once here).
 const MORE = [
+  ['cheeses', { no: ['Apennines', 'Balkans', 'Dolomites', 'Massif Central', 'Dublin', 'Prague', 'Budapest', 'Stockholm'] }],
+  ['drinks', { no: ['Apennines', 'Balkans', 'Dolomites', 'Massif Central', 'Dublin', 'Prague', 'Budapest', 'Stockholm'] }],
+  ['cattle-breeds', { no: ['Dublin', 'Prague', 'Budapest', 'Stockholm'] }],
   ['volcanoes', { no: ['Cebu', 'Palawan', 'Mindanao', 'Luzon', 'Sumatra', 'Java', 'Bali', 'Lombok', 'Fiji', 'Nauru', 'Micronesia', 'Papua New Guinea'] }], // islands with volcanoes on them, not volcanoes
   ['rivers-uk', { no: ['Brisbane'] }],
   ['thames-places', { no: ['Brisbane'] }],

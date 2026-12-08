@@ -13,13 +13,15 @@
 //   5. a category used again repeats at most one tile from each earlier group;
 //   6. every group has a hint that gives away neither its title nor any tile;
 //   7. at most two specialist tiles (see tiles.mjs), one per group, only in Hard and Hardest;
-//   8. every tile has a line in facts.mjs (or a country or capital line made from the data).
+//   8. every tile has a line in facts.mjs (or a country or capital line made from the data);
+//   9. from No. 9 on, the Easy group comes from EASY in categories.mjs, using only its famous members;
+//  10. from No. 9 on, at most two tiles that truly fit a second group (one on Mondays).
 // It also counts red herrings: tiles that genuinely fit another group too,
 // and decoys that look like they might (e.g. a river that isn't African).
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import CATEGORIES from './content/categories.mjs';
+import CATEGORIES, { EASY } from './content/categories.mjs';
 import READINGS, { SPECIALIST } from './content/tiles.mjs';
 import PUZZLES from './content/puzzles.mjs';
 import DECISIONS from './content/decisions.mjs';
@@ -234,7 +236,6 @@ function checkPuzzle(p, index) {
       errors.push(`  e.g. ${desc}`);
     }
   }
-  if (herrings.length + decoys.length < 2) warnings.push(`only ${herrings.length + decoys.length} red herrings`);
   return { errors, warnings, herrings, decoys, groups, levels };
 }
 
@@ -346,6 +347,37 @@ const overusedTiles = [...tileUse].filter(([, n]) => n > 3);
 
 const herringTotal = results.reduce((n, r) => n + (r.herrings?.length || 0), 0);
 const decoyTotal = results.reduce((n, r) => n + (r.decoys?.length || 0), 0);
+// Easier puzzles from No. 9: a plainly easy Easy group, and few traps.
+const EASIER_FROM = 9; // earlier days had already been published
+{
+  const ease = [];
+  for (const [id, ts] of Object.entries(EASY)) {
+    const c = catById.get(id);
+    if (!c) { ease.push(`✗ EASY names an unknown category ${id}`); continue; }
+    const wrong = ts.filter((t) => member(c, t) !== 1);
+    if (wrong.length) ease.push(`✗ EASY lists ${wrong.join(', ')} under ${id}, which they don't fit`);
+  }
+  PUZZLES.forEach((p, pi) => {
+    const r = results[pi];
+    if (!r.levels) return;
+    const k = CALENDAR.indexOf(pi);
+    const dayNo = k < 0 ? Infinity : k + 1;
+    if (dayNo < EASIER_FROM) return;
+    const [id, ...tiles] = p.groups[r.levels.indexOf(1)];
+    if (!EASY[id]) ease.push(`✗ Puzzle ${pi + 1}: its Easy group "${catById.get(id).title}" isn't in EASY (categories.mjs)`);
+    else {
+      const odd = tiles.filter((t) => !EASY[id].includes(t));
+      if (odd.length) ease.push(`✗ Puzzle ${pi + 1}: ${odd.join(', ')} not famous enough for its Easy group (EASY in categories.mjs)`);
+    }
+    const monday = (dayNo - 1) % 7 === 6; // No. 1 was a Tuesday
+    const cap = monday ? 1 : 2;
+    const traps = new Set(r.herrings.map((h) => h.split(' also fits ')[0]));
+    if (traps.size > cap) ease.push(`✗ Puzzle ${pi + 1}: ${traps.size} tiles fit two groups (${[...traps].join(', ')}); at most ${cap}${monday ? ' on a Monday' : ''}`);
+  });
+  failed += ease.length;
+  if (ease.length) console.log('\n' + ease.join('\n'));
+}
+
 // Facts: one line per tile, for "About these places" once a puzzle is over.
 const PLACE = {
   'Southern Asia': 'South Asia', 'Middle Africa': 'Central Africa', 'Southeast Europe': 'south-east Europe',
@@ -403,7 +435,8 @@ function factFor(tile, cat) {
       if (new RegExp(`^${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}( is | was |, )`).test(line)) bad.push(`${t}: repeats its own name (it's shown beside the line)`);
     }
   }));
-  for (const k of Object.keys(FACTS)) if (!PUZZLES.some((p) => p.groups.some(([, ...ts]) => ts.includes(k)))) bad.push(`${k}: not in any puzzle`);
+  const spare = Object.keys(FACTS).filter((k) => !PUZZLES.some((p) => p.groups.some(([, ...ts]) => ts.includes(k))));
+  if (spare.length) console.log(`Note: facts.mjs has lines for ${spare.length} tiles not in any puzzle (kept for later).`);
   if (missing.size) {
     failed++;
     console.log(`\n✗ No line in tools/content/facts.mjs for ${missing.size} tiles:`);
@@ -414,8 +447,6 @@ function factFor(tile, cat) {
 
 console.log(`\n${PUZZLES.length} puzzles, ${failed} failing. ${CATEGORIES.length} categories, ${catUse.size} used. ${tileUse.size} distinct tiles.`);
 console.log(`Red herrings: ${herringTotal} tiles that truly fit a second group, ${decoyTotal} look-alike decoys.`);
-const lowTrap = results.filter((r) => !r.errors.length && r.warnings.some((w) => w.includes('red herrings'))).length;
-if (lowTrap) console.log(`Warning: ${lowTrap} puzzles have fewer than 2 red herrings.`);
 if (overusedCats.length) console.log(`Warning: categories used more than 3 times: ${overusedCats.map(([k, n]) => `${k}×${n}`).join(', ')}`);
 if (overusedTiles.length) console.log(`Note: tiles used more than 3 times: ${overusedTiles.map(([k, n]) => `${k}×${n}`).join(', ')}`);
 
