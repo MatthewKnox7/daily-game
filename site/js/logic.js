@@ -30,6 +30,26 @@ export function dateForDay(epochISO, day) {
   return new Date(ey, em - 1, ed + day - 1);
 }
 
+/**
+ * How many puzzle numbers saved data moves by when the epoch changes from
+ * `fromEpoch` to `toEpoch`: positive when the new epoch is earlier.
+ */
+export function epochShift(fromEpoch, toEpoch) {
+  const stamp = (iso) => { const [y, m, d] = iso.split('-').map(Number); return dayStamp(y, m - 1, d); };
+  return Math.round(stamp(fromEpoch) - stamp(toEpoch));
+}
+
+/** Renumber saved games (keyed by day) and stats by `shift` days. */
+export function shiftSaved(games, stats, shift) {
+  const moved = {};
+  for (const g of Object.values(games || {})) {
+    if (g && Number.isInteger(g.day) && g.day + shift >= 1) moved[g.day + shift] = { ...g, day: g.day + shift };
+  }
+  const s = stats ? { ...stats } : stats;
+  if (s) for (const k of ['lastDay', 'lastWinDay']) if (s[k] > 0) s[k] += shift;
+  return { games: moved, stats: s };
+}
+
 export function msUntilMidnight(now = new Date()) {
   const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   return next - now;
@@ -118,6 +138,13 @@ export function isValidGame(game, puzzle, day) {
   const placed = game.order.length + game.solved.length * 4;
   if (game.status === 'playing' && placed !== 16) return false;
   return ['playing', 'won', 'lost'].includes(game.status);
+}
+
+/** Where a saved game stands, for the archive: 'won', 'lost', 'started' or 'new'. */
+export function progressOf(game) {
+  if (!game) return 'new';
+  if (game.status === 'won' || game.status === 'lost') return game.status;
+  return game.guesses && game.guesses.length ? 'started' : 'new';
 }
 
 const keyOf = (tiles) => tiles.slice().sort().join('|');

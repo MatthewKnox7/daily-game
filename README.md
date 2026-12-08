@@ -24,6 +24,8 @@ Puzzles get a little harder from Monday to Sunday.
 
 **Example.** *African rivers*: Nile, Congo, Zambezi, Niger. The trap: Niger is also a landlocked country, and Congo is the name of two countries.
 
+**Archive.** Tap the date under the title to open a calendar of every puzzle so far, back to No. 1 on 1 December 2026. Solved days are inked in, unsolved ones hatched, and started ones marked with a dot. Pick a day to play it or look back at how you did. Archive games are saved separately and don't count towards your statistics or streak. An archive puzzle has its own address (for example `#7` for No. 7), so the browser's Back button works and an archive result shares a link to that day.
+
 Your results are kept in your browser (`localStorage`): played, win rate, current and best streak, and mistakes per solved puzzle. **Share result** sends a grid of coloured squares, one row per guess, with the puzzle number. On phones it opens the share sheet; elsewhere it copies to the clipboard.
 
 ```
@@ -133,7 +135,9 @@ node tools/suggest.mjs spec.json
 
 ### The schedule
 
-Puzzle No. 1 is Monday 7 December 2026 (`EPOCH` in `tools/check.mjs`). The checker sorts puzzles into seven difficulty bands, from Monday to Sunday, and writes the order to `tools/schedule.md` for review. After the last puzzle the cycle starts again. Adding puzzles reshuffles days that haven't been played yet, so add them in whole weeks where you can.
+Puzzle No. 1 is Tuesday 1 December 2026 (`EPOCH` in `tools/check.mjs`). The checker sorts puzzles into seven difficulty bands, from Monday to Sunday, laid out from Monday 7 December (`FIRST_MONDAY`), and writes the order to `tools/schedule.md` for review. After the last puzzle the cycle starts again. Adding puzzles reshuffles days that haven't been played yet, so add them in whole weeks where you can.
+
+The game opened on 8 December with an archive back to 1 December. The six days before the first Monday borrow the Tuesday-to-Sunday puzzles of the final full week, so the weekly difficulty ramp still holds and every date from 7 December kept the puzzle it was first published with. Moving the start date renumbers every puzzle, so the game renumbers saved games and stats to match the first time it loads (`migrateStorage` in `site/js/main.js`).
 
 ### Country data
 

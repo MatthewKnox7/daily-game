@@ -32,7 +32,11 @@
       </button>
       <div class="brand">
         <h1 class="wordmark">Borderlines</h1>
-        <p class="edition" id="edition">Daily geography puzzle</p>
+        <!-- The date doubles as the way into the archive. -->
+        <button class="edition" id="edition-btn" type="button" aria-haspopup="dialog">
+          <span class="edition-text" id="edition">Daily geography puzzle</span>
+          <svg class="edition-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75l3-3"/></svg>
+        </button>
       </div>
       <button class="icon-btn" id="stats-btn" type="button" aria-label="Statistics" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V5M15 20v-9M20 20V8"/></svg>
@@ -45,6 +49,12 @@
     <noscript><p class="noscript">Borderlines needs JavaScript to run.</p></noscript>
 
     <div class="play">
+      <div class="archive-bar" id="archive-bar" hidden>
+        <p class="archive-label" id="archive-label" tabindex="-1">From the archive</p>
+        <button type="button" class="pill-btn" id="today-btn">Today&rsquo;s puzzle
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 3 7.5 6l-3 3"/></svg>
+        </button>
+      </div>
       <p class="lede" id="lede">Find four groups of four.</p>
 
       <div class="status" role="status" aria-live="polite" aria-atomic="true">
@@ -83,8 +93,10 @@
             <span>Share result</span>
           </button>
           <button type="button" class="btn" id="result-stats-btn">See statistics</button>
+          <button type="button" class="btn" id="result-archive-btn" data-open-archive hidden>More from the archive</button>
         </div>
-        <p class="countdown">Next puzzle in <time id="countdown">--:--:--</time></p>
+        <p class="countdown" id="result-countdown">Next puzzle in <time id="countdown">--:--:--</time></p>
+        <p class="result-more" id="result-more">Missed a day? <button type="button" class="text-btn" data-open-archive>Play the archive</button></p>
       </section>
     </div>
 
@@ -92,7 +104,7 @@
   </main>
 
   <footer class="colophon">
-    <p>A new puzzle every day at midnight, your time. No tracking, no ads.</p>
+    <p>A new puzzle every day at midnight, your time. Missed one? <button type="button" class="text-btn" data-open-archive>Open the archive</button>. No tracking, no ads.</p>
   </footer>
 
   <dialog class="sheet" id="help-dialog" data-lenis-prevent aria-labelledby="help-title">
@@ -110,6 +122,7 @@
         <li><strong>One away</strong> means three of your four belong to the same group.</li>
         <li>Plenty of tiles look as if they fit two groups, but only one arrangement works.</li>
         <li>A solved group&rsquo;s colour shows how hard it was. Colours are never a clue to the theme.</li>
+        <li>Missed a day? Tap the date under the title to open the <strong>archive</strong> and play earlier puzzles.</li>
       </ul>
       <div class="example" aria-label="Example">
         <p class="example-label">Example</p>
@@ -148,6 +161,27 @@
           <span>Share result</span>
         </button>
       </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="archive-dialog" data-lenis-prevent aria-labelledby="archive-title">
+    <div class="sheet-inner">
+      <header class="sheet-head">
+        <h2 id="archive-title" tabindex="-1" autofocus>Archive</h2>
+        <button class="icon-btn close-btn" type="button" aria-label="Close" data-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+        </button>
+      </header>
+      <p class="sheet-lede">Every Borderlines puzzle so far. Pick a day to play it or look back at how you did.</p>
+      <p class="archive-tally" id="archive-tally"></p>
+      <div class="months" id="months"></div>
+      <ul class="cal-legend" aria-hidden="true">
+        <li><i class="day won"></i>Solved</li>
+        <li><i class="day started"></i>Started</li>
+        <li><i class="day lost"></i>Not solved</li>
+        <li><i class="day is-today"></i>Today</li>
+      </ul>
+      <p class="sheet-small">Archive games don&rsquo;t count towards your statistics or streak.</p>
     </div>
   </dialog>
 
