@@ -99,6 +99,45 @@ const D = {
 
 // Later answers, merged into the table above (a category may appear more than once here).
 const MORE = [
+  ['highest-peaks', { no: ['Cader Idris', 'Tryfan', 'Ben Lomond'] }],
+  ['peaks-people', { no: ['Tryfan', 'Ben Lomond', 'Rysy'], maybe: ['Cader Idris'] }], // the chair of Idris, a legendary giant
+  ['highest-peaks', { no: ['Alpamayo', 'Cerro Torre', 'Helvellyn', 'Skiddaw', 'Ben Macdui', 'Pen y Fan', 'Cotopaxi', 'Illimani',
+    'El Misti', 'Fitz Roy', 'Vinson', 'Rainier', 'Elbert', 'Matterhorn'] }],
+  ['peaks-people', { no: ['Alpamayo', 'Cerro Torre', 'Scafell Pike', 'Helvellyn', 'Skiddaw', 'Pen y Fan', 'Sajama', 'Illimani',
+    'El Misti', 'Snowdon'], members: ['Slieve Donard'], maybe: ['Ben Macdui'] }], // St Domangard; 'son of Duff'
+  ['former-capitals', { maybe: ['Mainz', 'Koblenz', 'Cologne', 'Mannheim', 'Wiesbaden', 'Heidelberg', 'Düsseldorf', 'Munich',
+    'Dresden', 'Stuttgart', 'Hanover'], no: ['Duisburg', 'Speyer', 'Worms', 'Warsaw', 'Bern', 'Amsterdam', 'Brussels'] }],
+  ['former-country-names', { no: ['Frunze', 'Alma-Ata', 'Tsaritsyn', 'Lourenço Marques', 'Akmola', 'Nur-Sultan', 'Bathurst',
+    'Usumbura', 'Fort-Lamy', 'Yedo', 'Tenochtitlan', 'York', 'Pile o’ Bones'] }],
+  ['former-capitals', { maybe: ['Victoria'] }], // capital of colonial Hong Kong
+  ['alpine-peaks', { no: ['Kilimanjaro', 'Aconcagua', 'Elbrus', 'Musala', 'Teide', 'Vinson', 'Rainier', 'Whitney', 'Logan',
+    'Elbert', 'Denali', 'Everest', 'K2', 'Olympus', 'Toubkal', 'Ararat', 'Fuji'],
+    members: ['Dufourspitze'], maybe: ['Kosciuszko', 'Cook', 'Aoraki'] }], // Australian and Southern Alps
+  ['dog-breeds', { no: ['New Brunswick', 'Prince Edward Island', 'Nunavut', 'Northwest Territories', 'California', 'Arizona',
+    'New Mexico', 'Texas', 'Kyushu', 'Honshu'], maybe: ['Newfoundland and Labrador'] }],
+  ['rivers-russia', { no: ['Yukon', 'Mackenzie'] }],
+  ['volcanoes', { no: ['Illimani', 'Huascarán'] }],
+  ['highest-peaks', { no: ['Rainier', 'Whitney', 'Piz Bernina', 'Weisshorn', 'Matterhorn', 'Eiger'], members: ['Dufourspitze'],
+    maybe: ['Dom'] }], // the Dom is the highest peak wholly inside Switzerland
+  ['mississippi-cities', { no: ['Boston', 'Dover', 'Richmond', 'Washington', 'Lincoln'] }],
+  ['rivers-arctic', { no: ['Ural', 'Kuban', 'Terek', 'Yukon', 'Volga', 'Don'] }],
+  ['peaks-people', { no: ['Zugspitze', 'Grossglockner', 'Triglav', 'Musala', 'Toubkal', 'Monte Rosa', 'Weisshorn', 'Piz Bernina'],
+    members: ['Dufourspitze'], maybe: ['Dom'] }], // Dufour the surveyor; the Dom for a canon of Sion
+  ['former-capitals', { members: ['Alma-Ata'],
+    maybe: ['Canton', 'Saigon', 'Léopoldville', 'Dacca', 'Königsberg', 'Danzig', 'Pressburg', 'New Amsterdam',
+      'Usumbura', 'Tenochtitlan', 'Yedo'],
+    no: ['Peking', 'Frunze', 'Christiania', 'Smyrna', 'Angora', 'Bytown', 'Stalingrad', 'Tsaritsyn', 'Sverdlovsk', 'Bathurst',
+      'Fort-Lamy', 'Lourenço Marques', 'Akmola', 'Nur-Sultan', 'Pile o’ Bones'] }],
+  ['rivers-china', { no: ['White'], maybe: ['Black'] }], // the Black River (Da) rises in Yunnan
+  ['historic-regions', { no: ['Berlin', 'Hamburg', 'Bremen', 'Saxony-Anhalt', 'North Rhine-Westphalia', 'Rhineland-Palatinate',
+    'Baden-Württemberg', 'Bern'],
+    maybe: ['Saarland', 'Bavaria', 'Saxony', 'Hesse', 'Thuringia', 'Brandenburg', 'Mecklenburg', 'Schleswig-Holstein', 'Lower Saxony'] }],
+  ['former-capitals', { maybe: ['Leningrad', 'Petrograd', 'Constantinople', 'Edo', 'Batavia', 'Rangoon', 'Salisbury', 'Byzantium'] }],
+  ['rivers-australia', { no: ['Tyne', 'Tay', 'Tees', 'Spey', 'Thames', 'Severn', 'Trent', 'Tweed', 'Humber'],
+    maybe: ['Clyde', 'Ouse', 'Wye', 'Mersey', 'Esk', 'Forth', 'Leven', 'Don', 'Cam'] }], // Tasmania reuses English names
+  ['rivers-uk', { no: ['Murray', 'Burdekin', 'Hawkesbury', 'Torrens', 'Lachlan', 'Fitzroy', 'Darling', 'Murrumbidgee', 'Yarra', 'Snowy', 'Swan'] }],
+  ['rivers-africa', { no: ['Paraguay', 'Uruguay', 'Jordan', 'India'] }],
+  ['regions-italy', { no: ['Zug', 'Bern', 'Schwyz', 'Vaud', 'Fribourg', 'Graubünden', 'Lucerne', 'Uri', 'Ticino', 'Geneva', 'Zurich', 'Valais'] }],
   ['rivers-germany', { no: ['Vistula', 'Neva', 'Daugava', 'Neman', 'Narva', 'Dnieper', 'Dniester', 'Southern Bug'] }],
   ['rivers-baltic', { no: ['Rhine', 'Main', 'Danube', 'Isar', 'Elbe', 'Weser', 'Moselle'] }], // North Sea or Black Sea
   ['garments', {

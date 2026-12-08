@@ -28,7 +28,14 @@ const NAMES = {
   UGA: 'Uganda', ROU: 'Romania', BLR: 'Belarus', MMR: 'Myanmar', DZA: 'Algeria', LBY: 'Libya',
   CHL: 'Chile', VEN: 'Venezuela', GRC: 'Greece', BGR: 'Bulgaria', CZE: 'Czechia', SVK: 'Slovakia',
   NAM: 'Namibia', AGO: 'Angola', TCD: 'Chad', LAO: 'Laos', EGY: 'Egypt',
+  GEO: 'Georgia', ARM: 'Armenia', AZE: 'Azerbaijan', SYR: 'Syria', JOR: 'Jordan', SVN: 'Slovenia', HRV: 'Croatia',
+  MNE: 'Montenegro', MKD: 'North Macedonia', ALB: 'Albania', LTU: 'Lithuania', LVA: 'Latvia', BEL: 'Belgium',
+  CIV: 'Ivory Coast', GIN: 'Guinea', SEN: 'Senegal', BFA: 'Burkina Faso', BEN: 'Benin',
+  CAF: 'the Central African Republic', COG: 'the Republic of the Congo', SSD: 'South Sudan', RWA: 'Rwanda',
+  ZWE: 'Zimbabwe', BWA: 'Botswana', GTM: 'Guatemala', UZB: 'Uzbekistan', TKM: 'Turkmenistan', TJK: 'Tajikistan',
+  KGZ: 'Kyrgyzstan',
 };
+const EASIER = ['BEL', 'LTU', 'LVA', 'HRV', 'SVN'];
 // Borders that exist only through an overseas territory or a tiny 2022 treaty change
 // are treated as arguable.
 const ARGUABLE_BORDERS = {
@@ -42,7 +49,7 @@ const borderCats = Object.entries(NAMES).map(([iso, name]) => ({
   id: `border-${iso.toLowerCase()}`,
   title: `Share a land border with ${name}`,
   kind: 'country',
-  level: ['FRA', 'TUR', 'IRN', 'KAZ', 'AFG', 'HUN', 'ETH', 'NER', 'COD', 'SAU', 'MLI', 'SRB', 'TZA', 'MOZ', 'ZMB', 'CMR', 'NGA', 'LBY', 'DZA', 'BLR', 'MMR', 'UGA', 'TCD', 'IRQ'].includes(iso) ? 3 : 2,
+  level: ['FRA', 'TUR', 'IRN', 'KAZ', 'AFG', 'HUN', 'ETH', 'NER', 'COD', 'SAU', 'MLI', 'SRB', 'TZA', 'MOZ', 'ZMB', 'CMR', 'NGA', 'LBY', 'DZA', 'BLR', 'MMR', 'UGA', 'TCD', 'IRQ'].includes(iso) || (Object.keys(NAMES).indexOf(iso) >= Object.keys(NAMES).indexOf('GEO') && !EASIER.includes(iso)) ? 3 : 2,
   test: borders(iso),
   maybeIso: ARGUABLE_BORDERS[iso] || [],
   types: ['territory', 'uk-nation'],
@@ -329,11 +336,12 @@ export default [
   },
   {
     id: 'rivers-russia', title: 'Russian rivers', kind: 'set', level: 1, types: ['river'],
+    closed: true,
     members: ['Volga', 'Ob', 'Yenisei', 'Lena', 'Amur', 'Don', 'Irtysh', 'Kolyma', 'Ural', 'Pechora', 'Kama', 'Oka',
       'Angara', 'Indigirka', 'Northern Dvina', 'Neva', 'Vilyuy', 'Aldan', 'Tobol', 'Ishim', 'Selenga', 'Khatanga',
       'Olenyok', 'Yana', 'Anadyr', 'Kuban', 'Terek', 'Moskva', 'Belaya', 'Vyatka', 'Mezen', 'Onega', 'Svir', 'Zeya',
       'Bureya', 'Ussuri', 'Shilka', 'Argun', 'Tom', 'Katun', 'Vitim', 'Taz', 'Samara', 'Volkhov', 'Dnieper',
-      'Desna', 'Western Dvina', 'Daugava', 'Neman', 'Narva', 'Sura'],
+      'Desna', 'Western Dvina', 'Daugava', 'Neman', 'Narva', 'Sura', 'Pregolya'],
     no: {},
   },
   {
@@ -393,6 +401,7 @@ export default [
   },
   {
     id: 'rivers-arctic', title: 'Rivers that flow into the Arctic Ocean', kind: 'set', level: 3, types: ['river'],
+    closed: true,
     members: ['Ob', 'Yenisei', 'Lena', 'Mackenzie', 'Kolyma', 'Pechora', 'Northern Dvina', 'Indigirka', 'Khatanga',
       'Yana', 'Olenyok', 'Taz', 'Mezen', 'Onega', 'Coppermine', 'Back', 'Colville', 'Pasvik', 'Anabar', 'Pyasina'],
     // tributaries reach it only via another river; Hudson Bay's status is disputed
@@ -402,6 +411,7 @@ export default [
   },
   {
     id: 'rivers-black-sea', title: 'Rivers that flow into the Black Sea', kind: 'set', level: 3, types: ['river'],
+    closed: true,
     members: ['Danube', 'Dnieper', 'Dniester', 'Southern Bug', 'Kızılırmak', 'Sakarya', 'Yeşilırmak', 'Rioni',
       'Kamchiya', 'Çoruh', 'Inguri'],
     // the Don and Kuban reach the Sea of Azov, an arm of the Black Sea
@@ -410,8 +420,9 @@ export default [
   },
   {
     id: 'rivers-baltic', title: 'Rivers that flow into the Baltic Sea', kind: 'set', level: 3, types: ['river'],
+    closed: true,
     members: ['Vistula', 'Oder', 'Neva', 'Daugava', 'Western Dvina', 'Neman', 'Narva', 'Pregolya', 'Kemijoki',
-      'Tornio', 'Oulujoki', 'Dalälven', 'Ångermanälven', 'Luleälven', 'Umeälven', 'Kymijoki', 'Venta', 'Lielupe',
+      'Tornio', 'Torne', 'Oulujoki', 'Dalälven', 'Ångermanälven', 'Luleälven', 'Umeälven', 'Kymijoki', 'Venta', 'Lielupe',
       'Gauja', 'Pärnu', 'Warnow', 'Trave', 'Peene'],
     maybe: ['Göta älv', 'Bug', 'Narew', 'Warta', 'Neisse', 'Svir', 'Volkhov', 'Spree', 'Havel'],
     no: {},
@@ -575,6 +586,52 @@ export default [
     no: {},
   },
 
+  {
+    id: 'indonesian-islands', title: 'Indonesian islands', kind: 'set', level: 2, types: ['island'],
+    closed: true,
+    members: ['Java', 'Sumatra', 'Bali', 'Sulawesi', 'Flores', 'Lombok', 'Komodo', 'Sumba', 'Sumbawa', 'Seram', 'Halmahera',
+      'Bangka', 'Belitung', 'Madura', 'Nias', 'Buru', 'Ambon', 'Ternate', 'Tidore', 'Batam', 'Bintan', 'Alor', 'Rinca',
+      'Siberut', 'Simeulue', 'Wetar', 'Biak', 'Morotai', 'Waigeo', 'Misool', 'Banda', 'Savu', 'Rote', 'Bacan', 'Obi'],
+    // shared with another country, or an old name
+    maybe: ['Borneo', 'New Guinea', 'Timor', 'Sebatik', 'Celebes', 'Moluccas'],
+    no: {},
+  },
+  {
+    id: 'island-seas', title: 'Seas named after islands', kind: 'set', level: 3, types: ['sea'],
+    closed: true,
+    members: ['Java', 'Bali', 'Flores', 'Timor', 'Banda', 'Seram', 'Halmahera', 'Sulu', 'Celebes', 'Bohol', 'Sibuyan',
+      'Camotes', 'Savu', 'Solomon', 'Molucca', 'Andaman', 'Hebrides', 'Cretan', 'Marmara', 'Visayan', 'Mindanao'],
+    // named after a country as much as an island, or after an archipelago named after a person
+    maybe: ['Irish', 'Japan', 'Bismarck', 'Sardinian', 'Sicilian', 'Ceram'],
+    no: {},
+    note: (tiles) => tiles.map((t) => `${t} (${{ Java: 'Java', Bali: 'Bali', Flores: 'Flores', Timor: 'Timor', Banda: 'the Banda Islands', Seram: 'Seram', Halmahera: 'Halmahera', Sulu: 'the Sulu Archipelago', Celebes: 'Celebes, now Sulawesi', Bohol: 'Bohol', Sibuyan: 'Sibuyan', Camotes: 'the Camotes Islands', Savu: 'Savu', Solomon: 'the Solomon Islands', Molucca: 'the Moluccas', Andaman: 'the Andaman Islands', Hebrides: 'the Hebrides', Cretan: 'Crete', Marmara: 'Marmara Island', Visayan: 'the Visayas', Mindanao: 'Mindanao' }[t]})`).join(', '),
+  },
+  {
+    id: 'peninsulas', title: 'Peninsulas', kind: 'set', level: 2, types: ['peninsula'],
+    closed: true,
+    members: ['Arabian', 'Arabia', 'Iberia', 'Iberian', 'Scandinavia', 'Scandinavian', 'Balkan', 'Jutland', 'Crimea',
+      'Kamchatka', 'Yucatán', 'Baja California', 'Florida', 'Indochina', 'Malay', 'Korean', 'Sinai', 'Anatolia',
+      'Gallipoli', 'Peloponnese', 'Kola', 'Taymyr', 'Chukotka', 'Cotentin', 'Istria', 'Chalkidiki', 'Kintyre', 'Wirral',
+      'Gower', 'Shandong', 'Liaodong', 'Kowloon', 'Cape York', 'Eyre', 'Yorke', 'Delmarva', 'Avalon', 'Gaspé', 'Kerch',
+      'Absheron', 'Valdés', 'Paraguaná', 'Guajira', 'Osa', 'Nicoya', 'Azuero', 'Samaná', 'Coromandel', 'Sorrento',
+      'Gargano', 'Salento', 'Jaffna', 'Kathiawar', 'Musandam', 'Kenai', 'Cape Cod', 'Llŷn', 'Mani', 'Antarctic'],
+    // a peninsula in part, or a region, island or state better known as something else
+    maybe: ['Brittany', 'Cornwall', 'Labrador', 'Alaska', 'Michigan', 'Nova Scotia', 'Qatar', 'Deccan', 'Banks',
+      'Otago', 'Gibraltar', 'Korea', 'Italy', 'Denmark', 'Malaysia', 'Olympic', 'Hel', 'Apennine', 'Italian'],
+    no: {},
+  },
+
+  {
+    id: 'philippine-islands', title: 'Philippine islands', kind: 'set', level: 2, types: ['island'],
+    closed: true,
+    members: ['Luzon', 'Mindanao', 'Cebu', 'Bohol', 'Palawan', 'Samar', 'Leyte', 'Negros', 'Panay', 'Mindoro', 'Masbate',
+      'Sibuyan', 'Siargao', 'Boracay', 'Jolo', 'Basilan', 'Catanduanes', 'Marinduque', 'Siquijor', 'Camiguin', 'Polillo',
+      'Dinagat', 'Biliran', 'Guimaras', 'Tablas', 'Busuanga', 'Coron', 'Bantayan', 'Mactan', 'Camotes'],
+    // island groups rather than islands
+    maybe: ['Sulu', 'Visayas', 'Visayan', 'Batanes', 'Romblon'],
+    no: {},
+  },
+
   /* ===================== Mountains ===================== */
   {
     id: 'seven-summits', title: 'The Seven Summits', kind: 'set', level: 2, types: ['mountain'],
@@ -655,7 +712,7 @@ export default [
     closed: true,
     members: ['Andes', 'Rockies', 'Appalachians', 'Sierra Nevada', 'Cascades', 'Sierra Madre', 'Alaska Range',
       'Brooks Range', 'Coast Mountains', 'Adirondacks', 'Catskills', 'Smoky Mountains', 'Blue Ridge', 'Ozarks',
-      'Laurentians', 'Tetons', 'Wasatch', 'Black Hills', 'Olympic Mountains', 'Mackenzie Mountains', 'Torres del Paine'],
+      'Laurentians', 'Tetons', 'Wasatch', 'Black Hills', 'Olympic Mountains', 'Olympics', 'Mackenzie Mountains', 'Torres del Paine'],
     no: {},
   },
   {
@@ -667,8 +724,13 @@ export default [
   },
   {
     id: 'ranges-also', title: 'Mountain ranges that are also something else', kind: 'set', level: 4, types: ['range'],
-    members: ['Atlas', 'Taurus', 'Jura', 'Cascades', 'Balkans', 'Rockies', 'Olympics'],
+    closed: true,
+    members: ['Atlas', 'Taurus', 'Jura', 'Cascades', 'Olympics'],
+    // ranges that are also a province, republic, department, breed or cake, or only loosely a word
+    maybe: ['Balkans', 'Rockies', 'Vosges', 'Ardennes', 'Pyrenees', 'Alborz', 'Altai', 'Dolomites', 'Cheviots', 'Black Forest', 'Ural', 'Urals',
+      'Grampians', 'Sierra Nevada', 'Caucasus', 'Ozarks', 'Highlands', 'Black Hills', 'Blue Ridge', 'Smoky Mountains'],
     no: {},
+    note: (tiles) => tiles.map((t) => `${t} (${{ Atlas: 'a book of maps', Taurus: 'a star sign', Jura: 'a geological period', Cascades: 'waterfalls', Olympics: 'the Games' }[t]})`).join(', '),
   },
 
   /* ===================== Seas, straits, canals ===================== */
@@ -770,10 +832,13 @@ export default [
   /* ===================== Regions and subdivisions ===================== */
   {
     id: 'regions-france', title: 'Regions of France', kind: 'set', level: 1, types: ['region'],
+    closed: true,
     members: ['Brittany', 'Normandy', 'Burgundy', 'Provence', 'Alsace', 'Lorraine', 'Champagne', 'Aquitaine',
       'Picardy', 'Gascony', 'Languedoc', 'Auvergne', 'Limousin', 'Corsica', 'Savoy', 'Anjou', 'Poitou', 'Berry',
       'Franche-Comté', 'Roussillon', 'Dauphiné', 'Touraine', 'Périgord', 'Béarn', 'Artois', 'Occitanie',
-      'Île-de-France', 'Grand Est'],
+      'Île-de-France', 'Grand Est', 'Hauts-de-France', 'Nouvelle-Aquitaine', 'Pays de la Loire', 'Centre-Val de Loire',
+      'Bretagne', 'Normandie', 'Bourgogne', 'Gascogne'],
+    maybe: ['Navarre', 'Flanders', 'Basque Country', 'Catalonia'], // partly in France
     no: {},
   },
   {
@@ -962,6 +1027,7 @@ export default [
   },
   {
     id: 'endonyms', title: 'What countries call themselves', kind: 'set', level: 4, types: ['*'],
+    closed: true,
     members: ['Suomi', 'Hellas', 'Nippon', 'Nihon', 'Hrvatska', 'Sakartvelo', 'Hayastan', 'Shqipëria', 'Magyarország',
       'Deutschland', 'Eesti', 'Sverige', 'Norge', 'Polska', 'España', 'Éire', 'Cymru', 'Misr', 'Bharat', 'Druk Yul',
       'Österreich', 'Crna Gora', 'Helvetia', 'Lietuva', 'Latvija', 'Danmark', 'Ísland', 'Italia', 'Hanguk', 'Zhongguo',
@@ -1145,6 +1211,7 @@ export default [
   /* ===================== More mountains ===================== */
   {
     id: 'uk-peaks', title: 'Mountains of the UK', kind: 'set', level: 1, types: ['mountain'],
+    closed: true,
     members: ['Ben Nevis', 'Snowdon', 'Yr Wyddfa', 'Scafell Pike', 'Slieve Donard', 'Helvellyn', 'Skiddaw', 'Cairn Gorm',
       'Ben Macdui', 'Pen y Fan', 'Cader Idris', 'Tryfan', 'Ben Lomond', 'Schiehallion', 'Cross Fell', 'Ben Lawers',
       'Great Gable', 'Ben More', 'Suilven', 'Lochnagar', 'Goatfell', 'Ben Hope', 'An Teallach', 'Glyder Fawr', 'Whernside',
@@ -1194,7 +1261,23 @@ export default [
     no: {},
   },
   {
+    id: 'hanseatic', title: 'Hanseatic League cities', kind: 'set', level: 3, types: ['city', 'capital'], gazetteerTypes: ['city'],
+    closed: true,
+    members: ['Lübeck', 'Hamburg', 'Bremen', 'Cologne', 'Danzig', 'Gdańsk', 'Riga', 'Tallinn', 'Reval', 'Tartu', 'Visby',
+      'Stralsund', 'Rostock', 'Wismar', 'Lüneburg', 'Brunswick', 'Magdeburg', 'Dortmund', 'Münster', 'Soest', 'Groningen',
+      'Deventer', 'Kampen', 'Zwolle', 'Toruń', 'Elbląg', 'Königsberg', 'Kraków', 'Wrocław', 'Breslau', 'Greifswald',
+      'Stettin', 'Szczecin', 'Stade', 'Hildesheim', 'Goslar', 'Hanover', 'Göttingen', 'Halle', 'Frankfurt an der Oder',
+      'Duisburg', 'Wesel', 'Emmerich', 'Nijmegen', 'Arnhem', 'Zutphen', 'Hamelin', 'Uelzen', 'Salzwedel', 'Stendal',
+      'Kolberg', 'Kołobrzeg', 'Elbing', 'Thorn', 'Dorpat', 'Hannover'],
+    // a kontor (trading post) rather than a member, or a member only loosely or briefly
+    maybe: ['Berlin', 'Kalmar', 'London', 'Bruges', 'Bergen', 'Novgorod', 'Stockholm', 'Antwerp', 'Oslo', 'Copenhagen', 'Kaliningrad', 'Vilnius',
+      'Kaunas', 'Pskov', 'Turku', 'Ipswich', "King's Lynn", 'Boston', 'Hull', 'Bremerhaven', 'Kiel', 'Frankfurt',
+      'Düsseldorf', 'Bonn', 'Utrecht', 'Amsterdam'],
+    no: {},
+  },
+  {
     id: 'rhine-cities', title: 'Cities on the Rhine', kind: 'set', level: 2, types: ['city'],
+    closed: true,
     members: ['Basel', 'Strasbourg', 'Cologne', 'Bonn', 'Düsseldorf', 'Mainz', 'Koblenz', 'Mannheim', 'Ludwigshafen',
       'Duisburg', 'Arnhem', 'Schaffhausen', 'Constance', 'Konstanz', 'Wiesbaden', 'Speyer', 'Worms', 'Leverkusen', 'Neuss',
       'Emmerich', 'Wesel', 'Bingen', 'Rüdesheim', 'Breisach', 'Kehl', 'Vaduz', 'Stein am Rhein', 'Rheinfelden'],
@@ -1204,6 +1287,7 @@ export default [
   },
   {
     id: 'danube-cities', title: 'Cities on the Danube', kind: 'set', level: 2, types: ['city'],
+    closed: true,
     members: ['Vienna', 'Budapest', 'Bratislava', 'Belgrade', 'Ulm', 'Regensburg', 'Passau', 'Linz', 'Novi Sad', 'Ruse',
       'Vukovar', 'Ingolstadt', 'Krems', 'Esztergom', 'Galați', 'Brăila', 'Izmail', 'Vidin', 'Donaueschingen', 'Melk',
       'Neu-Ulm', 'Straubing', 'Komárno', 'Komárom', 'Mohács', 'Vác', 'Smederevo', 'Svishtov', 'Silistra', 'Tulcea',

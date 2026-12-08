@@ -115,5 +115,13 @@ add(['region'], 'Rio de Janeiro');
 add([], 'Kathmandu', 'Dhaka', 'Beijing', 'Kangchenjunga', 'Cho Oyu', 'Dhaulagiri', 'Manaslu', 'Paris', 'Manila', 'Tehran', 'Malé', 'Morocco', 'Mauritania', 'Basque Country', 'Castile', 'Dodoma', 'Asmara', 'Mogadishu', 'Eritrea', 'Sudan', 'DR Congo', 'South Sudan', 'Danube', 'Dnieper', 'Dniester', 'Southern Bug', 'Ulm', 'Linz', 'Passau', 'Novi Sad', 'Snowy', 'Derwent', 'Dominican Republic', 'South Korea', 'Stockholm', 'Copenhagen', 'Helsinki', 'Bellingshausen', 'Cabot', 'La Pérouse', 'Nassau', 'Roseau');
 add(['city'], 'Valencia');
 add(['island'], 'Tsushima');
+add([], 'Isar', 'Czechia', 'Vistula', 'Oder', 'Neva', 'Daugava', 'Rhône', 'Saône', 'Marne', 'Alsace', 'Aquitaine', 'Auvergne', 'Dexter');
+add(['city'], 'Inverness');
+add(['region'], 'Ulster', 'Highland', 'Kerry');
+add([], 'Argentina', 'South Africa', 'Magdalena', 'São Francisco', 'Madeira', 'Xingu', 'Kaieteur', 'Sutherland', 'Gullfoss', 'Benin', 'Burkina Faso', 'Equatorial Guinea', 'Congo', 'Benue', 'Ubangi', 'Tyne', 'Tay', 'Tees', 'Spey', 'Fitzroy', 'Tamar', 'Lewis', 'Harris', 'Iona', 'Tiree', 'Henley', 'Marlow', 'Maidenhead', 'Eton', 'Biel', 'Walen', 'Sempach', 'Murten', 'Schwyz', 'Vaud', 'Mönch', 'Tyrol', 'Styria', 'Carinthia', 'Krems', 'Melk', 'Vukovar', 'Esztergom', 'Basel', 'Bonn', 'Düsseldorf', 'Vaduz', 'Regensburg', 'Ingolstadt', 'Ruse', 'Galați', 'El Salvador', 'Caracas', 'Montevideo', 'UAE', 'Riyadh', 'Baghdad', 'Amman', 'Damascus', 'Arabian', 'Rub al Khali', 'Syrian', 'Dasht-e Kavir', 'Ethiopia', 'Namib');
+add([], 'Afghanistan', 'Nanga Parbat', 'Broad Peak', 'Gasherbrum', 'Veneto', 'Liguria', 'Ischia', 'Lampedusa', 'Giglio', 'Orta', 'Trasimeno', 'Bolsena', 'Adriatic', 'Balearic', 'Levantine', 'Siam', 'Persia', 'Burma', 'Onega', 'Vättern', 'Tahoe', 'Frunze', 'Christiania', 'Smyrna', 'Angora', 'Alma-Ata', 'Kyoto', 'Taurus', 'Olympics', 'Sierra Madre', 'Adirondacks', 'Laurentians', 'Aïr', 'Ahaggar', 'Simien', 'Zagros', 'Tian Shan', 'Kunlun');
+add([], 'Tanzania', 'Karisimbi', 'Ras Dashen', 'Tugela', 'Murchison', 'Kalambo', 'Augrabies');
+add([], 'Cameroon', 'Central African Republic', 'Emi Koussi', 'Mulanje', 'Jebel Marra', 'Virunga', 'Aberdare', 'Ethiopian Highlands', 'Tryfan', 'Ben Lomond', 'Elbert', 'Hood', 'Wilhelm', 'Tweed', 'Exe', 'Ural', 'Pechora', 'Neman', 'Narva', 'Torne', 'Kemijoki', 'Altai', 'Sayan', 'Verkhoyansk', 'Stanovoy');
+add([], 'Bali', 'Flores', 'Banda', 'Lombok', 'Komodo', 'Sulawesi', 'Sumba', 'Great Britain', 'Ellesmere', 'Cretan', 'Alboran', 'Thracian', 'Crimea', 'Kamchatka', 'Yucatán', 'Jutland', 'Karakum', 'Kyzylkum', 'Lanai', 'Niihau', 'Kahoolawe');
 
 export default T;
