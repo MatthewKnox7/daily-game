@@ -1,5 +1,5 @@
 // Every Borderlines puzzle. Each group is [category id, four tiles], written in
-// level order: sea (easiest), forest, desert, mountain (hardest).
+// level order: easy, medium, hard, hardest.
 // `node tools/check.mjs` proves each one has exactly one solution.
 //
 // To add a puzzle: append it here, give any new tile an entry in tiles.mjs,

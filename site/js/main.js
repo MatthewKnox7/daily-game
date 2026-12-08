@@ -4,6 +4,10 @@ import {
   newGame, isValidGame, applyGuess, shuffle, emptyStats, normaliseStats,
   recordResult, shareText,
 } from './logic.js';
+import {
+  animated, reduceMotion, initMotion, pauseScroll, reveal, intro, press, hop, shake, positions, flip, union,
+  morph, rise, odometer, growBars, toastIn, toastOut, dialogIn, dialogOut, resultIn, spotlight,
+} from './motion.js';
 
 /* ---------- Storage (tolerates private mode / disabled storage) ---------- */
 
@@ -27,9 +31,9 @@ const store = {
 /* ---------- Helpers ---------- */
 
 const $ = (id) => document.getElementById(id);
-const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion() ? 0 : ms));
-const svgUse = (id) => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+// A four-step difficulty meter: shape, not just colour, says how hard a group is.
+const pips = (level) => `<span class="pips" data-level="${level}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
 const escapeHTML = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const listJoin = (items) => items.join(', ');
 
@@ -87,8 +91,8 @@ function bandHTML(group, { missed = false, reveal = false } = {}) {
   const lv = LEVELS[group.level - 1];
   const note = group.note ? `<span class="band-note">${escapeHTML(group.note)}</span>` : '';
   const missedTag = missed ? '<span class="band-missed"> · not found</span>' : '';
-  return `<div class="band band-${group.level}${missed ? ' missed' : ''}${reveal ? ' reveal' : ''}" role="group" aria-label="${lv.name} level: ${escapeHTML(group.title)}${missed ? ', not found' : ''}">
-    <span class="band-level">${svgUse(lv.key)}${lv.name}${missedTag}</span>
+  return `<div class="band band-${group.level}${missed ? ' missed' : ''}${reveal ? ' reveal' : ''}" role="group" aria-label="${lv.name}: ${escapeHTML(group.title)}${missed ? ', not found' : ''}">
+    <span class="band-level">${pips(group.level)}${lv.name}${missedTag}</span>
     <span class="band-title">${escapeHTML(group.title)}</span>
     <span class="band-tiles">${escapeHTML(listJoin(group.tiles))}</span>
     ${note}
@@ -122,8 +126,8 @@ function renderKey(revealIndex = -1) {
     if (s) return bandHTML(puzzle.groups[gi], { missed: s.missed, reveal: gi === revealIndex });
     const lv = LEVELS[lvl - 1];
     return `<div class="slot band-${lvl}">
-      <span class="slot-swatch">${svgUse(lv.key)}</span>
-      <span><span class="slot-name">${lv.name}</span><span class="slot-hint">${lv.hint}. Not found yet.</span></span>
+      <span class="slot-swatch">${pips(lvl)}</span>
+      <span><span class="slot-name">${lv.name}</span><span class="slot-hint">Not found yet</span></span>
     </div>`;
   });
   els.legend.innerHTML = `<h2 class="key-heading">Key</h2>${byLevel.join('')}`;
@@ -223,9 +227,15 @@ function render(opts = {}) {
 
 function toast(message, ms = 1800) {
   clearTimeout(toastTimer);
+  const wasHidden = els.toast.hidden;
   els.toast.hidden = false;
   els.toast.textContent = message;
-  toastTimer = setTimeout(() => { els.toast.hidden = true; els.toast.textContent = ''; }, ms);
+  if (wasHidden) toastIn(els.toast);
+  toastTimer = setTimeout(async () => {
+    await toastOut(els.toast);
+    els.toast.hidden = true;
+    els.toast.textContent = '';
+  }, ms);
 }
 
 /* ---------- Actions ---------- */
@@ -243,17 +253,29 @@ function toggleTile(tile) {
   }
   saveGame();
   const btn = els.grid.querySelector(`[data-tile="${CSS.escape(tile)}"]`);
-  if (btn) btn.setAttribute('aria-pressed', String(game.selected.includes(tile)));
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(game.selected.includes(tile)));
+    press(btn);
+  }
   renderControls();
 }
 
 function doShuffle() {
   if (game.status !== 'playing' || busy) return;
+  const before = positions(tileEls());
   game.order = shuffle(game.order);
   saveGame();
   renderGrid();
+  flip(tileEls(), before, { duration: 0.6, stagger: 0.012 });
   toast('Shuffled', 900);
 }
+
+const tileEls = () => [...els.grid.querySelectorAll('.tile')];
+const visibleBand = (groupIndex) => {
+  const title = puzzle.groups[groupIndex].title;
+  return [...document.querySelectorAll('#solved .band, #legend .band')]
+    .find((b) => b.offsetParent !== null && b.querySelector('.band-title')?.textContent === title);
+};
 
 function doClear() {
   if (busy) return;
@@ -278,22 +300,46 @@ async function doSubmit() {
   const buttons = tiles.map((t) => els.grid.querySelector(`[data-tile="${CSS.escape(t)}"]`)).filter(Boolean);
 
   if (result.kind === 'correct') {
-    for (const [n, b] of buttons.entries()) {
-      setTimeout(() => b.classList.add('lift'), reduceMotion() ? 0 : n * 70);
-    }
-    await wait(520);
-    game = next;
-    saveGame();
     const g = puzzle.groups[result.group];
-    busy = false;
-    render({ revealIndex: result.group });
+    if (animated()) {
+      try {
+        await hop(buttons);
+        // The four tiles glide into the top row...
+        const before = positions(tileEls());
+        game.order = [...tiles, ...game.order.filter((t) => !tiles.includes(t))];
+        game.order.forEach((t) => els.grid.append(els.grid.querySelector(`[data-tile="${CSS.escape(t)}"]`)));
+        await flip(tileEls(), before, { duration: 0.5 });
+        // ...then that row becomes the group's band, and the rest close up.
+        const row = union(buttons.map((b) => b.getBoundingClientRect()));
+        // The controls below the grid move up with the tiles rather than jumping ahead of them.
+        const below = [els.tries, els.controls];
+        const rest = positions([...tileEls().filter((b) => !tiles.includes(b.dataset.tile)), ...below]);
+        game = next;
+        saveGame();
+        render();
+        focusAfterChange();
+        await Promise.all([morph(visibleBand(result.group), row), flip([...tileEls(), ...below], rest, { duration: 0.5 })]);
+      } finally {
+        game = next;
+        busy = false;
+      }
+      renderControls();
+    } else {
+      game = next;
+      saveGame();
+      busy = false;
+      render({ revealIndex: result.group });
+      focusAfterChange();
+    }
     toast(`${LEVELS[g.level - 1].name}: ${g.title}`, 1600);
-    focusAfterChange();
     if (game.status === 'won') await finish();
   } else {
-    buttons.forEach((b) => b.classList.add('shake'));
-    await wait(380);
-    buttons.forEach((b) => b.classList.remove('shake'));
+    if (animated()) await shake(buttons);
+    else {
+      buttons.forEach((b) => b.classList.add('shake'));
+      await wait(380);
+      buttons.forEach((b) => b.classList.remove('shake'));
+    }
     game = next;
     saveGame();
     const left = MAX_MISTAKES - game.mistakes;
@@ -313,7 +359,9 @@ async function doSubmit() {
 async function revealRemaining() {
   busy = true;
   render();
-  await wait(300);
+  const missed = [...document.querySelectorAll('#solved .band, #legend .band')]
+    .filter((b) => b.offsetParent !== null && b.classList.contains('missed'));
+  await (animated() ? rise(missed) : wait(300));
   busy = false;
 }
 
@@ -330,9 +378,11 @@ async function finish() {
   stats = recordResult(stats, game);
   store.set(KEYS.stats, stats);
   render();
+  resultIn(els.result);
   await wait(250);
-  els.resultTitle.focus({ preventScroll: false });
-  await wait(900);
+  els.resultTitle.focus({ preventScroll: true });
+  reveal(els.result);
+  await wait(1100);
   openStats();
 }
 
@@ -343,8 +393,9 @@ function shareURL() {
   return origin.startsWith('http') ? origin + pathname.replace(/index\.html$/, '') : '';
 }
 
-async function doShare() {
+async function doShare(event) {
   if (game.status === 'playing') return;
+  const btn = event && event.currentTarget;
   const text = shareText(puzzle, game, shareURL());
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   if (navigator.share && coarse) {
@@ -355,8 +406,26 @@ async function doShare() {
       if (err && err.name === 'AbortError') return;
     }
   }
-  if (await copyText(text)) toast('Result copied to clipboard');
-  else toast('Could not copy. Try again?');
+  if (await copyText(text)) {
+    toast('Result copied to clipboard');
+    confirmCopied(btn);
+  } else toast('Could not copy. Try again?');
+}
+
+/** The button says "Copied" for a moment too: the toast can sit behind an open dialog. */
+function confirmCopied(btn) {
+  const label = btn && btn.querySelector('span');
+  if (!label) return;
+  clearTimeout(btn.copiedTimer);
+  if (!btn.dataset.label) btn.dataset.label = label.textContent;
+  btn.style.minWidth = `${btn.offsetWidth}px`; // keep the button's width, so nothing beside it shifts
+  label.textContent = 'Copied';
+  btn.classList.add('copied');
+  btn.copiedTimer = setTimeout(() => {
+    label.textContent = btn.dataset.label;
+    btn.classList.remove('copied');
+    btn.style.minWidth = '';
+  }, 1800);
 }
 
 async function copyText(text) {
@@ -387,15 +456,19 @@ function openDialog(dlg) {
   if (dlg.open) return;
   if (typeof dlg.showModal === 'function') dlg.showModal();
   else dlg.setAttribute('open', '');
+  pauseScroll(true);
+  dialogIn(dlg);
 }
-function closeDialog(dlg) {
+async function closeDialog(dlg) {
+  if (!dlg.open || dlg.classList.contains('closing')) return;
+  await dialogOut(dlg);
   if (typeof dlg.close === 'function') dlg.close();
   else dlg.removeAttribute('open');
 }
 
 function renderLevelsList() {
   $('levels-list').innerHTML = LEVELS.map((lv, i) => `<li class="band-${i + 1}">
-    <span class="slot-swatch">${svgUse(lv.key)}</span>
+    <span class="slot-swatch">${pips(i + 1)}</span>
     <span><span class="slot-name">${lv.name}</span><span class="slot-hint">${lv.hint}</span></span>
   </li>`).join('');
 }
@@ -403,12 +476,14 @@ function renderLevelsList() {
 function renderStats() {
   const s = normaliseStats(stats, today);
   const winPct = s.played ? Math.round((s.wins / s.played) * 100) : 0;
-  $('figures').innerHTML = [
+  const figures = [
     ['Played', s.played],
     ['Win %', winPct],
     ['Current streak', s.currentStreak],
     ['Best streak', s.maxStreak],
-  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  ];
+  $('figures').innerHTML = figures.map(([k]) => `<div><dt>${k}</dt><dd></dd></div>`).join('');
+  $('figures').querySelectorAll('dd').forEach((dd, i) => odometer(dd, figures[i][1], 0.1 + i * 0.06));
 
   const rows = [
     ['None', s.byMistakes[0], game.status === 'won' && game.mistakes === 0],
@@ -423,6 +498,8 @@ function renderStats() {
     const sr = isToday ? ' (today)' : '';
     return `<li class="${isToday ? 'today' : ''}"><span class="dist-label">${label}</span><span class="dist-bar" style="--w:${w}%">${n}<span class="visually-hidden"> ${n === 1 ? 'puzzle' : 'puzzles'}${sr}</span></span></li>`;
   }).join('');
+
+  growBars([...$('dist').querySelectorAll('.dist-bar')]);
 
   const done = game.status !== 'playing';
   $('share-btn-2').hidden = !done;
@@ -498,6 +575,13 @@ for (const dlg of [helpDialog, statsDialog]) {
     else if (e.target === dlg) closeDialog(dlg); // click on the backdrop
   });
 }
+for (const dlg of [helpDialog, statsDialog]) {
+  // Escape closes with the same animation as the close button.
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); closeDialog(dlg); }
+  });
+  dlg.addEventListener('close', () => pauseScroll(false));
+}
 helpDialog.addEventListener('close', () => store.set(KEYS.help, true));
 
 let resizeTimer = 0;
@@ -508,8 +592,11 @@ window.addEventListener('resize', () => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 if (document.fonts?.ready) document.fonts.ready.then(fitTiles);
 
+initMotion();
 renderLevelsList();
 render();
+intro({ boundary: document.querySelector('.boundary'), brand: document.querySelector('.brand'), tiles: tileEls() });
+spotlight(els.grid);
 tick();
 setInterval(tick, 1000);
 
@@ -522,4 +609,6 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
 }
 
 // Exposed for automated tests only.
-window.__borderlines = { get game() { return game; }, get puzzle() { return puzzle; }, get stats() { return stats; } };
+window.__borderlines = {
+  get game() { return game; }, get puzzle() { return puzzle; }, get stats() { return stats; }, get busy() { return busy; },
+};
