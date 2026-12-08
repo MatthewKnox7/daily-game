@@ -12,7 +12,8 @@
 //   4. every tile/category pair the data can't settle has been decided by hand;
 //   5. a category used again repeats at most one tile from each earlier group;
 //   6. every group has a hint that gives away neither its title nor any tile;
-//   7. at most two specialist tiles (see tiles.mjs), one per group, only in Hard and Hardest.
+//   7. at most two specialist tiles (see tiles.mjs), one per group, only in Hard and Hardest;
+//   8. every tile has a line in facts.mjs (or a country or capital line made from the data).
 // It also counts red herrings: tiles that genuinely fit another group too,
 // and decoys that look like they might (e.g. a river that isn't African).
 
@@ -24,6 +25,7 @@ import PUZZLES from './content/puzzles.mjs';
 import DECISIONS from './content/decisions.mjs';
 import HINTS from './content/hints.mjs';
 import CALENDAR from './content/calendar.mjs';
+import FACTS from './content/facts.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const COUNTRIES = JSON.parse(readFileSync(new URL('tools/data/countries.json', ROOT), 'utf8'));
@@ -344,6 +346,72 @@ const overusedTiles = [...tileUse].filter(([, n]) => n > 3);
 
 const herringTotal = results.reduce((n, r) => n + (r.herrings?.length || 0), 0);
 const decoyTotal = results.reduce((n, r) => n + (r.decoys?.length || 0), 0);
+// Facts: one line per tile, for "About these places" once a puzzle is over.
+const PLACE = {
+  'Southern Asia': 'South Asia', 'Middle Africa': 'Central Africa', 'Southeast Europe': 'south-east Europe',
+  'Southern Europe': 'southern Europe', 'Western Asia': 'western Asia', 'South America': 'South America',
+  'Caribbean': 'the Caribbean', 'Australia and New Zealand': 'Oceania', 'Central Europe': 'central Europe',
+  'Eastern Africa': 'East Africa', 'Western Europe': 'western Europe', 'Western Africa': 'West Africa',
+  'Eastern Europe': 'eastern Europe', 'Central America': 'Central America', 'South-Eastern Asia': 'South-East Asia',
+  'Southern Africa': 'southern Africa', 'North America': 'North America', 'Eastern Asia': 'East Asia',
+  'Northern Europe': 'northern Europe', 'Northern Africa': 'North Africa', 'Central Asia': 'Central Asia',
+  'Melanesia': 'Melanesia, in the Pacific', 'Micronesia': 'Micronesia, in the Pacific', 'Polynesia': 'Polynesia, in the Pacific',
+};
+const where = (c) => PLACE[c.subregion] || c.region;
+const THE = new Set(['United Arab Emirates', 'Bahamas', 'Central African Republic', 'Republic of the Congo', 'Comoros',
+  'Dominican Republic', 'United Kingdom', 'Gambia', 'Maldives', 'Marshall Islands', 'Netherlands', 'Philippines',
+  'Solomon Islands', 'Seychelles', 'United States']);
+const named = (c) => (THE.has(c.name) ? `the ${c.name}` : c.name);
+function factFor(tile, cat) {
+  const f = FACTS[tile];
+  if (typeof f === 'string') return f;
+  if (f) {
+    const k = [cat.id, ...(cat.types || []), cat.kind, 'default'].find((key) => typeof f[key] === 'string');
+    if (k) return f[k];
+  }
+  const R = readings(tile);
+  const wantsCountry = cat.kind === 'country' || (cat.types || []).includes('country');
+  const wantsCapital = cat.kind === 'capital'; // not 'US state capitals' etc.: Victoria there is in Canada, not the Seychelles
+  const isos = [...new Set(R.countries)];
+  const caps = [...new Map(R.capitals.map((x) => [x.iso, x])).values()];
+  if (wantsCountry && isos.length === 1) {
+    const c = COUNTRIES[isos[0]];
+    const n = c.neighbours.length;
+    const names = c.neighbours.map((iso) => named(COUNTRIES[iso]));
+    const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+    const line = (borders) => `A ${c.landlocked ? 'landlocked ' : ''}country in ${where(c)}${borders}.${c.capital ? ` Capital: ${c.capital}.` : ''}`;
+    const full = line(n === 0 ? ' with no land borders'
+      : n === 1 ? ` whose only land neighbour is ${list}`
+      : n <= 4 ? `, bordering ${list}` : ` with ${n} land neighbours`);
+    return full.length <= 110 ? full : line(` with ${n} land neighbours`);
+  }
+  if (wantsCapital && caps.length === 1 && !caps[0].alt) {
+    const c = COUNTRIES[caps[0].iso];
+    return `The capital of ${named(c)}, in ${where(c)}.`;
+  }
+  return undefined;
+}
+{
+  const missing = new Map();
+  const bad = [];
+  PUZZLES.forEach((p) => p.groups.forEach(([id, ...tiles]) => {
+    const cat = catById.get(id);
+    for (const t of tiles) {
+      const line = factFor(t, cat);
+      if (!line) { if (!missing.has(t)) missing.set(t, new Set()); missing.get(t).add(cat.title); continue; }
+      if (line.length > 110) bad.push(`${t}: too long (${line.length})`);
+      if (new RegExp(`^${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}( is | was |, )`).test(line)) bad.push(`${t}: repeats its own name (it's shown beside the line)`);
+    }
+  }));
+  for (const k of Object.keys(FACTS)) if (!PUZZLES.some((p) => p.groups.some(([, ...ts]) => ts.includes(k)))) bad.push(`${k}: not in any puzzle`);
+  if (missing.size) {
+    failed++;
+    console.log(`\n✗ No line in tools/content/facts.mjs for ${missing.size} tiles:`);
+    for (const [t, c] of missing) console.log(`    ${t} (${[...c].join('; ')})`);
+  }
+  if (bad.length) { failed++; console.log(`\n✗ facts.mjs: ${[...new Set(bad)].join('; ')}`); }
+}
+
 console.log(`\n${PUZZLES.length} puzzles, ${failed} failing. ${CATEGORIES.length} categories, ${catUse.size} used. ${tileUse.size} distinct tiles.`);
 console.log(`Red herrings: ${herringTotal} tiles that truly fit a second group, ${decoyTotal} look-alike decoys.`);
 const lowTrap = results.filter((r) => !r.errors.length && r.warnings.some((w) => w.includes('red herrings'))).length;
@@ -412,7 +480,10 @@ const clash = (a, b) => a && b && [...cats(a)].some((c) => cats(b).has(c));
 const clashes = schedule.filter((e, k) => k > 0 && clash(schedule[k - 1], e)).length;
 if (clashes) console.log(`Note: ${clashes} days share a category with the day before.`);
 
-// Each group: [title, level, tiles, hint, note?]
+// Each group: [title, level, tiles, hint, note?]. Facts go in a file of their own, in the same order,
+// as nobody needs them until a puzzle is over.
+const levelOrder = (r) => r.groups.map((g, gi) => ({ g, level: r.levels[gi] })).sort((a, b) => a.level - b.level);
+const factsOut = schedule.map(({ r }) => levelOrder(r).map(({ g }) => g.tiles.map((t) => factFor(t, g.cat))));
 const out = schedule.map(({ p, r }) => r.groups
   .map((g, gi) => ({ g, level: r.levels[gi] }))
   .sort((a, b) => a.level - b.level)
@@ -434,6 +505,9 @@ if (!args.has('--check')) {
     + `export const EPOCH = '${EPOCH}';\n`
     + `export const PUZZLES = ${JSON.stringify(out)};\n`;
   writeFileSync(new URL('site/js/puzzles.js', ROOT), js);
+  writeFileSync(new URL('site/js/facts.js', ROOT), `// Generated by tools/check.mjs from tools/content/facts.mjs. Do not edit by hand.\n`
+    + `// One line per tile, in the same order as puzzles.js, for "About these places".\n`
+    + `export const FACTS = ${JSON.stringify(factsOut)};\n`);
 
   const lines = [`# Borderlines schedule and audit`, ``, `Generated by \`node tools/check.mjs\`. Each puzzle below passed the uniqueness check.`, ``];
   schedule.forEach(({ p, r, score }, k) => {
@@ -446,7 +520,7 @@ if (!args.has('--check')) {
     lines.push('');
   });
   writeFileSync(new URL('tools/schedule.md', ROOT), lines.join('\n'));
-  console.log(`Wrote site/js/puzzles.js and tools/schedule.md (${out.length} days, ${day(0)} to ${day(out.length - 1)}).`);
+  console.log(`Wrote site/js/puzzles.js, site/js/facts.js and tools/schedule.md (${out.length} days, ${day(0)} to ${day(out.length - 1)}).`);
 }
 
 if (args.has('--report')) {

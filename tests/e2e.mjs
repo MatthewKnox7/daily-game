@@ -144,7 +144,9 @@ async function layoutChecks(page, label) {
     }).map((t) => t.dataset.tile);
     // Links inside a sentence (.text-btn) are exempt, as WCAG allows for inline targets.
     const targets = [...document.querySelectorAll('button, a')].filter((b) => b.getClientRects().length && !b.closest('dialog:not([open])') && !b.classList.contains('skip-link') && !b.classList.contains('text-btn'));
-    const tooSmall = targets.filter((b) => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).map((b) => b.id || b.className || b.textContent.trim());
+    // A band's "About these places" button covers the whole band, so the band is its target.
+    const box = (b) => (b.classList.contains('band-learn') ? b.closest('.band') : b).getBoundingClientRect();
+    const tooSmall = targets.filter((b) => { const r = box(b); return r.width < 44 || r.height < 44; }).map((b) => b.id || b.className || b.textContent.trim());
     // The controls row must line up with the grid, not poke out past it.
     const grid = document.getElementById('grid').getBoundingClientRect();
     const overhang = [...document.querySelectorAll('#controls .btn')].filter((b) => b.getClientRects().length)
@@ -159,7 +161,7 @@ async function layoutChecks(page, label) {
 }
 
 async function contrastChecks(page, label) {
-  const pairs = await contrasts(page, '#grid .tile-label, .btn, .wordmark, .edition, .lede, .tries-label, .colophon p, .band-title, .band-tiles, .band-level, .slot-name, .slot-hint, .archive-label, .pill-btn, .text-btn, .result-more, .hint-btn, .hint-text, .hint-level, .hint-found, .hint-left');
+  const pairs = await contrasts(page, '#grid .tile-label, .btn, .wordmark, .edition, .lede, .tries-label, .colophon p, .band-title, .band-tiles, .band-level, .slot-name, .slot-hint, .archive-label, .pill-btn, .text-btn, .result-more, .hint-btn, .hint-text, .hint-level, .hint-found, .hint-left, .band-learn, .result-learn, .learn-title, .learn-row dt, .learn-row dd, .learn-tab');
   const bad = pairs.filter((p) => contrast(p.fg, p.bg) < 4.5).map((p) => `${p.text} ${contrast(p.fg, p.bg).toFixed(2)}`);
   check(bad.length === 0, `${label}: text contrast at least 4.5:1 (${bad.slice(0, 5).join('; ')})`);
 }
@@ -206,6 +208,7 @@ async function scenarioWin(browser, opts) {
       await guess(page, g.tiles);
       check(await page.locator('#solved .band').count() === n + 1, `${name}: band ${n + 1} revealed`);
       if (n === 0) {
+        check(await page.locator('.band-learn').count() === 0, `${name}: no place notes while the puzzle is being played`);
         await layoutChecks(page, `${name} after a solve`);
         await contrastChecks(page, `${name} after a solve`);
       }
@@ -238,6 +241,34 @@ async function scenarioWin(browser, opts) {
     check(await page.locator('#result').isVisible(), `${name}: result panel is shown`);
     await layoutChecks(page, `${name} finished`);
     await page.screenshot({ path: `${OUT}${name}-won.png`, fullPage: true });
+
+    // About these places: a band opens one line per place; the tabs switch groups.
+    const bands = page.locator('.band-learn:visible');
+    check(await bands.count() === 4, `${name}: every group offers notes on its places`);
+    await bands.nth(1).click();
+    await page.waitForFunction(() => document.getElementById('learn-dialog').open);
+    await page.waitForTimeout(600);
+    const shown = await page.evaluate(() => ({
+      title: document.querySelector('.learn-title').textContent,
+      lines: [...document.querySelectorAll('.learn-row dd')].map((d) => d.textContent.trim()),
+      names: [...document.querySelectorAll('.learn-row dt')].map((d) => d.textContent),
+    }));
+    const g1 = await page.evaluate(() => window.__borderlines.puzzle.groups);
+    const clicked = g1.find((g) => g.title === shown.title);
+    check(!!clicked && shown.names.join() === clicked.tiles.join(), `${name}: notes cover the group that was tapped`);
+    check(shown.lines.length === 4 && shown.lines.every((l) => l.length > 10), `${name}: one line for each place`);
+    await contrastChecks(page, `${name} place notes`);
+    await page.screenshot({ path: `${OUT}${name}-places.png` });
+    await page.locator('[data-learn-tab="3"]').click();
+    check((await page.locator('.learn-title').textContent()) === g1[3].title, `${name}: tabs switch to another group`);
+    check(await page.locator('[data-learn-tab="3"]').getAttribute('aria-pressed') === 'true', `${name}: the chosen tab is marked`);
+    await page.keyboard.press('Escape');
+    await closed(page, '#learn-dialog');
+    await page.locator('[data-learn-open]').click();
+    await page.waitForFunction(() => document.getElementById('learn-dialog').open);
+    check((await page.locator('.learn-title').textContent()) === g1[0].title, `${name}: "Read about them" starts with the first group`);
+    await page.locator('#learn-dialog .close-btn').click();
+    await closed(page, '#learn-dialog');
 
     // Reload after finishing: still finished, no second stats entry, no help.
     await page.reload();

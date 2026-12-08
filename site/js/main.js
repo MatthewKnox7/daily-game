@@ -152,15 +152,20 @@ function renderEdition() {
     : '';
 }
 
-function bandHTML(group, { missed = false, reveal = false } = {}) {
+function bandHTML(group, { missed = false, reveal = false, gi = -1 } = {}) {
   const lv = LEVELS[group.level - 1];
   const note = group.note ? `<span class="band-note">${escapeHTML(group.note)}</span>` : '';
+  // Once the puzzle is over, a band opens "About these places" (never during play: it would give groups away).
+  const learn = game.status !== 'playing' && gi >= 0
+    ? `<button type="button" class="band-learn" data-learn="${gi}" aria-haspopup="dialog">About these places<span class="visually-hidden">: ${escapeHTML(group.title)}</span></button>`
+    : '';
   const missedTag = missed ? '<span class="band-missed"> · not found</span>' : '';
   return `<div class="band band-${group.level}${missed ? ' missed' : ''}${reveal ? ' reveal' : ''}" role="group" aria-label="${lv.name}: ${escapeHTML(group.title)}${missed ? ', not found' : ''}">
     <span class="band-level">${pips(group.level)}${lv.name}${missedTag}</span>
     <span class="band-title">${escapeHTML(group.title)}</span>
     <span class="band-tiles">${escapeHTML(listJoin(group.tiles))}</span>
     ${note}
+    ${learn}
   </div>`;
 }
 
@@ -181,14 +186,14 @@ function renderKey(revealIndex = -1) {
 
   // Mobile: bands stacked above the grid, in the order found.
   els.solved.innerHTML = shown
-    .map(({ i, missed }) => bandHTML(puzzle.groups[i], { missed, reveal: i === revealIndex }))
+    .map(({ i, missed }) => bandHTML(puzzle.groups[i], { missed, reveal: i === revealIndex, gi: i }))
     .join('');
 
   // Desktop: a map key with one slot per level.
   const byLevel = [1, 2, 3, 4].map((lvl) => {
     const gi = puzzle.groups.findIndex((g) => g.level === lvl);
     const s = shown.find((x) => x.i === gi);
-    if (s) return bandHTML(puzzle.groups[gi], { missed: s.missed, reveal: gi === revealIndex });
+    if (s) return bandHTML(puzzle.groups[gi], { missed: s.missed, reveal: gi === revealIndex, gi });
     const lv = LEVELS[lvl - 1];
     const hint = hintedText(gi);
     const sub = hint
@@ -469,6 +474,7 @@ function focusAfterChange() {
 
 async function finish() {
   const day = game.day;
+  loadFacts().catch(() => {});
   const daily = !isArchive();
   if (daily) {
     stats = recordResult(stats, game);
@@ -530,6 +536,61 @@ function takeHint(group) {
   renderTries();
   hintDialog.querySelector(`[data-hint="${group}"]`)?.focus();
 }
+
+/* ---------- About these places ---------- */
+
+const learnDialog = $('learn-dialog');
+let factsPromise = null;
+/** One line per tile, loaded only once a puzzle is over. */
+function loadFacts() {
+  factsPromise ||= import('./facts.js').then((m) => m.FACTS).catch((err) => { factsPromise = null; throw err; });
+  return factsPromise;
+}
+
+function renderLearn(facts, gi, animate = false) {
+  $('learn-tabs').innerHTML = puzzle.groups.map((g, i) => {
+    const lv = LEVELS[g.level - 1];
+    return `<button type="button" class="learn-tab band-${g.level}" data-learn-tab="${i}" aria-pressed="${i === gi}">
+      <span class="slot-swatch">${pips(g.level)}</span><span class="learn-tab-name">${lv.name}</span></button>`;
+  }).join('');
+  const g = puzzle.groups[gi];
+  const lines = facts[gi] || [];
+  $('learn-group').innerHTML = `<div class="learn-card band-${g.level}${animate ? ' reveal' : ''}">
+      <h3 class="learn-title">${escapeHTML(g.title)}</h3>
+      ${g.note ? `<p class="learn-note">${escapeHTML(g.note)}</p>` : ''}
+      <dl class="learn-list">${g.tiles.map((t, i) => `<div class="learn-row"><dt>${escapeHTML(t)}</dt><dd>${escapeHTML(lines[i] || '')}</dd></div>`).join('')}</dl>
+    </div>`;
+}
+
+async function openLearn(gi = 0) {
+  if (game.status === 'playing' || busy) return;
+  let all;
+  try {
+    all = await loadFacts();
+  } catch {
+    toast('Couldn’t load the place notes. Check your connection and try again.', 2600);
+    return;
+  }
+  if (game.status === 'playing') return; // the day changed while loading
+  const facts = all[(viewing - 1) % all.length];
+  learnDialog.dataset.group = String(gi);
+  renderLearn(facts, gi);
+  openDialog(learnDialog);
+  learnDialog.facts = facts;
+}
+
+learnDialog.addEventListener('click', (e) => {
+  const tab = e.target.closest('[data-learn-tab]');
+  if (!tab || !learnDialog.facts) return;
+  const gi = Number(tab.dataset.learnTab);
+  renderLearn(learnDialog.facts, gi, true);
+  learnDialog.querySelector(`[data-learn-tab="${gi}"]`)?.focus();
+});
+document.addEventListener('click', (e) => {
+  const band = e.target.closest('[data-learn]');
+  if (band) openLearn(Number(band.dataset.learn));
+  else if (e.target.closest('[data-learn-open]')) openLearn(0);
+});
 
 /* ---------- Sharing ---------- */
 
@@ -825,7 +886,7 @@ window.addEventListener('popstate', () => {
   openDay(day ?? today, { push: false });
 });
 
-const dialogs = [helpDialog, statsDialog, archiveDialog, hintDialog];
+const dialogs = [helpDialog, statsDialog, archiveDialog, hintDialog, learnDialog];
 for (const dlg of dialogs) {
   dlg.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) closeDialog(dlg);
@@ -855,6 +916,7 @@ if (dayFromURL() !== null && !isArchive()) history.replaceState(null, '', window
 initMotion();
 renderLevelsList();
 render();
+if (game.status !== 'playing') loadFacts().catch(() => {});
 intro({ boundary: document.querySelector('.boundary'), brand: document.querySelector('.brand'), tiles: tileEls() });
 spotlight(els.grid);
 tick();

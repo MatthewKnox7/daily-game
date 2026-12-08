@@ -21,12 +21,12 @@ jobs:
       # Every puzzle has exactly one solution, every tile is fact-checked against
       # the category, and returning categories bring new tiles.
       - run: node tools/check.mjs --check
-      # The site reads site/js/puzzles.js, which is generated from tools/content/.
+      # The site reads site/js/puzzles.js and site/js/facts.js, which are generated from tools/content/.
       - name: Generated files are up to date
         run: |
           node tools/check.mjs
-          git diff --exit-code site/js/puzzles.js tools/schedule.md || {
-            echo "::error::Run 'node tools/check.mjs' and commit site/js/puzzles.js and tools/schedule.md"; exit 1; }
+          git diff --exit-code site/js/puzzles.js site/js/facts.js tools/schedule.md || {
+            echo "::error::Run 'node tools/check.mjs' and commit site/js/puzzles.js, site/js/facts.js and tools/schedule.md"; exit 1; }
 
   test:
     name: Browser tests

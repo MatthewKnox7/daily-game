@@ -1,6 +1,6 @@
 // Borderlines service worker: network first, cache as an offline fallback.
 // Bump VERSION when the list of core files changes.
-const VERSION = 'borderlines-v2';
+const VERSION = 'borderlines-v3';
 const CORE = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const CORE = [
   './js/main.js',
   './js/logic.js',
   './js/puzzles.js',
+  './js/facts.js',
   './js/motion.js',
   './vendor/gsap.min.js',
   './vendor/lenis.min.js',
