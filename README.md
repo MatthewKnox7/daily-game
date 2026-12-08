@@ -10,6 +10,7 @@ Everyone gets the same puzzle each day, and a new one starts at local midnight. 
 - A correct group is revealed with its theme. A wrong one costs a mistake. You have four.
 - **One away** means three of your four belong to the same group.
 - Many tiles look as if they fit two groups, but only one arrangement works.
+- Stuck? **Hint** gives a nudge towards one group's theme without naming it. Each hint costs a mistake, and there are none on your last try.
 
 Each puzzle has one group at each of four difficulty levels. A solved group shows its level as a colour, a small four-bar meter and a word, so colour is never the only cue. The colours only say how hard a group is: they are never a clue to the theme.
 
@@ -26,12 +27,17 @@ Puzzles get a little harder from Monday to Sunday.
 
 **Archive.** Tap the date under the title to open a calendar of every puzzle so far, back to No. 1 on 1 December 2026. Solved days are inked in, unsolved ones hatched, and started ones marked with a dot. Pick a day to play it or look back at how you did. Archive games are saved separately and don't count towards your statistics or streak. An archive puzzle has its own address (for example `#7` for No. 7), so the browser's Back button works and an archive result shares a link to that day.
 
-Your results are kept in your browser (`localStorage`): played, win rate, current and best streak, and mistakes per solved puzzle. **Share result** sends a grid of coloured squares, one row per guess, with the puzzle number. On phones it opens the share sheet; elsewhere it copies to the clipboard.
+**Hints.** The Hint button opens a sheet with one hint per difficulty level. Taking one costs a mistake (so a game with a hint is never "Flawless", and counts with its mistakes in the statistics), and the hint stays on the board until that group is found. Hints are written in `tools/content/hints.mjs`, one per category, and the checker refuses any hint that shares a word with its group's title or names one of the puzzle's tiles.
+
+**About these places.** Once a puzzle is over, won or lost, tap any group (or **Read about them** under the result) for one line about each of its places. The Okavango, for example, is a "River that never reaches the sea: it spreads into a vast swampy delta in Botswana." It never appears during play, so it can't make a puzzle easier, but next time that river or peak turns up it won't be a stranger. The lines live in `tools/content/facts.mjs`. Countries and capitals get theirs from the country data (where they are, what they border, their capital) unless one is written by hand.
+
+Your results are kept in your browser (`localStorage`): played, win rate, current and best streak, and mistakes per solved puzzle. **Share result** sends a grid of coloured squares, one row per guess, with the puzzle number. A hint shows as 💡 beside the colour of the group it was for, at the point it was taken. On phones it opens the share sheet; elsewhere it copies to the clipboard.
 
 ```
 Borderlines No. 3
-Solved with 1 mistake
+Solved with 1 mistake and 1 hint
 🟦🟦🟦🟩
+💡🟫
 🟫🟫🟫🟫
 🟨🟨🟨🟨
 🟩🟩🟩🟩
@@ -74,13 +80,15 @@ npm test
 
 ## Adding puzzles
 
-Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The checker builds `site/js/puzzles.js`, which is the only file the game reads. Never edit `site/js/puzzles.js` by hand.
+Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The checker builds `site/js/puzzles.js` and `site/js/facts.js`, the only content files the game reads (facts load only once a puzzle is over). Never edit either by hand.
 
 | File | What it holds |
 | --- | --- |
 | `tools/content/puzzles.mjs` | Every puzzle: four groups, each `[category id, four tiles]`, from Easy to Hardest. |
 | `tools/content/categories.mjs` | The category bank. Country categories are computed from `tools/data/countries.json`; the rest are member lists. Each has `members`, `maybe` (arguable, so never used beside that category) and `no` (checked non-members). |
 | `tools/content/tiles.mjs` | Every tile that appears, with what else it can be (river, island, region, city…). The checker refuses a tile with no entry, so each new tile is looked at once. |
+| `tools/content/hints.mjs` | One hint per category: a nudge towards the theme that must not give it away. Every `border-*` category shares one. |
+| `tools/content/facts.mjs` | One short line per tile for "About these places". A tile that means different things in different groups (Victoria: a lake, an island, a state…) has one line per category id or type. |
 | `tools/content/decisions.mjs` | Hand-checked answers to the checker's questions, e.g. "is Corsica a region of Italy?" (no). New answers go at the top of the `MORE` list. |
 
 ### Steps
@@ -94,7 +102,7 @@ Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The ch
      ['anagram-countries', 'Peru', 'Yemen', 'Spain', 'Oman'],
    ] },
    ```
-2. **Give any new tile** an entry in `tiles.mjs`, listing every other kind of place it could be.
+2. **Give any new tile** an entry in `tiles.mjs`, listing every other kind of place it could be, and add it to `SPECIALIST` if most players won't know it. Give it a line in `facts.mjs` too (countries and capitals already have one). A new category also needs a hint in `hints.mjs`.
 3. **Run the checker**:
    ```bash
    node tools/check.mjs --check
@@ -104,7 +112,7 @@ Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The ch
    ```bash
    node tools/check.mjs
    ```
-   Commit `site/js/puzzles.js` and `tools/schedule.md` along with your content changes. CI fails if they are out of date.
+   Commit `site/js/puzzles.js`, `site/js/facts.js` and `tools/schedule.md` along with your content changes. CI fails if they are out of date.
 
 ### What the checker requires
 
@@ -112,6 +120,9 @@ Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The ch
 - No tile is arguable for any group in its puzzle. For example, Kosovo is never used beside a border category.
 - There is exactly one way to split the 16 tiles into the four groups.
 - A category used again repeats at most one tile from each earlier group, so a returning theme is a new puzzle.
+- Every group has a hint that doesn't give it away: no word shared with the group's title (so "Canals" can't hint "canal") and none of the puzzle's tiles.
+- Every group can be worked out from places people know. `SPECIALIST` in `tiles.mjs` lists the places a well-read player could fairly never have heard of (Lake Walen, the Kolyma, Ras Dashen). A puzzle may use at most two, at most one per group, and only in the Hard and Hardest groups.
+- Every tile has a line in `facts.mjs` (or one made from the country data), under 110 characters, that doesn't open by repeating the tile's name.
 
 It also counts red herrings: tiles that really do fit a second group. Every puzzle should have at least two, and the checker warns when one doesn't. Herrings are safest when all the double-fitters for a pair of groups sit on the same side. For example, Mali and Burkina Faso both border Ivory Coast and lie on the Prime Meridian, so both go in the border group, and the Prime Meridian group gets tiles that fit only there.
 
@@ -131,13 +142,15 @@ node tools/suggest.mjs spec.json
 
 - `--report` prints every puzzle with its traps.
 - `--questions` lists every pair still waiting for a hand-checked answer.
-- `suggest.mjs` takes a pool of candidate tiles for each of four categories and finds 16-tile selections with exactly one solution and the most red herrings. Its header explains the format.
+- `suggest.mjs` takes a pool of candidate tiles for each of four categories and finds 16-tile selections with exactly one solution and the most red herrings. Its header explains the format. To rework an existing puzzle, set `EDIT` to its position so its own tiles don't count against it.
 
 ### The schedule
 
-Puzzle No. 1 is Tuesday 1 December 2026 (`EPOCH` in `tools/check.mjs`). The checker sorts puzzles into seven difficulty bands, from Monday to Sunday, laid out from Monday 7 December (`FIRST_MONDAY`), and writes the order to `tools/schedule.md` for review. After the last puzzle the cycle starts again. Adding puzzles reshuffles days that haven't been played yet, so add them in whole weeks where you can.
+Puzzle No. 1 is Tuesday 1 December 2026 (`EPOCH` in `tools/check.mjs`). `tools/content/calendar.mjs` lists which puzzle runs on each day, by its position in `puzzles.mjs`, so every puzzle keeps its date: editing a puzzle in place changes that day only. Puzzles get a little harder from Monday to Sunday. The checker writes the full order to `tools/schedule.md` for review. After the last puzzle the cycle starts again.
 
-The game opened on 8 December with an archive back to 1 December. The six days before the first Monday borrow the Tuesday-to-Sunday puzzles of the final full week, so the weekly difficulty ramp still holds and every date from 7 December kept the puzzle it was first published with. Moving the start date renumbers every puzzle, so the game renumbers saved games and stats to match the first time it loads (`migrateStorage` in `site/js/main.js`).
+New puzzles go after the calendar's last day. `node tools/check.mjs --extend` gives them dates, sorted into the Monday-to-Sunday ramp, so add them in whole weeks where you can. Never reorder days that have already been played. Days still to come can be swapped, for example so the same theme doesn't run two days in a row.
+
+The game opened on 8 December with an archive back to 1 December. Moving the start date renumbers every puzzle, so the game renumbers saved games and stats to match the first time it loads (`migrateStorage` in `site/js/main.js`).
 
 ### Country data
 
@@ -168,6 +181,7 @@ site/                 the game (what gets published)
   js/logic.js         rules, daily seed, stats, share text (no DOM)
   js/motion.js        animation layer (GSAP, Lenis); the game works without it
   js/puzzles.js       generated by tools/check.mjs
+  js/facts.js         generated: "About these places", loaded once a puzzle is over
   sw.js               offline support (network first, cache fallback)
   vendor/             GSAP and Lenis, self-hosted, with their licences
   fonts/ icons/
@@ -176,7 +190,7 @@ tools/
   suggest.mjs         authoring helper
   icons.mjs           renders the PNG icons from favicon.svg
   build-countries.mjs rebuilds tools/data/countries.json
-  content/            puzzles, categories, tiles, decisions
+  content/            puzzles, categories, tiles, hints, facts, decisions, calendar
   schedule.md         generated: which puzzle runs on which day, with its traps
 tests/e2e.mjs         browser tests
 ```

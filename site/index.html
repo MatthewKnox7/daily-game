@@ -62,14 +62,21 @@
       </div>
 
       <section class="key key-mobile" id="solved" aria-label="Solved groups"></section>
+      <ul class="hint-notes" id="hint-notes" aria-label="Hints taken" hidden></ul>
 
       <div class="grid" id="grid" role="group" aria-label="Tiles. Select four that belong together." aria-describedby="grid-hint"></div>
       <p class="visually-hidden" id="grid-hint">Use the arrow keys to move between tiles and Space or Enter to select.</p>
 
       <div class="tries" id="tries">
-        <span class="tries-label">Mistakes left</span>
-        <span class="scalebar" id="scalebar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="visually-hidden" id="tries-sr"></span>
+        <span class="tries-meter">
+          <span class="tries-label">Mistakes left</span>
+          <span class="scalebar" id="scalebar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="visually-hidden" id="tries-sr"></span>
+        </span>
+        <button type="button" class="hint-btn" id="hint-btn" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
+          <span>Hint</span>
+        </button>
       </div>
 
       <div class="controls" id="controls">
@@ -87,6 +94,7 @@
       <section class="result" id="result" hidden aria-labelledby="result-title">
         <h2 class="result-title" id="result-title" tabindex="-1"></h2>
         <p class="result-sub" id="result-sub"></p>
+        <p class="result-learn">New to some of these places? <button type="button" class="text-btn" data-learn-open aria-haspopup="dialog">Read about them</button></p>
         <div class="result-actions">
           <button type="button" class="btn btn-primary" id="share-btn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11v8.5h12V11"/></svg>
@@ -121,6 +129,8 @@
         <li>Get it right and the group&rsquo;s theme is revealed. You can make <strong>four mistakes</strong>.</li>
         <li><strong>One away</strong> means three of your four belong to the same group.</li>
         <li>Plenty of tiles look as if they fit two groups, but only one arrangement works.</li>
+        <li>Stuck? Press <strong>Hint</strong> for a nudge towards one group&rsquo;s theme. Each hint costs a mistake, and there are none on your last try.</li>
+        <li>Never heard of a place? Once the puzzle is over, tap a group to read a line about each of its places.</li>
         <li>A solved group&rsquo;s colour shows how hard it was. Colours are never a clue to the theme.</li>
         <li>Missed a day? Tap the date under the title to open the <strong>archive</strong> and play earlier puzzles.</li>
       </ul>
@@ -182,6 +192,35 @@
         <li><i class="day is-today"></i>Today</li>
       </ul>
       <p class="sheet-small">Archive games don&rsquo;t count towards your statistics or streak.</p>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="hint-dialog" data-lenis-prevent aria-labelledby="hint-title">
+    <div class="sheet-inner">
+      <header class="sheet-head">
+        <h2 id="hint-title" tabindex="-1" autofocus>Hints</h2>
+        <button class="icon-btn close-btn" type="button" aria-label="Close" data-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+        </button>
+      </header>
+      <p class="sheet-lede">A hint points towards a group&rsquo;s theme without giving it away. <strong>Each one costs a mistake.</strong></p>
+      <p class="hint-left" id="hint-left" aria-live="polite"></p>
+      <ul class="hint-list" id="hint-list"></ul>
+      <p class="sheet-small" id="hint-last" hidden>No more hints: you&rsquo;re down to your last try.</p>
+      <button type="button" class="btn btn-primary btn-wide" data-close>Back to the puzzle</button>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="learn-dialog" data-lenis-prevent aria-labelledby="learn-title">
+    <div class="sheet-inner">
+      <header class="sheet-head">
+        <h2 id="learn-title" tabindex="-1" autofocus>About these places</h2>
+        <button class="icon-btn close-btn" type="button" aria-label="Close" data-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+        </button>
+      </header>
+      <div class="learn-tabs" id="learn-tabs" role="group" aria-label="Groups"></div>
+      <div id="learn-group" aria-live="polite"></div>
+      <button type="button" class="btn btn-primary btn-wide" data-close>Done</button>
     </div>
   </dialog>
 

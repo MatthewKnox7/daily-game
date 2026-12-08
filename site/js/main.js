@@ -2,7 +2,7 @@ import { EPOCH, PUZZLES } from './puzzles.js';
 import {
   LEVELS, MAX_MISTAKES, dayNumber, dateForDay, msUntilMidnight, formatCountdown,
   newGame, isValidGame, applyGuess, shuffle, emptyStats, normaliseStats,
-  recordResult, shareText, epochShift, shiftSaved, progressOf,
+  recordResult, shareText, epochShift, shiftSaved, progressOf, applyHint, hintsAllowed, costPhrase,
 } from './logic.js';
 import {
   animated, reduceMotion, initMotion, pauseScroll, reveal, intro, press, hop, shake, positions, flip, union,
@@ -76,7 +76,7 @@ const listJoin = (items) => items.join(', ');
 function puzzleForDay(day) {
   const raw = PUZZLES[(day - 1) % PUZZLES.length];
   return {
-    groups: raw.map(([title, level, tiles, note]) => ({ title, level, tiles, note })),
+    groups: raw.map(([title, level, tiles, hint, note]) => ({ title, level, tiles, hint, note })),
   };
 }
 
@@ -132,6 +132,8 @@ const els = {
   editionBtn: $('edition-btn'),
   archiveBar: $('archive-bar'),
   archiveLabel: $('archive-label'),
+  hintBtn: $('hint-btn'),
+  hintNotes: $('hint-notes'),
 };
 
 const longDate = (day) => dateForDay(EPOCH, day).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -150,15 +152,20 @@ function renderEdition() {
     : '';
 }
 
-function bandHTML(group, { missed = false, reveal = false } = {}) {
+function bandHTML(group, { missed = false, reveal = false, gi = -1 } = {}) {
   const lv = LEVELS[group.level - 1];
   const note = group.note ? `<span class="band-note">${escapeHTML(group.note)}</span>` : '';
+  // Once the puzzle is over, a band opens "About these places" (never during play: it would give groups away).
+  const learn = game.status !== 'playing' && gi >= 0
+    ? `<button type="button" class="band-learn" data-learn="${gi}" aria-haspopup="dialog">About these places<span class="visually-hidden">: ${escapeHTML(group.title)}</span></button>`
+    : '';
   const missedTag = missed ? '<span class="band-missed"> · not found</span>' : '';
   return `<div class="band band-${group.level}${missed ? ' missed' : ''}${reveal ? ' reveal' : ''}" role="group" aria-label="${lv.name}: ${escapeHTML(group.title)}${missed ? ', not found' : ''}">
     <span class="band-level">${pips(group.level)}${lv.name}${missedTag}</span>
     <span class="band-title">${escapeHTML(group.title)}</span>
     <span class="band-tiles">${escapeHTML(listJoin(group.tiles))}</span>
     ${note}
+    ${learn}
   </div>`;
 }
 
@@ -179,21 +186,43 @@ function renderKey(revealIndex = -1) {
 
   // Mobile: bands stacked above the grid, in the order found.
   els.solved.innerHTML = shown
-    .map(({ i, missed }) => bandHTML(puzzle.groups[i], { missed, reveal: i === revealIndex }))
+    .map(({ i, missed }) => bandHTML(puzzle.groups[i], { missed, reveal: i === revealIndex, gi: i }))
     .join('');
 
   // Desktop: a map key with one slot per level.
   const byLevel = [1, 2, 3, 4].map((lvl) => {
     const gi = puzzle.groups.findIndex((g) => g.level === lvl);
     const s = shown.find((x) => x.i === gi);
-    if (s) return bandHTML(puzzle.groups[gi], { missed: s.missed, reveal: gi === revealIndex });
+    if (s) return bandHTML(puzzle.groups[gi], { missed: s.missed, reveal: gi === revealIndex, gi });
     const lv = LEVELS[lvl - 1];
-    return `<div class="slot band-${lvl}">
+    const hint = hintedText(gi);
+    const sub = hint
+      ? `<span class="slot-hint hint-text"><span class="visually-hidden">Hint: </span>${escapeHTML(hint)}</span>`
+      : '<span class="slot-hint">Not found yet</span>';
+    return `<div class="slot band-${lvl}${hint ? ' hinted' : ''}">
       <span class="slot-swatch">${pips(lvl)}</span>
-      <span><span class="slot-name">${lv.name}</span><span class="slot-hint">Not found yet</span></span>
+      <span><span class="slot-name">${lv.name}</span>${sub}</span>
     </div>`;
   });
   els.legend.innerHTML = `<h2 class="key-heading">Key</h2>${byLevel.join('')}`;
+
+  // Mobile: hints taken for groups not yet found, in level order.
+  const notes = [1, 2, 3, 4]
+    .map((lvl) => puzzle.groups.findIndex((g) => g.level === lvl))
+    .filter((gi) => hintedText(gi) && !shown.some((x) => x.i === gi))
+    .map((gi) => {
+      const lv = LEVELS[puzzle.groups[gi].level - 1];
+      return `<li class="band-${puzzle.groups[gi].level}"><span class="hint-level">${pips(puzzle.groups[gi].level)}${lv.name}</span>
+        <span class="hint-text"><span class="visually-hidden">hint: </span>${escapeHTML(hintedText(gi))}</span></li>`;
+    });
+  els.hintNotes.innerHTML = notes.join('');
+  els.hintNotes.hidden = !notes.length || game.status !== 'playing';
+}
+
+/** The hint for a group, if one has been taken and the group is still unsolved. */
+function hintedText(gi) {
+  if (game.status !== 'playing' || game.solved.includes(gi)) return '';
+  return (game.hints || []).some((h) => h.group === gi) ? puzzle.groups[gi].hint : '';
 }
 
 function renderGrid() {
@@ -261,6 +290,7 @@ function renderControls() {
   els.shuffle.disabled = busy;
   els.clear.disabled = busy || game.selected.length === 0;
   els.submit.disabled = busy || game.selected.length !== 4;
+  els.hintBtn.disabled = busy;
 }
 
 function renderResult() {
@@ -273,9 +303,9 @@ function renderResult() {
   $('result-countdown').hidden = archive;
   $('result-more').hidden = archive;
   if (game.status === 'won') {
+    // A hint counts as a mistake, so a game with hints is never flawless.
     els.resultTitle.textContent = game.mistakes === 0 ? 'Flawless' : 'Solved';
-    const m = game.mistakes;
-    els.resultSub.textContent = m === 0 ? 'All four groups, no mistakes.' : `All four groups, with ${m} mistake${m === 1 ? '' : 's'}.`;
+    els.resultSub.textContent = game.mistakes === 0 ? 'All four groups, no mistakes.' : `All four groups, with ${costPhrase(game)}.`;
   } else {
     els.resultTitle.textContent = 'Out of tries';
     els.resultSub.textContent = `You found ${game.solved.length} of 4 groups. The ones you missed are marked “not found”.`;
@@ -444,6 +474,7 @@ function focusAfterChange() {
 
 async function finish() {
   const day = game.day;
+  loadFacts().catch(() => {});
   const daily = !isArchive();
   if (daily) {
     stats = recordResult(stats, game);
@@ -458,6 +489,108 @@ async function finish() {
   await wait(1100);
   if (viewing === day) openStats();
 }
+
+/* ---------- Hints ---------- */
+
+const hintDialog = $('hint-dialog');
+
+function renderHints(revealed = -1) {
+  const left = MAX_MISTAKES - game.mistakes;
+  $('hint-left').textContent = `${left} ${left === 1 ? 'mistake' : 'mistakes'} left`;
+  const allowed = hintsAllowed(game);
+  $('hint-list').innerHTML = [1, 2, 3, 4].map((lvl) => {
+    const gi = puzzle.groups.findIndex((g) => g.level === lvl);
+    const g = puzzle.groups[gi];
+    const lv = LEVELS[lvl - 1];
+    let body;
+    if (game.solved.includes(gi)) {
+      body = `<span class="hint-found">Found: ${escapeHTML(g.title)}</span>`;
+    } else if ((game.hints || []).some((h) => h.group === gi)) {
+      body = `<p class="hint-text${gi === revealed ? ' reveal' : ''}" tabindex="-1" data-hint="${gi}">${escapeHTML(g.hint)}</p>`;
+    } else {
+      body = `<button type="button" class="btn hint-take" data-group="${gi}"${allowed ? '' : ' disabled'}
+        aria-label="Show the ${lv.name} hint. Costs a mistake">Show hint</button>`;
+    }
+    return `<li class="hint-row band-${lvl}">
+      <span class="slot-swatch">${pips(lvl)}</span>
+      <span class="hint-body"><span class="slot-name">${lv.name}</span>${body}</span>
+    </li>`;
+  }).join('');
+  const offer = [0, 1, 2, 3].some((gi) => !game.solved.includes(gi) && !(game.hints || []).some((h) => h.group === gi));
+  $('hint-last').hidden = allowed || !offer;
+}
+
+function openHints() {
+  if (game.status !== 'playing' || busy) return;
+  renderHints();
+  openDialog(hintDialog);
+}
+
+function takeHint(group) {
+  const next = applyHint(game, group);
+  if (!next) return;
+  game = next;
+  saveGame();
+  renderHints(group);
+  renderKey();
+  renderTries();
+  hintDialog.querySelector(`[data-hint="${group}"]`)?.focus();
+}
+
+/* ---------- About these places ---------- */
+
+const learnDialog = $('learn-dialog');
+let factsPromise = null;
+/** One line per tile, loaded only once a puzzle is over. */
+function loadFacts() {
+  factsPromise ||= import('./facts.js').then((m) => m.FACTS).catch((err) => { factsPromise = null; throw err; });
+  return factsPromise;
+}
+
+function renderLearn(facts, gi, animate = false) {
+  $('learn-tabs').innerHTML = puzzle.groups.map((g, i) => {
+    const lv = LEVELS[g.level - 1];
+    return `<button type="button" class="learn-tab band-${g.level}" data-learn-tab="${i}" aria-pressed="${i === gi}">
+      <span class="slot-swatch">${pips(g.level)}</span><span class="learn-tab-name">${lv.name}</span></button>`;
+  }).join('');
+  const g = puzzle.groups[gi];
+  const lines = facts[gi] || [];
+  $('learn-group').innerHTML = `<div class="learn-card band-${g.level}${animate ? ' reveal' : ''}">
+      <h3 class="learn-title">${escapeHTML(g.title)}</h3>
+      ${g.note ? `<p class="learn-note">${escapeHTML(g.note)}</p>` : ''}
+      <dl class="learn-list">${g.tiles.map((t, i) => `<div class="learn-row"><dt>${escapeHTML(t)}</dt><dd>${escapeHTML(lines[i] || '')}</dd></div>`).join('')}</dl>
+    </div>`;
+}
+
+async function openLearn(gi = 0) {
+  if (game.status === 'playing' || busy) return;
+  let all;
+  try {
+    all = await loadFacts();
+  } catch {
+    toast('Couldn’t load the place notes. Check your connection and try again.', 2600);
+    return;
+  }
+  if (game.status === 'playing') return; // the day changed while loading
+  const facts = all[(viewing - 1) % all.length];
+  learnDialog.dataset.group = String(gi);
+  renderLearn(facts, gi);
+  openDialog(learnDialog);
+  learnDialog.facts = facts;
+}
+
+learnDialog.addEventListener('click', (e) => {
+  const tab = e.target.closest('[data-learn-tab]');
+  if (!tab || !learnDialog.facts) return;
+  const gi = Number(tab.dataset.learnTab);
+  renderLearn(learnDialog.facts, gi, true);
+  learnDialog.querySelector(`[data-learn-tab="${gi}"]`)?.focus();
+});
+document.addEventListener('click', (e) => {
+  const band = e.target.closest('[data-learn]');
+  if (band) openLearn(Number(band.dataset.learn));
+  else if (e.target.closest('[data-learn-open]')) openLearn(0);
+});
 
 /* ---------- Sharing ---------- */
 
@@ -725,6 +858,11 @@ els.grid.addEventListener('keydown', onGridKey);
 els.shuffle.addEventListener('click', doShuffle);
 els.clear.addEventListener('click', doClear);
 els.submit.addEventListener('click', doSubmit);
+els.hintBtn.addEventListener('click', openHints);
+$('hint-list').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-group]');
+  if (btn && !btn.disabled) takeHint(Number(btn.dataset.group));
+});
 $('share-btn').addEventListener('click', doShare);
 $('share-btn-2').addEventListener('click', doShare);
 $('result-stats-btn').addEventListener('click', openStats);
@@ -748,7 +886,7 @@ window.addEventListener('popstate', () => {
   openDay(day ?? today, { push: false });
 });
 
-const dialogs = [helpDialog, statsDialog, archiveDialog];
+const dialogs = [helpDialog, statsDialog, archiveDialog, hintDialog, learnDialog];
 for (const dlg of dialogs) {
   dlg.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) closeDialog(dlg);
@@ -778,6 +916,7 @@ if (dayFromURL() !== null && !isArchive()) history.replaceState(null, '', window
 initMotion();
 renderLevelsList();
 render();
+if (game.status !== 'playing') loadFacts().catch(() => {});
 intro({ boundary: document.querySelector('.boundary'), brand: document.querySelector('.brand'), tiles: tileEls() });
 spotlight(els.grid);
 tick();

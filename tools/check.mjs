@@ -10,21 +10,27 @@
 //   2. no tile is arguable for any group in the puzzle;
 //   3. exactly ONE way exists to split the 16 tiles into the four categories;
 //   4. every tile/category pair the data can't settle has been decided by hand;
-//   5. a category used again repeats at most one tile from each earlier group.
+//   5. a category used again repeats at most one tile from each earlier group;
+//   6. every group has a hint that gives away neither its title nor any tile;
+//   7. at most two specialist tiles (see tiles.mjs), one per group, only in Hard and Hardest;
+//   8. every tile has a line in facts.mjs (or a country or capital line made from the data).
 // It also counts red herrings: tiles that genuinely fit another group too,
 // and decoys that look like they might (e.g. a river that isn't African).
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import CATEGORIES from './content/categories.mjs';
-import READINGS from './content/tiles.mjs';
+import READINGS, { SPECIALIST } from './content/tiles.mjs';
 import PUZZLES from './content/puzzles.mjs';
 import DECISIONS from './content/decisions.mjs';
+import HINTS from './content/hints.mjs';
+import CALENDAR from './content/calendar.mjs';
+import FACTS from './content/facts.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const COUNTRIES = JSON.parse(readFileSync(new URL('tools/data/countries.json', ROOT), 'utf8'));
 const EPOCH = '2026-12-01'; // puzzle No. 1: Borderlines opened on 8 December with an archive back to here
-const FIRST_MONDAY = '2026-12-07'; // the weekly difficulty ramp is laid out from this Monday
+
 const args = new Set(process.argv.slice(2));
 
 export const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -285,11 +291,127 @@ PUZZLES.forEach((p, i) => p.groups.forEach(([id, ...tiles]) => {
   seenGroups.get(id).push([i, tiles]);
 }));
 
+// Hints: present for every category in use, and never a giveaway.
+const HINT_STOP = new Set(['countries', 'country', 'capital', 'capitals', 'city', 'cities', 'their', 'they', 'them',
+  'that', 'with', 'share', 'named', 'after', 'also', 'more', 'than', 'through', 'along', 'made', 'which', 'what',
+  'place', 'places', 'every', 'each', 'there', 'from', 'into', 'once', 'part']);
+const stem = (w) => w.replace(/(ies)$/, 'y').replace(/(es|s)$/, '');
+const words = (s) => (s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().match(/[a-z]+/g) || [])
+  .filter((w) => w.length >= 4 && !HINT_STOP.has(w)).map(stem);
+const hintFor = (id) => HINTS[id] ?? (id.startsWith('border-') ? HINTS['border-*'] : undefined);
+const catById = new Map(CATEGORIES.map((c) => [c.id, c]));
+const missingHints = [...catUse.keys()].filter((id) => !hintFor(id));
+if (missingHints.length) {
+  failed++;
+  console.log(`
+✗ No hint in tools/content/hints.mjs for: ${missingHints.join(', ')}`);
+}
+PUZZLES.forEach((p, i) => p.groups.forEach(([id]) => {
+  const hint = hintFor(id);
+  if (!hint) return;
+  const title = catById.get(id)?.title || '';
+  const leaks = words(hint).filter((w) => words(title).includes(w));
+  const allTiles = p.groups.flatMap(([, ...ts]) => ts);
+  const said = allTiles.filter((t) => new RegExp(`(^|[^a-z])${norm(t).replace(/[^a-z0-9]/g, '')}([^a-z]|$)`)
+    .test(hint.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ')));
+  if (leaks.length || said.length) {
+    failed++;
+    console.log(`
+✗ Puzzle ${i + 1}: the hint for "${title}" gives too much away (${[...leaks, ...said].join(', ')})`);
+  }
+}));
+
+// Fame: every group must be workable from places most players know.
+{
+  const fame = [];
+  PUZZLES.forEach((p, pi) => {
+    const r = results[pi];
+    if (!r.levels) return; // already failing for another reason
+    const found = [];
+    p.groups.forEach(([id, ...tiles], gi) => {
+      const rare = tiles.filter((t) => SPECIALIST.has(t));
+      const level = r.levels[gi];
+      if (rare.length && level < 3) fame.push(`✗ Puzzle ${pi + 1}: specialist ${rare.join(', ')} in a ${level === 1 ? 'Easy' : 'Medium'} group (${id})`);
+      if (rare.length > 1) fame.push(`✗ Puzzle ${pi + 1}: ${rare.length} specialist tiles in one group (${id}: ${rare.join(', ')})`);
+      found.push(...rare);
+    });
+    if (found.length > 2) fame.push(`✗ Puzzle ${pi + 1}: ${found.length} specialist tiles (${found.join(', ')}); at most two`);
+  });
+  failed += fame.length;
+  for (const f of fame) console.log(`\n${f}`);
+}
+
 const overusedCats = [...catUse].filter(([, n]) => n > 3);
 const overusedTiles = [...tileUse].filter(([, n]) => n > 3);
 
 const herringTotal = results.reduce((n, r) => n + (r.herrings?.length || 0), 0);
 const decoyTotal = results.reduce((n, r) => n + (r.decoys?.length || 0), 0);
+// Facts: one line per tile, for "About these places" once a puzzle is over.
+const PLACE = {
+  'Southern Asia': 'South Asia', 'Middle Africa': 'Central Africa', 'Southeast Europe': 'south-east Europe',
+  'Southern Europe': 'southern Europe', 'Western Asia': 'western Asia', 'South America': 'South America',
+  'Caribbean': 'the Caribbean', 'Australia and New Zealand': 'Oceania', 'Central Europe': 'central Europe',
+  'Eastern Africa': 'East Africa', 'Western Europe': 'western Europe', 'Western Africa': 'West Africa',
+  'Eastern Europe': 'eastern Europe', 'Central America': 'Central America', 'South-Eastern Asia': 'South-East Asia',
+  'Southern Africa': 'southern Africa', 'North America': 'North America', 'Eastern Asia': 'East Asia',
+  'Northern Europe': 'northern Europe', 'Northern Africa': 'North Africa', 'Central Asia': 'Central Asia',
+  'Melanesia': 'Melanesia, in the Pacific', 'Micronesia': 'Micronesia, in the Pacific', 'Polynesia': 'Polynesia, in the Pacific',
+};
+const where = (c) => PLACE[c.subregion] || c.region;
+const THE = new Set(['United Arab Emirates', 'Bahamas', 'Central African Republic', 'Republic of the Congo', 'Comoros',
+  'Dominican Republic', 'United Kingdom', 'Gambia', 'Maldives', 'Marshall Islands', 'Netherlands', 'Philippines',
+  'Solomon Islands', 'Seychelles', 'United States']);
+const named = (c) => (THE.has(c.name) ? `the ${c.name}` : c.name);
+function factFor(tile, cat) {
+  const f = FACTS[tile];
+  if (typeof f === 'string') return f;
+  if (f) {
+    const k = [cat.id, ...(cat.types || []), cat.kind, 'default'].find((key) => typeof f[key] === 'string');
+    if (k) return f[k];
+  }
+  const R = readings(tile);
+  const wantsCountry = cat.kind === 'country' || (cat.types || []).includes('country');
+  const wantsCapital = cat.kind === 'capital'; // not 'US state capitals' etc.: Victoria there is in Canada, not the Seychelles
+  const isos = [...new Set(R.countries)];
+  const caps = [...new Map(R.capitals.map((x) => [x.iso, x])).values()];
+  if (wantsCountry && isos.length === 1) {
+    const c = COUNTRIES[isos[0]];
+    const n = c.neighbours.length;
+    const names = c.neighbours.map((iso) => named(COUNTRIES[iso]));
+    const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+    const line = (borders) => `A ${c.landlocked ? 'landlocked ' : ''}country in ${where(c)}${borders}.${c.capital ? ` Capital: ${c.capital}.` : ''}`;
+    const full = line(n === 0 ? ' with no land borders'
+      : n === 1 ? ` whose only land neighbour is ${list}`
+      : n <= 4 ? `, bordering ${list}` : ` with ${n} land neighbours`);
+    return full.length <= 110 ? full : line(` with ${n} land neighbours`);
+  }
+  if (wantsCapital && caps.length === 1 && !caps[0].alt) {
+    const c = COUNTRIES[caps[0].iso];
+    return `The capital of ${named(c)}, in ${where(c)}.`;
+  }
+  return undefined;
+}
+{
+  const missing = new Map();
+  const bad = [];
+  PUZZLES.forEach((p) => p.groups.forEach(([id, ...tiles]) => {
+    const cat = catById.get(id);
+    for (const t of tiles) {
+      const line = factFor(t, cat);
+      if (!line) { if (!missing.has(t)) missing.set(t, new Set()); missing.get(t).add(cat.title); continue; }
+      if (line.length > 110) bad.push(`${t}: too long (${line.length})`);
+      if (new RegExp(`^${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}( is | was |, )`).test(line)) bad.push(`${t}: repeats its own name (it's shown beside the line)`);
+    }
+  }));
+  for (const k of Object.keys(FACTS)) if (!PUZZLES.some((p) => p.groups.some(([, ...ts]) => ts.includes(k)))) bad.push(`${k}: not in any puzzle`);
+  if (missing.size) {
+    failed++;
+    console.log(`\n✗ No line in tools/content/facts.mjs for ${missing.size} tiles:`);
+    for (const [t, c] of missing) console.log(`    ${t} (${[...c].join('; ')})`);
+  }
+  if (bad.length) { failed++; console.log(`\n✗ facts.mjs: ${[...new Set(bad)].join('; ')}`); }
+}
+
 console.log(`\n${PUZZLES.length} puzzles, ${failed} failing. ${CATEGORIES.length} categories, ${catUse.size} used. ${tileUse.size} distinct tiles.`);
 console.log(`Red herrings: ${herringTotal} tiles that truly fit a second group, ${decoyTotal} look-alike decoys.`);
 const lowTrap = results.filter((r) => !r.errors.length && r.warnings.some((w) => w.includes('red herrings'))).length;
@@ -307,52 +429,69 @@ function difficulty(p, r) {
 }
 
 const scored = PUZZLES.map((p, i) => ({ i, p, r: results[i], score: difficulty(p, results[i]) }));
-const weeks = Math.floor(scored.length / 7);
-const usable = scored.slice(0, weeks * 7);
-const leftovers = scored.slice(weeks * 7);
-usable.sort((a, b) => a.score - b.score);
-// Seven difficulty bands; band 0 feeds Mondays, band 6 feeds Sundays.
-const bands = Array.from({ length: 7 }, (_, d) => usable.slice(d * weeks, (d + 1) * weeks));
-// Mix each band so neighbouring weeks don't get the same flavour of puzzle.
-const rand = (() => { let a = 20261207; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), a | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
-for (const band of bands) for (let i = band.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [band[i], band[j]] = [band[j], band[i]]; }
 
-let schedule = [];
-for (let w = 0; w < weeks; w++) for (let d = 0; d < 7; d++) schedule.push(bands[d][w]);
-schedule.push(...leftovers);
+// Once a puzzle has a date it keeps it: tools/content/calendar.mjs lists the puzzle
+// (by its position in puzzles.mjs) for each day from EPOCH. Editing a puzzle in place
+// keeps its date. New puzzles go after the calendar's last day, in the order written;
+// `node tools/check.mjs --extend` adds them to the calendar on the weekly ramp.
+const pinned = CALENDAR.map((i) => {
+  if (!scored[i]) throw new Error(`calendar.mjs: no puzzle at position ${i}`);
+  return scored[i];
+});
+if (new Set(CALENDAR).size !== CALENDAR.length) throw new Error('calendar.mjs: a puzzle is listed twice');
+const unpinned = scored.filter((e) => !CALENDAR.includes(e.i));
+let schedule = [...pinned, ...rampSchedule(unpinned, pinned.length)];
+if (args.has('--extend') && unpinned.length) {
+  writeFileSync(new URL('tools/content/calendar.mjs', ROOT), calendarSource(schedule.map((e) => e.i)));
+  console.log(`Added ${unpinned.length} puzzles to tools/content/calendar.mjs.`);
+} else if (unpinned.length) {
+  console.log(`Note: ${unpinned.length} puzzles are not on the calendar yet. Run with --extend to give them dates.`);
+}
 
-// Avoid the same category on consecutive days by swapping within a weekday band.
+function calendarSource(list) {
+  const rows = [];
+  for (let k = 0; k < list.length; k += 14) rows.push('  ' + list.slice(k, k + 14).join(', ') + ',');
+  return `// Which puzzle runs on which day, from No. 1 (EPOCH in check.mjs). Each number is a\n`
+    + `// puzzle's position in puzzles.mjs, counting from 0. Generated once; dates already\n`
+    + `// published must never change, so only add to the end (node tools/check.mjs --extend).\n\n`
+    + `export default [\n${rows.join('\n')}\n];\n`;
+}
+
+/**
+ * Lay puzzles out on a gentle Monday-to-Sunday ramp, starting on day number `from`
+ * (0 = EPOCH). Used for puzzles that don't have a date yet.
+ */
+function rampSchedule(entries, from) {
+  if (!entries.length) return [];
+  const startWeekday = (new Date(Date.parse(EPOCH) + from * 86400000).getUTCDay() + 6) % 7; // Monday = 0
+  const weeks = Math.floor(entries.length / 7);
+  const usable = entries.slice().sort((a, b) => a.score - b.score);
+  const bands = Array.from({ length: 7 }, (_, d) => usable.slice(d * weeks, (d + 1) * weeks));
+  const extra = usable.slice(weeks * 7);
+  const out = [];
+  for (let w = 0; w < weeks; w++) for (let d = 0; d < 7; d++) out.push(bands[(d + startWeekday) % 7][w]);
+  return [...out, ...extra];
+}
+
+// Avoid the same category on consecutive days.
 const cats = (e) => new Set(e.p.groups.map((g) => g[0]));
 const clash = (a, b) => a && b && [...cats(a)].some((c) => cats(b).has(c));
-for (let pass = 0; pass < 6; pass++) {
-  for (let k = 1; k < schedule.length; k++) {
-    if (!clash(schedule[k - 1], schedule[k])) continue;
-    for (let m = k % 7; m < weeks * 7; m += 7) {
-      if (m === k) continue;
-      const a = schedule[k], b = schedule[m];
-      const okK = !clash(schedule[k - 1], b) && !clash(b, schedule[k + 1]);
-      const okM = !clash(schedule[m - 1], a) && !clash(a, schedule[m + 1]);
-      if (okK && okM) { schedule[k] = b; schedule[m] = a; break; }
-    }
-  }
-}
-// The days from EPOCH up to the first Monday borrow the same weekdays from the final full
-// week, so the Monday-to-Sunday ramp still holds there and every date from FIRST_MONDAY
-// keeps the puzzle it was first published with.
-const lead = Math.round((Date.parse(FIRST_MONDAY) - Date.parse(EPOCH)) / 86400000);
-if (lead < 0 || lead > 6) throw new Error('EPOCH must fall in the six days before FIRST_MONDAY');
-if (lead) schedule.unshift(...schedule.splice(weeks * 7 - lead, lead));
 
 const clashes = schedule.filter((e, k) => k > 0 && clash(schedule[k - 1], e)).length;
 if (clashes) console.log(`Note: ${clashes} days share a category with the day before.`);
 
+// Each group: [title, level, tiles, hint, note?]. Facts go in a file of their own, in the same order,
+// as nobody needs them until a puzzle is over.
+const levelOrder = (r) => r.groups.map((g, gi) => ({ g, level: r.levels[gi] })).sort((a, b) => a.level - b.level);
+const factsOut = schedule.map(({ r }) => levelOrder(r).map(({ g }) => g.tiles.map((t) => factFor(t, g.cat))));
 const out = schedule.map(({ p, r }) => r.groups
   .map((g, gi) => ({ g, level: r.levels[gi] }))
   .sort((a, b) => a.level - b.level)
   .map(({ g, level }) => {
     const title = g.cat.title;
+    const hint = hintFor(g.cat.id);
     const note = (p.notes && p.notes[g.id]) || (g.cat.note ? g.cat.note(g.tiles) : undefined);
-    return note ? [title, level, g.tiles, note] : [title, level, g.tiles];
+    return note ? [title, level, g.tiles, hint, note] : [title, level, g.tiles, hint];
   }));
 
 const day = (n) => {
@@ -366,19 +505,22 @@ if (!args.has('--check')) {
     + `export const EPOCH = '${EPOCH}';\n`
     + `export const PUZZLES = ${JSON.stringify(out)};\n`;
   writeFileSync(new URL('site/js/puzzles.js', ROOT), js);
+  writeFileSync(new URL('site/js/facts.js', ROOT), `// Generated by tools/check.mjs from tools/content/facts.mjs. Do not edit by hand.\n`
+    + `// One line per tile, in the same order as puzzles.js, for "About these places".\n`
+    + `export const FACTS = ${JSON.stringify(factsOut)};\n`);
 
   const lines = [`# Borderlines schedule and audit`, ``, `Generated by \`node tools/check.mjs\`. Each puzzle below passed the uniqueness check.`, ``];
   schedule.forEach(({ p, r, score }, k) => {
     const date = day(k);
     const wd = new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
     lines.push(`## No. ${k + 1} · ${wd} ${date} · difficulty ${score.toFixed(1)}`);
-    out[k].forEach(([title, level, tiles, note]) => lines.push(`- L${level} **${title}**: ${tiles.join(', ')}${note ? ` (${note})` : ''}`));
+    out[k].forEach(([title, level, tiles, hint, note]) => lines.push(`- L${level} **${title}**: ${tiles.join(', ')}${note ? ` (${note})` : ''}. Hint: “${hint}”`));
     if (r.herrings.length) lines.push(`- Traps: ${r.herrings.join('; ')}`);
     if (r.decoys.length) lines.push(`- Decoys: ${r.decoys.join('; ')}`);
     lines.push('');
   });
   writeFileSync(new URL('tools/schedule.md', ROOT), lines.join('\n'));
-  console.log(`Wrote site/js/puzzles.js and tools/schedule.md (${out.length} days, ${day(0)} to ${day(out.length - 1)}).`);
+  console.log(`Wrote site/js/puzzles.js, site/js/facts.js and tools/schedule.md (${out.length} days, ${day(0)} to ${day(out.length - 1)}).`);
 }
 
 if (args.has('--report')) {

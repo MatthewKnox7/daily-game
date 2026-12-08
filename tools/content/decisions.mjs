@@ -99,6 +99,15 @@ const D = {
 
 // Later answers, merged into the table above (a category may appear more than once here).
 const MORE = [
+  ['volcanoes', { no: ['Cebu', 'Palawan', 'Mindanao', 'Luzon', 'Sumatra', 'Java', 'Bali', 'Lombok', 'Fiji', 'Nauru', 'Micronesia', 'Papua New Guinea'] }], // islands with volcanoes on them, not volcanoes
+  ['rivers-uk', { no: ['Brisbane'] }],
+  ['thames-places', { no: ['Brisbane'] }],
+  ['rivers-word', { no: ['Dnieper', 'Neva', 'Irtysh'] }],
+  ['rivers-sa', { no: ['Victoria', 'Niagara', 'Rhine Falls', 'Reichenbach'] }],
+  ['drinks', { no: ['Krishna'] }],
+  ['volcanoes', { no: ['Monte Rosa', 'Jungfrau', 'Matterhorn', 'Grossglockner', 'Table Mountain'] }], // granite, gneiss and sandstone
+  ['alpine-peaks', { no: ['Table Mountain'] }],
+  ['highest-peaks', { no: ['Jungfrau', 'Table Mountain'] }],
   ['union-jack', { no: ['New Brunswick', 'Nunavut', 'Alberta', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Yukon'] }], // their flags carry no Union Jack
   ['regions-spain', { no: ['Sicily', 'Corsica'] }], // regions of Italy and France
   ['regions-italy', { no: ['Corsica'] }], // French since 1768, though Genoese before
