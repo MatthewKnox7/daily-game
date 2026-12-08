@@ -1,6 +1,6 @@
 // Borderlines service worker: network first, cache as an offline fallback.
 // Bump VERSION when the list of core files changes.
-const VERSION = 'borderlines-v3';
+const VERSION = 'borderlines-v4';
 const CORE = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const CORE = [
   './vendor/lenis.min.js',
   './manifest.webmanifest',
   './icons/favicon.svg',
+  './icons/map-fill.svg',
   './fonts/atkinson-hyperlegible-latin-400-normal.woff2',
   './fonts/atkinson-hyperlegible-latin-700-normal.woff2',
   './fonts/source-serif-4-latin-600-normal.woff2',
