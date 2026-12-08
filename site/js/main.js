@@ -144,7 +144,10 @@ function renderEdition() {
   els.edition.innerHTML = `No. ${viewing} · <span class="weekday">${weekday} </span>${dayMonth}`;
   els.editionBtn.setAttribute('aria-label', `No. ${viewing}, ${longDate(viewing)}. Open the archive`);
   els.archiveBar.hidden = !isArchive();
-  els.archiveLabel.innerHTML = isArchive() ? `From the archive<span class="visually-hidden">: No. ${viewing}, ${longDate(viewing)}</span>` : '';
+  // "From the" drops on the narrowest screens (CSS); screen readers also hear the day.
+  els.archiveLabel.innerHTML = isArchive()
+    ? `<span class="archive-from">From the </span>archive<span class="visually-hidden">: No. ${viewing}, ${longDate(viewing)}</span>`
+    : '';
 }
 
 function bandHTML(group, { missed = false, reveal = false } = {}) {
