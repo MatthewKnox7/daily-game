@@ -185,5 +185,6 @@ export default {
   'ranges-africa': 'High chains on one continent.',
   deserts: 'Very dry places.',
   'deserts-asia': 'Very dry places on the largest continent.',
+  'deserts-africa': 'Very dry places south of the Mediterranean.',
   'deserts-australia': 'Very dry places in the outback.',
 };

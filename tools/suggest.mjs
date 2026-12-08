@@ -5,6 +5,9 @@
 //
 // spec.json: [["category-id", "tile", "tile", ...], x4] in level order.
 // Pools of 4-7 tiles per group keep the search fast.
+//
+// To rework an existing puzzle, set EDIT to its position in puzzles.mjs (from 1) so
+// its own tiles don't count against it:  EDIT=12 node tools/suggest.mjs spec.json
 
 import { readFileSync } from 'node:fs';
 import { CAT, member, readings, countSolutions } from './check.mjs';
@@ -17,7 +20,8 @@ const cats = spec.map(([id]) => { const c = CAT.get(id); if (!c) throw new Error
 
 const used = new Map();
 const earlier = new Map(); // category id -> tile lists already used with it
-for (const p of PUZZLES) for (const [id, ...ts] of p.groups) {
+const EDIT = Number(process.env.EDIT || 0);
+for (const p of PUZZLES.filter((_, i) => i !== EDIT - 1)) for (const [id, ...ts] of p.groups) {
   for (const t of ts) used.set(t, (used.get(t) || 0) + 1);
   if (!earlier.has(id)) earlier.set(id, []);
   earlier.get(id).push(ts);

@@ -99,7 +99,7 @@ Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The ch
      ['anagram-countries', 'Peru', 'Yemen', 'Spain', 'Oman'],
    ] },
    ```
-2. **Give any new tile** an entry in `tiles.mjs`, listing every other kind of place it could be. A new category also needs a hint in `hints.mjs`.
+2. **Give any new tile** an entry in `tiles.mjs`, listing every other kind of place it could be, and add it to `SPECIALIST` if most players won't know it. A new category also needs a hint in `hints.mjs`.
 3. **Run the checker**:
    ```bash
    node tools/check.mjs --check
@@ -118,6 +118,7 @@ Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The ch
 - There is exactly one way to split the 16 tiles into the four groups.
 - A category used again repeats at most one tile from each earlier group, so a returning theme is a new puzzle.
 - Every group has a hint that doesn't give it away: no word shared with the group's title (so "Canals" can't hint "canal") and none of the puzzle's tiles.
+- Every group can be worked out from places people know. `SPECIALIST` in `tiles.mjs` lists the places a well-read player could fairly never have heard of (Lake Walen, the Kolyma, Ras Dashen). A puzzle may use at most two, at most one per group, and only in the Hard and Hardest groups.
 
 It also counts red herrings: tiles that really do fit a second group. Every puzzle should have at least two, and the checker warns when one doesn't. Herrings are safest when all the double-fitters for a pair of groups sit on the same side. For example, Mali and Burkina Faso both border Ivory Coast and lie on the Prime Meridian, so both go in the border group, and the Prime Meridian group gets tiles that fit only there.
 
@@ -137,13 +138,15 @@ node tools/suggest.mjs spec.json
 
 - `--report` prints every puzzle with its traps.
 - `--questions` lists every pair still waiting for a hand-checked answer.
-- `suggest.mjs` takes a pool of candidate tiles for each of four categories and finds 16-tile selections with exactly one solution and the most red herrings. Its header explains the format.
+- `suggest.mjs` takes a pool of candidate tiles for each of four categories and finds 16-tile selections with exactly one solution and the most red herrings. Its header explains the format. To rework an existing puzzle, set `EDIT` to its position so its own tiles don't count against it.
 
 ### The schedule
 
-Puzzle No. 1 is Tuesday 1 December 2026 (`EPOCH` in `tools/check.mjs`). The checker sorts puzzles into seven difficulty bands, from Monday to Sunday, laid out from Monday 7 December (`FIRST_MONDAY`), and writes the order to `tools/schedule.md` for review. After the last puzzle the cycle starts again. Adding puzzles reshuffles days that haven't been played yet, so add them in whole weeks where you can.
+Puzzle No. 1 is Tuesday 1 December 2026 (`EPOCH` in `tools/check.mjs`). `tools/content/calendar.mjs` lists which puzzle runs on each day, by its position in `puzzles.mjs`, so every puzzle keeps its date: editing a puzzle in place changes that day only. Puzzles get a little harder from Monday to Sunday. The checker writes the full order to `tools/schedule.md` for review. After the last puzzle the cycle starts again.
 
-The game opened on 8 December with an archive back to 1 December. The six days before the first Monday borrow the Tuesday-to-Sunday puzzles of the final full week, so the weekly difficulty ramp still holds and every date from 7 December kept the puzzle it was first published with. Moving the start date renumbers every puzzle, so the game renumbers saved games and stats to match the first time it loads (`migrateStorage` in `site/js/main.js`).
+New puzzles go after the calendar's last day. `node tools/check.mjs --extend` gives them dates, sorted into the Monday-to-Sunday ramp, so add them in whole weeks where you can. Never reorder days that have already been played. Days still to come can be swapped, for example so the same theme doesn't run two days in a row.
+
+The game opened on 8 December with an archive back to 1 December. Moving the start date renumbers every puzzle, so the game renumbers saved games and stats to match the first time it loads (`migrateStorage` in `site/js/main.js`).
 
 ### Country data
 

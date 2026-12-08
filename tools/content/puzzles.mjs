@@ -64,7 +64,7 @@ export default [
     ['alpine-peaks', 'Mont Blanc', 'Matterhorn', 'Jungfrau', 'Titlis'],
     ['swiss-lakes', 'Geneva', 'Neuchâtel', 'Zurich', 'Constance'],
     ['rhine-cities', 'Koblenz', 'Strasbourg', 'Mainz', 'Cologne'],
-    ['swiss-cantons', 'Glarus', 'Uri', 'Ticino', 'Valais'],
+    ['swiss-cantons', 'Uri', 'Ticino', 'Valais', 'Vaud'],
   ] },
   { groups: [
     ['rivers-germany', 'Elbe', 'Weser', 'Neckar', 'Moselle'],
@@ -79,8 +79,8 @@ export default [
     ['capital-same-name', 'Djibouti', 'Singapore', 'Monaco', 'Kuwait'],
   ] },
   { groups: [
-    ['straits', 'Hormuz', 'Malacca', 'Messina', 'Sunda'],
-    ['explorer-seas', 'Barents', 'Tasman', 'Weddell', 'Laptev'],
+    ['straits', 'Hormuz', 'Malacca', 'Messina', 'Bosphorus'],
+    ['explorer-seas', 'Barents', 'Tasman', 'Weddell', 'Ross'],
     ['us-state-capitals', 'Dover', 'Juneau', 'Pierre', 'Bismarck'],
     ['explorer-straits', 'Magellan', 'Bering', 'Torres', 'Bass'],
   ] },
@@ -91,9 +91,9 @@ export default [
     ['peaks-people', 'Rainier', 'Whitney', 'Logan', 'Cook'],
   ] },
   { groups: [
-    ['deserts', 'Sahara', 'Mojave', 'Kalahari', 'Atacama'],
+    ['deserts', 'Mojave', 'Atacama', 'Patagonian', 'Great Victoria'],
     ['deserts-asia', 'Gobi', 'Thar', 'Taklamakan', 'Negev'],
-    ['deserts-australia', 'Simpson', 'Gibson', 'Tanami', 'Great Victoria'],
+    ['deserts-africa', 'Sahara', 'Kalahari', 'Namib', 'Libyan'],
     ['one-neighbour', 'Portugal', 'Lesotho', 'Haiti', 'Gambia'],
   ] },
   { groups: [
@@ -133,7 +133,7 @@ export default [
     ['four-letter-capitals', 'Juba', 'Lomé', 'Apia', 'Suva'],
   ] },
   { groups: [
-    ['rivers-russia', 'Volga', 'Amur', 'Kama', 'Oka'],
+    ['rivers-russia', 'Volga', 'Amur', 'Neva', 'Dnieper'],
     ['rivers-arctic', 'Mackenzie', 'Ob', 'Yenisei', 'Lena'],
     ['former-city-names', 'Leningrad', 'Stalingrad', 'Sverdlovsk', 'Königsberg'],
     ['rivers-word', 'Don', 'Swan', 'Darling', 'Milk'],
@@ -141,7 +141,7 @@ export default [
   { groups: [
     ['aus-capitals', 'Perth', 'Hobart', 'Adelaide', 'Brisbane'],
     ['canadian-capitals', 'Regina', 'Halifax', 'Edmonton', 'Victoria'],
-    ['rivers-australia', 'Yarra', 'Murray', 'Murrumbidgee', 'Lachlan'],
+    ['rivers-australia', 'Yarra', 'Murray', 'Murrumbidgee', 'Hawkesbury'],
     ['explorer-seas', 'Ross', 'Amundsen', 'Beaufort', 'Davis'],
   ] },
   { groups: [
@@ -164,8 +164,8 @@ export default [
   ] },
   { groups: [
     ['waterfalls', 'Niagara', 'Angel', 'Iguazu', 'Yosemite'],
+    ['canals', 'Caledonian', 'Manchester', 'Suez', 'Erie'],
     ['african-great-lakes', 'Tanganyika', 'Edward', 'Kivu', 'Victoria'],
-    ['canals', 'Welland', 'Caledonian', 'Manchester', 'Suez'],
     ['former-country-names', 'Zaire', 'Rhodesia', 'Abyssinia', 'Dahomey'],
   ] },
   { groups: [
@@ -194,7 +194,7 @@ export default [
   ] },
   { groups: [
     ['indian-states', 'Kerala', 'Goa', 'Punjab', 'Assam'],
-    ['rivers-india', 'Ganges', 'Yamuna', 'Godavari', 'Brahmaputra'],
+    ['rivers-india', 'Ganges', 'Yamuna', 'Krishna', 'Brahmaputra'],
     ['rivers-china', 'Yangtze', 'Yellow', 'Salween', 'Pearl'],
     ['drinks', 'Darjeeling', 'Ceylon', 'Java', 'Mocha'],
   ] },
@@ -224,9 +224,9 @@ export default [
   ] },
   { groups: [
     ['volcanoes', 'Hekla', 'Krakatoa', 'Mayon', 'Etna'],
-    ['alpine-peaks', 'Eiger', 'Pilatus', 'Säntis', 'Weisshorn'],
-    ['african-peaks', 'Stanley', 'Meru', 'Elgon', 'Toubkal'],
-    ['highest-peaks', 'Damavand', 'Zugspitze', 'Triglav', 'Olympus'],
+    ['alpine-peaks', 'Eiger', 'Grossglockner', 'Zugspitze', 'Mont Blanc'],
+    ['african-peaks', 'Meru', 'Toubkal', 'Kilimanjaro', 'Table Mountain'],
+    ['highest-peaks', 'Olympus', 'Damavand', 'Ararat', 'Fuji'],
   ] },
   { groups: [
     ['us-mexico-states', 'Texas', 'Arizona', 'New Mexico', 'California'],
@@ -260,15 +260,15 @@ export default [
   ] },
   { groups: [
     ['sa-capitals', 'Asunción', 'Buenos Aires', 'Lima', 'Quito'],
-    ['capitals-people', 'Georgetown', 'Castries', 'Port Moresby', 'Yamoussoukro'],
+    ['capitals-people', 'Georgetown', 'Port Moresby', 'Yamoussoukro', 'Brazzaville'],
     ['capital-animals', 'Paramaribo', 'Budapest', 'Bratislava', 'Athens'],
     ['capital-anagrams', 'Tunis', 'Minsk', 'Kabul', 'Seoul'],
   ] },
   { groups: [
     ['rivers-china', 'Yangtze', 'Brahmaputra', 'Amur', 'Mekong'],
     ['southeast-asia', 'Myanmar', 'Cambodia', 'Brunei', 'Timor-Leste'],
-    ['border-ind', 'Bangladesh', 'Bhutan', 'China', 'Pakistan'],
-    ['rivers-india', 'Narmada', 'Krishna', 'Kaveri', 'Ganges'],
+    ['border-ind', 'Bangladesh', 'Bhutan', 'China', 'Nepal'],
+    ['cancer', 'Oman', 'Saudi Arabia', 'Egypt', 'Libya'],
   ] },
   { groups: [
     ['microstates', 'San Marino', 'Malta', 'Liechtenstein', 'Monaco'],
@@ -292,7 +292,7 @@ export default [
     ['great-lakes-states', 'Michigan', 'Indiana', 'Pennsylvania', 'Ohio'],
     ['rivers-na', 'Mississippi', 'Missouri', 'Arkansas', 'St Lawrence'],
     ['canada-provinces', 'British Columbia', 'Saskatchewan', 'Quebec', 'Nova Scotia'],
-    ['mississippi-cities', 'Minneapolis', 'St Paul', 'Davenport', 'Dubuque'],
+    ['mississippi-cities', 'Minneapolis', 'St Paul', 'Memphis', 'Davenport'],
   ] },
   { groups: [
     ['hawaiian-islands', 'Maui', 'Oahu', 'Kauai', 'Molokai'],
@@ -308,7 +308,7 @@ export default [
   ] },
   { groups: [
     ['european-capitals', 'Bern', 'Lisbon', 'Prague', 'Warsaw'],
-    ['big-lakes', 'Balaton', 'Ohrid', 'Como', 'Vänern'],
+    ['big-lakes', 'Balaton', 'Ohrid', 'Como', 'Loch Ness'],
     ['ranges-europe', 'Jura', 'Alps', 'Vosges', 'Ardennes'],
     ['swiss-cantons', 'Zurich', 'Geneva', 'Lucerne', 'Neuchâtel'],
   ] },
@@ -321,7 +321,7 @@ export default [
   { groups: [
     ['asian-capitals', 'Thimphu', 'Kathmandu', 'Dhaka', 'Beijing'],
     ['himalayan', 'Bhutan', 'India', 'China', 'Pakistan'],
-    ['eight-thousanders', 'Kangchenjunga', 'Cho Oyu', 'Dhaulagiri', 'Manaslu'],
+    ['eight-thousanders', 'Kangchenjunga', 'Annapurna', 'Lhotse', 'Cho Oyu'],
     ['capital-anagrams', 'Paris', 'Manila', 'Tehran', 'Malé'],
   ] },
   { groups: [
@@ -337,9 +337,9 @@ export default [
     ['border-tza', 'Burundi', 'Mozambique', 'Malawi', 'Uganda'],
   ] },
   { groups: [
-    ['rivers-black-sea', 'Danube', 'Dnieper', 'Dniester', 'Southern Bug'],
     ['border-rou', 'Bulgaria', 'Hungary', 'Moldova', 'Ukraine'],
     ['border-ukr', 'Belarus', 'Romania', 'Russia', 'Slovakia'],
+    ['rivers-black-sea', 'Danube', 'Dnieper', 'Dniester', 'Southern Bug'],
     ['danube-cities', 'Ulm', 'Linz', 'Passau', 'Novi Sad'],
   ] },
   { groups: [
@@ -356,9 +356,9 @@ export default [
   ] },
   { groups: [
     ['nordic-capitals', 'Oslo', 'Stockholm', 'Copenhagen', 'Helsinki'],
+    ['straits', 'Dover', 'Dardanelles', 'Gibraltar', 'Hormuz'],
     ['explorer-seas', 'Bering', 'Barents', 'Bellingshausen', 'Davis'],
-    ['explorer-straits', 'Cabot', 'La Pérouse', 'Torres', 'Hudson'],
-    ['capital-anagrams', 'Rome', 'Lomé', 'Nassau', 'Roseau'],
+    ['capital-anagrams', 'Rome', 'Lomé', 'Nassau', 'Lima'],
   ] },
   { groups: [
     ['rivers-germany', 'Rhine', 'Main', 'Danube', 'Isar'],
@@ -375,37 +375,37 @@ export default [
   { groups: [
     ['border-arg', 'Brazil', 'Chile', 'Paraguay', 'Uruguay'],
     ['capricorn', 'Argentina', 'South Africa', 'Mozambique', 'Australia'],
-    ['rivers-sa', 'Magdalena', 'São Francisco', 'Madeira', 'Xingu'],
-    ['waterfalls', 'Kaieteur', 'Sutherland', 'Gullfoss', 'Iguazu'],
+    ['rivers-sa', 'Madeira', 'Amazon', 'Negro', 'São Francisco'],
+    ['waterfalls', 'Iguazu', 'Victoria', 'Rhine Falls', 'Reichenbach'],
   ] },
   { groups: [
     ['border-ner', 'Benin', 'Burkina Faso', 'Algeria', 'Libya'],
     ['border-cmr', 'Nigeria', 'Chad', 'Equatorial Guinea', 'Congo'],
     ['named-after-rivers', 'Paraguay', 'Uruguay', 'Jordan', 'Zambia'],
-    ['rivers-africa', 'Benue', 'Senegal', 'Gambia', 'Ubangi'],
+    ['rivers-africa', 'Senegal', 'Gambia', 'Benue', 'Limpopo'],
   ] },
   { groups: [
     ['rivers-uk', 'Tyne', 'Tay', 'Tees', 'Spey'],
-    ['rivers-australia', 'Murray', 'Fitzroy', 'Tamar', 'Derwent'],
+    ['rivers-australia', 'Murray', 'Tamar', 'Derwent', 'Brisbane'],
     ['scottish-islands', 'Lewis', 'Harris', 'Iona', 'Tiree'],
     ['thames-places', 'Henley', 'Marlow', 'Maidenhead', 'Eton'],
   ] },
   { groups: [
     ['border-che', 'Germany', 'Italy', 'Austria', 'Liechtenstein'],
-    ['swiss-lakes', 'Biel', 'Walen', 'Sempach', 'Murten'],
+    ['swiss-lakes', 'Lugano', 'Maggiore', 'Thun', 'Constance'],
     ['swiss-cantons', 'Schwyz', 'Vaud', 'Zug', 'Lucerne'],
-    ['alpine-peaks', 'Matterhorn', 'Eiger', 'Mönch', 'Dom'],
+    ['alpine-peaks', 'Matterhorn', 'Eiger', 'Monte Rosa', 'Mönch'],
   ] },
   { groups: [
     ['border-aut', 'Czechia', 'Slovakia', 'Hungary', 'Germany'],
     ['danube-countries', 'Croatia', 'Serbia', 'Romania', 'Bulgaria'],
     ['historic-regions', 'Tyrol', 'Styria', 'Carinthia', 'Bohemia'],
-    ['danube-cities', 'Krems', 'Melk', 'Vukovar', 'Esztergom'],
+    ['danube-cities', 'Vienna', 'Belgrade', 'Passau', 'Vukovar'],
   ] },
   { groups: [
     ['rhine-countries', 'Switzerland', 'Liechtenstein', 'Germany', 'Netherlands'],
     ['rhine-cities', 'Basel', 'Bonn', 'Düsseldorf', 'Vaduz'],
-    ['danube-cities', 'Regensburg', 'Ingolstadt', 'Ruse', 'Galați'],
+    ['danube-cities', 'Regensburg', 'Ingolstadt', 'Linz', 'Ruse'],
     ['european-capitals', 'Budapest', 'Belgrade', 'Vienna', 'Bratislava'],
   ] },
   { groups: [
@@ -429,73 +429,73 @@ export default [
   { groups: [
     ['border-pak', 'India', 'China', 'Afghanistan', 'Iran'],
     ['border-afg', 'Pakistan', 'Tajikistan', 'Turkmenistan', 'Uzbekistan'],
-    ['eight-thousanders', 'K2', 'Nanga Parbat', 'Broad Peak', 'Gasherbrum'],
+    ['eight-thousanders', 'K2', 'Nanga Parbat', 'Annapurna', 'Broad Peak'],
     ['asian-capitals', 'Kabul', 'Tehran', 'Islamabad', 'Tashkent'],
   ] },
   { groups: [
     ['regions-italy', 'Sicily', 'Sardinia', 'Veneto', 'Liguria'],
-    ['italian-islands', 'Elba', 'Ischia', 'Lampedusa', 'Giglio'],
-    ['italian-lakes', 'Garda', 'Orta', 'Trasimeno', 'Bolsena'],
+    ['italian-islands', 'Elba', 'Ischia', 'Lampedusa', 'Murano'],
+    ['med-islands', 'Malta', 'Cyprus', 'Majorca', 'Crete'],
     ['med-seas', 'Tyrrhenian', 'Adriatic', 'Balearic', 'Levantine'],
   ] },
   { groups: [
     ['former-country-names', 'Siam', 'Persia', 'Ceylon', 'Burma'],
-    ['big-lakes', 'Tanganyika', 'Onega', 'Vättern', 'Tahoe'],
+    ['big-lakes', 'Tanganyika', 'Tahoe', 'Superior', 'Windermere'],
     ['former-city-names', 'Frunze', 'Christiania', 'Smyrna', 'Angora'],
     ['former-capitals', 'Calcutta', 'Alma-Ata', 'Kyoto', 'Bonn'],
   ] },
   { groups: [
     ['ranges-also', 'Atlas', 'Taurus', 'Cascades', 'Olympics'],
     ['ranges-americas', 'Andes', 'Sierra Madre', 'Adirondacks', 'Laurentians'],
-    ['ranges-africa', 'Drakensberg', 'Aïr', 'Ahaggar', 'Simien'],
+    ['ranges-europe', 'Cairngorms', 'Tatras', 'Massif Central', 'Carpathians'],
     ['ranges-asia', 'Zagros', 'Tian Shan', 'Kunlun', 'Hindu Kush'],
   ] },
   { groups: [
     ['border-moz', 'Tanzania', 'Malawi', 'Zimbabwe', 'South Africa'],
     ['border-zmb', 'Angola', 'DR Congo', 'Botswana', 'Namibia'],
-    ['african-peaks', 'Kilimanjaro', 'Stanley', 'Karisimbi', 'Ras Dashen'],
-    ['waterfalls', 'Tugela', 'Murchison', 'Kalambo', 'Augrabies'],
+    ['african-capitals', 'Maputo', 'Harare', 'Lilongwe', 'Windhoek'],
+    ['four-letter-countries', 'Laos', 'Togo', 'Oman', 'Iraq'],
   ] },
   { groups: [
     ['border-caf', 'Cameroon', 'DR Congo', 'Congo', 'Sudan'],
     ['border-ssd', 'Central African Republic', 'Ethiopia', 'Kenya', 'Uganda'],
-    ['african-peaks', 'Elgon', 'Emi Koussi', 'Mulanje', 'Jebel Marra'],
-    ['ranges-africa', 'Rwenzori', 'Virunga', 'Aberdare', 'Ethiopian Highlands'],
+    ['equator', 'São Tomé and Príncipe', 'Ecuador', 'Indonesia', 'Brazil'],
+    ['landlocked', 'Burundi', 'Malawi', 'Niger', 'Mali'],
   ] },
   { groups: [
-    ['uk-peaks', 'Ben Nevis', 'Helvellyn', 'Tryfan', 'Ben Lomond'],
-    ['peaks-people', 'Vinson', 'Rainier', 'Elbert', 'Hood'],
-    ['highest-peaks', 'Logan', 'Cook', 'Stanley', 'Wilhelm'],
+    ['uk-peaks', 'Ben Nevis', 'Helvellyn', 'Ben Lomond', 'Snowdon'],
+    ['peaks-people', 'Vinson', 'Rainier', 'Hood', 'Kosciuszko'],
+    ['ranges-americas', 'Rockies', 'Sierra Nevada', 'Catskills', 'Ozarks'],
     ['rivers-uk', 'Wear', 'Tweed', 'Exe', 'Dart'],
   ] },
   { groups: [
-    ['rivers-russia', 'Ural', 'Don', 'Terek', 'Moskva'],
-    ['rivers-arctic', 'Mackenzie', 'Pechora', 'Kolyma', 'Northern Dvina'],
-    ['rivers-baltic', 'Neman', 'Narva', 'Torne', 'Kemijoki'],
-    ['ranges-asia', 'Altai', 'Sayan', 'Verkhoyansk', 'Stanovoy'],
+    ['rivers-russia', 'Volga', 'Ural', 'Don', 'Moskva'],
+    ['border-rus', 'Kazakhstan', 'Mongolia', 'North Korea', 'Azerbaijan'],
+    ['ranges-asia', 'Altai', 'Pamirs', 'Himalayas', 'Tian Shan'],
+    ['capital-animals', 'Moscow', 'Antananarivo', 'Santo Domingo', 'Nassau'],
   ] },
   { groups: [
-    ['island-seas', 'Java', 'Bali', 'Flores', 'Banda'],
-    ['indonesian-islands', 'Lombok', 'Komodo', 'Sulawesi', 'Sumba'],
+    ['island-seas', 'Java', 'Bali', 'Solomon', 'Hebrides'],
+    ['indonesian-islands', 'Lombok', 'Komodo', 'Sulawesi', 'Sumbawa'],
     ['largest-islands', 'Sumatra', 'Victoria', 'Great Britain', 'Ellesmere'],
-    ['med-seas', 'Cretan', 'Ionian', 'Alboran', 'Thracian'],
+    ['med-seas', 'Ionian', 'Adriatic', 'Libyan', 'Cretan'],
   ] },
   { groups: [
     ['peninsulas', 'Crimea', 'Kamchatka', 'Yucatán', 'Jutland'],
-    ['deserts-asia', 'Arabian', 'Negev', 'Karakum', 'Kyzylkum'],
+    ['deserts-asia', 'Arabian', 'Negev', 'Judean', 'Wadi Rum'],
     ['us-states', 'Florida', 'Washington', 'Indiana', 'Delaware'],
-    ['hawaiian-islands', 'Lanai', 'Niihau', 'Kahoolawe', 'Hawaii'],
+    ['island-nations', 'Japan', 'Cuba', 'Madagascar', 'New Zealand'],
   ] },
   { groups: [
     ['border-arm', 'Georgia', 'Azerbaijan', 'Iran', 'Turkey'],
     ['border-syr', 'Iraq', 'Israel', 'Jordan', 'Lebanon'],
-    ['endonyms', 'Sakartvelo', 'Hayastan', 'Türkiye', 'Hellas'],
+    ['endonyms', 'Türkiye', 'Hellas', 'Sakartvelo', 'Bharat'],
     ['us-states', 'Oregon', 'Vermont', 'Montana', 'Idaho'],
   ] },
   { groups: [
-    ['philippine-islands', 'Leyte', 'Negros', 'Panay', 'Mindoro'],
-    ['island-seas', 'Sibuyan', 'Camotes', 'Hebrides', 'Andaman'],
-    ['scottish-islands', 'Coll', 'Rum', 'Jura', 'Eigg'],
+    ['philippine-islands', 'Leyte', 'Negros', 'Boracay', 'Luzon'],
+    ['island-seas', 'Andaman', 'Marmara', 'Molucca', 'Hebrides'],
+    ['scottish-islands', 'Rum', 'Eigg', 'Barra', 'Skye'],
     ['greek-islands', 'Hydra', 'Paros', 'Milos', 'Zakynthos'],
   ] },
   { groups: [
@@ -511,15 +511,15 @@ export default [
     ['rhine-cities', 'Cologne', 'Duisburg', 'Speyer', 'Worms'],
   ] },
   { groups: [
-    ['andean-peaks', 'Cotopaxi', 'Illimani', 'El Misti', 'Alpamayo'],
-    ['highest-peaks', 'Triglav', 'Toubkal', 'Musala', 'Aconcagua'],
-    ['peaks-people', 'Fitz Roy', 'Pico Bolívar', 'Everest', 'Carstensz'],
-    ['rivers-sa', 'Ucayali', 'Marañón', 'Putumayo', 'Pilcomayo'],
+    ['sa-capitals', 'Santiago', 'Brasília', 'Lima', 'Sucre'],
+    ['andean', 'Bolivia', 'Argentina', 'Colombia', 'Peru'],
+    ['rivers-sa', 'Orinoco', 'Negro', 'Paraguay', 'Magdalena'],
+    ['peaks-people', 'Everest', 'Fitz Roy', 'McKinley', 'St Helens'],
   ] },
   { groups: [
-    ['philippine-islands', 'Luzon', 'Cebu', 'Palawan', 'Samar'],
-    ['island-seas', 'Mindanao', 'Bohol', 'Seram', 'Halmahera'],
-    ['indonesian-islands', 'Sumatra', 'Madura', 'Nias', 'Ambon'],
+    ['philippine-islands', 'Cebu', 'Palawan', 'Mindanao', 'Luzon'],
+    ['indonesian-islands', 'Sumatra', 'Java', 'Bali', 'Lombok'],
+    ['volcanoes', 'Taal', 'Tambora', 'Merapi', 'Pinatubo'],
     ['oceania-islands', 'Fiji', 'Nauru', 'Micronesia', 'Papua New Guinea'],
   ] },
   { groups: [
@@ -531,7 +531,7 @@ export default [
   { groups: [
     ['red-sea', 'Egypt', 'Sudan', 'Eritrea', 'Saudi Arabia'],
     ['cancer', 'UAE', 'Mauritania', 'Bangladesh', 'Mexico'],
-    ['peninsulas', 'Sinai', 'Gallipoli', 'Kola', 'Absheron'],
+    ['peninsulas', 'Sinai', 'Gallipoli', 'Kola', 'Peloponnese'],
     ['island-nations', 'Bahrain', 'Cyprus', 'Iceland', 'Bahamas'],
   ] },
   { groups: [
@@ -555,7 +555,7 @@ export default [
   { groups: [
     ['border-mkd', 'Albania', 'Bulgaria', 'Greece', 'Serbia'],
     ['danube-countries', 'Romania', 'Moldova', 'Slovakia', 'Ukraine'],
-    ['endonyms', 'Shqipëria', 'Hrvatska', 'Magyarország', 'Eesti'],
+    ['endonyms', 'Hrvatska', 'Polska', 'Suomi', 'Sverige'],
     ['baltic-coast', 'Poland', 'Estonia', 'Sweden', 'Finland'],
   ] },
   { groups: [

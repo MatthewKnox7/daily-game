@@ -11,22 +11,24 @@
 //   3. exactly ONE way exists to split the 16 tiles into the four categories;
 //   4. every tile/category pair the data can't settle has been decided by hand;
 //   5. a category used again repeats at most one tile from each earlier group;
-//   6. every group has a hint that gives away neither its title nor any tile.
+//   6. every group has a hint that gives away neither its title nor any tile;
+//   7. at most two specialist tiles (see tiles.mjs), one per group, only in Hard and Hardest.
 // It also counts red herrings: tiles that genuinely fit another group too,
 // and decoys that look like they might (e.g. a river that isn't African).
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import CATEGORIES from './content/categories.mjs';
-import READINGS from './content/tiles.mjs';
+import READINGS, { SPECIALIST } from './content/tiles.mjs';
 import PUZZLES from './content/puzzles.mjs';
 import DECISIONS from './content/decisions.mjs';
 import HINTS from './content/hints.mjs';
+import CALENDAR from './content/calendar.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const COUNTRIES = JSON.parse(readFileSync(new URL('tools/data/countries.json', ROOT), 'utf8'));
 const EPOCH = '2026-12-01'; // puzzle No. 1: Borderlines opened on 8 December with an archive back to here
-const FIRST_MONDAY = '2026-12-07'; // the weekly difficulty ramp is laid out from this Monday
+
 const args = new Set(process.argv.slice(2));
 
 export const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -317,6 +319,26 @@ PUZZLES.forEach((p, i) => p.groups.forEach(([id]) => {
   }
 }));
 
+// Fame: every group must be workable from places most players know.
+{
+  const fame = [];
+  PUZZLES.forEach((p, pi) => {
+    const r = results[pi];
+    if (!r.levels) return; // already failing for another reason
+    const found = [];
+    p.groups.forEach(([id, ...tiles], gi) => {
+      const rare = tiles.filter((t) => SPECIALIST.has(t));
+      const level = r.levels[gi];
+      if (rare.length && level < 3) fame.push(`✗ Puzzle ${pi + 1}: specialist ${rare.join(', ')} in a ${level === 1 ? 'Easy' : 'Medium'} group (${id})`);
+      if (rare.length > 1) fame.push(`✗ Puzzle ${pi + 1}: ${rare.length} specialist tiles in one group (${id}: ${rare.join(', ')})`);
+      found.push(...rare);
+    });
+    if (found.length > 2) fame.push(`✗ Puzzle ${pi + 1}: ${found.length} specialist tiles (${found.join(', ')}); at most two`);
+  });
+  failed += fame.length;
+  for (const f of fame) console.log(`\n${f}`);
+}
+
 const overusedCats = [...catUse].filter(([, n]) => n > 3);
 const overusedTiles = [...tileUse].filter(([, n]) => n > 3);
 
@@ -339,41 +361,53 @@ function difficulty(p, r) {
 }
 
 const scored = PUZZLES.map((p, i) => ({ i, p, r: results[i], score: difficulty(p, results[i]) }));
-const weeks = Math.floor(scored.length / 7);
-const usable = scored.slice(0, weeks * 7);
-const leftovers = scored.slice(weeks * 7);
-usable.sort((a, b) => a.score - b.score);
-// Seven difficulty bands; band 0 feeds Mondays, band 6 feeds Sundays.
-const bands = Array.from({ length: 7 }, (_, d) => usable.slice(d * weeks, (d + 1) * weeks));
-// Mix each band so neighbouring weeks don't get the same flavour of puzzle.
-const rand = (() => { let a = 20261207; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), a | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
-for (const band of bands) for (let i = band.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [band[i], band[j]] = [band[j], band[i]]; }
 
-let schedule = [];
-for (let w = 0; w < weeks; w++) for (let d = 0; d < 7; d++) schedule.push(bands[d][w]);
-schedule.push(...leftovers);
+// Once a puzzle has a date it keeps it: tools/content/calendar.mjs lists the puzzle
+// (by its position in puzzles.mjs) for each day from EPOCH. Editing a puzzle in place
+// keeps its date. New puzzles go after the calendar's last day, in the order written;
+// `node tools/check.mjs --extend` adds them to the calendar on the weekly ramp.
+const pinned = CALENDAR.map((i) => {
+  if (!scored[i]) throw new Error(`calendar.mjs: no puzzle at position ${i}`);
+  return scored[i];
+});
+if (new Set(CALENDAR).size !== CALENDAR.length) throw new Error('calendar.mjs: a puzzle is listed twice');
+const unpinned = scored.filter((e) => !CALENDAR.includes(e.i));
+let schedule = [...pinned, ...rampSchedule(unpinned, pinned.length)];
+if (args.has('--extend') && unpinned.length) {
+  writeFileSync(new URL('tools/content/calendar.mjs', ROOT), calendarSource(schedule.map((e) => e.i)));
+  console.log(`Added ${unpinned.length} puzzles to tools/content/calendar.mjs.`);
+} else if (unpinned.length) {
+  console.log(`Note: ${unpinned.length} puzzles are not on the calendar yet. Run with --extend to give them dates.`);
+}
 
-// Avoid the same category on consecutive days by swapping within a weekday band.
+function calendarSource(list) {
+  const rows = [];
+  for (let k = 0; k < list.length; k += 14) rows.push('  ' + list.slice(k, k + 14).join(', ') + ',');
+  return `// Which puzzle runs on which day, from No. 1 (EPOCH in check.mjs). Each number is a\n`
+    + `// puzzle's position in puzzles.mjs, counting from 0. Generated once; dates already\n`
+    + `// published must never change, so only add to the end (node tools/check.mjs --extend).\n\n`
+    + `export default [\n${rows.join('\n')}\n];\n`;
+}
+
+/**
+ * Lay puzzles out on a gentle Monday-to-Sunday ramp, starting on day number `from`
+ * (0 = EPOCH). Used for puzzles that don't have a date yet.
+ */
+function rampSchedule(entries, from) {
+  if (!entries.length) return [];
+  const startWeekday = (new Date(Date.parse(EPOCH) + from * 86400000).getUTCDay() + 6) % 7; // Monday = 0
+  const weeks = Math.floor(entries.length / 7);
+  const usable = entries.slice().sort((a, b) => a.score - b.score);
+  const bands = Array.from({ length: 7 }, (_, d) => usable.slice(d * weeks, (d + 1) * weeks));
+  const extra = usable.slice(weeks * 7);
+  const out = [];
+  for (let w = 0; w < weeks; w++) for (let d = 0; d < 7; d++) out.push(bands[(d + startWeekday) % 7][w]);
+  return [...out, ...extra];
+}
+
+// Avoid the same category on consecutive days.
 const cats = (e) => new Set(e.p.groups.map((g) => g[0]));
 const clash = (a, b) => a && b && [...cats(a)].some((c) => cats(b).has(c));
-for (let pass = 0; pass < 6; pass++) {
-  for (let k = 1; k < schedule.length; k++) {
-    if (!clash(schedule[k - 1], schedule[k])) continue;
-    for (let m = k % 7; m < weeks * 7; m += 7) {
-      if (m === k) continue;
-      const a = schedule[k], b = schedule[m];
-      const okK = !clash(schedule[k - 1], b) && !clash(b, schedule[k + 1]);
-      const okM = !clash(schedule[m - 1], a) && !clash(a, schedule[m + 1]);
-      if (okK && okM) { schedule[k] = b; schedule[m] = a; break; }
-    }
-  }
-}
-// The days from EPOCH up to the first Monday borrow the same weekdays from the final full
-// week, so the Monday-to-Sunday ramp still holds there and every date from FIRST_MONDAY
-// keeps the puzzle it was first published with.
-const lead = Math.round((Date.parse(FIRST_MONDAY) - Date.parse(EPOCH)) / 86400000);
-if (lead < 0 || lead > 6) throw new Error('EPOCH must fall in the six days before FIRST_MONDAY');
-if (lead) schedule.unshift(...schedule.splice(weeks * 7 - lead, lead));
 
 const clashes = schedule.filter((e, k) => k > 0 && clash(schedule[k - 1], e)).length;
 if (clashes) console.log(`Note: ${clashes} days share a category with the day before.`);

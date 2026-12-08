@@ -129,5 +129,47 @@ add([], 'Dom', 'Panay', 'Mindoro');
 add([], 'Corsica');
 add([], 'Campania', 'Calabria', 'Lazio', 'Lipari', 'Djerba', 'Gozo', 'New Brunswick', 'Nunavut', 'Toronto', 'Yellowknife', 'Iqaluit', 'Formosa', 'Gold Coast', 'Upper Volta', 'Nyasaland');
 
+// Added with the fame rework.
+add([], 'Monte Rosa', 'Grossglockner', 'Table Mountain', 'Ararat', 'Annapurna', 'Indus', 'Sutlej', 'Dardanelles', 'Loch Ness', 'Windermere', 'Denali', 'Monte Rosa', 'Libyan', 'Nubian', 'Danakil', 'Patagonian', 'Great Sandy',
+  'Rhine Falls', 'Reichenbach', 'Negro', 'Hawkesbury', 'Erie', 'Neva', 'Dnieper', 'Murano',
+  'Balkans', 'Cairngorms', 'Black Forest', 'Tatras', 'Massif Central', 'Majorca', 'Catskills',
+  'Ozarks', 'Tetons', 'Smoky Mountains', 'Celebes', 'Sumbawa',
+  'Solomon', 'Marmara', 'Judean', 'Wadi Rum', 'Bharat', 'Barra', 'Boracay', 'Sulu', 'Molucca', 'Brasília', 'McKinley',
+  'Peloponnese', 'Polska', 'Suomi', 'España', 'Sverige', 'Norge', 'Libyan', 'La Paz', 'Sucre', 'St Helens', 'Taal', 'Tambora', 'Merapi', 'São Tomé and Príncipe',
+  'Antananarivo', 'Santo Domingo', 'Eswatini', 'Mauritius', 'Maputo', 'Harare', 'Lilongwe', 'Windhoek', 'Pretoria');
+
 export default T;
 add(['territory'], 'Falkland Islands', 'Cayman Islands');
+
+// How well known each tile is. Most tiles are names a keen general-knowledge player
+// would recognise. These are the specialist ones: places a well-read person could
+// fairly never have heard of. The checker allows at most two in a puzzle, at most
+// one in a group, and only in the Hard and Hardest groups, so every group can be
+// reasoned out from places people know. When adding a tile, decide whether it
+// belongs here.
+export const SPECIALIST = new Set([
+  // rivers
+  'Kama', 'Oka', 'Godavari', 'Salween', 'Benue', 'Ubangi', 'Narmada', 'Kaveri', 'Terek', 'Pechora', 'Kolyma',
+  'Northern Dvina', 'Neman', 'Narva', 'Torne', 'Kemijoki', 'Magdalena', 'São Francisco', 'Xingu', 'Murrumbidgee',
+  'Lachlan', 'Fitzroy', 'Ucayali', 'Marañón', 'Putumayo', 'Pilcomayo', 'Southern Bug', 'Daugava',
+  // lakes
+  'Onega', 'Vättern', 'Vänern', 'Biel', 'Walen', 'Sempach', 'Murten', 'Orta', 'Trasimeno', 'Bolsena', 'Edward',
+  // mountains and ranges
+  'Mönch', 'Dom', 'Säntis', 'Weisshorn', 'Pilatus', 'Tryfan', 'Elbert', 'Wilhelm', 'Stanley', 'Logan', 'Carstensz',
+  'Illimani', 'El Misti', 'Alpamayo', 'Musala', 'Cho Oyu', 'Dhaulagiri', 'Manaslu', 'Gasherbrum', 'Broad Peak',
+  'Emi Koussi', 'Mulanje', 'Jebel Marra', 'Elgon', 'Damavand', 'Karisimbi', 'Ras Dashen', 'Slieve Donard',
+  'Pico Bolívar', 'Tibesti', 'Aïr', 'Ahaggar', 'Simien', 'Virunga', 'Aberdare', 'Sayan', 'Verkhoyansk', 'Stanovoy',
+  // islands and peninsulas
+  'Sumba', 'Flores', 'Banda', 'Ellesmere', 'Panay', 'Mindoro', 'Coll', 'Eigg', 'Giglio', 'Usedom', 'Lanai', 'Niihau',
+  'Kahoolawe', 'Samar', 'Bohol', 'Seram', 'Halmahera', 'Madura', 'Nias', 'Ambon', 'Kola', 'Absheron',
+  // seas and straits
+  'Laptev', 'Cretan', 'Alboran', 'Thracian', 'Bellingshausen', 'Sibuyan', 'Camotes', 'Sunda', 'Cabot', 'La Pérouse',
+  'Tsushima',
+  // deserts and waterfalls
+  'Simpson', 'Gibson', 'Tanami', 'Dasht-e Kavir', 'Karakum', 'Kyzylkum', 'Kaieteur', 'Sutherland', 'Gullfoss',
+  'Tugela', 'Murchison', 'Kalambo', 'Augrabies',
+  // towns, regions, canals and other names
+  'Ruse', 'Galați', 'Krems', 'Melk', 'Vukovar', 'Esztergom', 'Davenport', 'Dubuque', 'Glarus', 'Uri', 'Welland',
+  'Frunze', 'Sverdlovsk', 'Castries', 'Roseau', 'Iqaluit', 'Dexter',
+  'Sakartvelo', 'Hayastan', 'Shqipëria', 'Magyarország', 'Eesti',
+]);

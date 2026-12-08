@@ -825,6 +825,14 @@ export default [
     no: {},
   },
   {
+    id: 'deserts-africa', title: 'African deserts', kind: 'set', level: 2, types: ['desert'],
+    closed: true,
+    members: ['Sahara', 'Kalahari', 'Namib', 'Libyan', 'Nubian', 'Danakil', 'Ténéré', 'Ogaden', 'Karoo', 'Chalbi'],
+    // the Sinai is in Egypt but on the Asian side of Suez
+    maybe: ['Sinai'],
+    no: {},
+  },
+  {
     id: 'deserts-asia', title: 'Asian deserts', kind: 'set', level: 2, types: ['desert'],
     closed: true,
     members: ['Gobi', 'Taklamakan', 'Thar', 'Karakum', 'Kyzylkum', 'Arabian', 'Rub al Khali', 'Negev', 'Syrian',
