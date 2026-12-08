@@ -1,0 +1,526 @@
+import { EPOCH, PUZZLES } from './puzzles.js';
+import {
+  LEVELS, MAX_MISTAKES, dayNumber, dateForDay, msUntilMidnight, formatCountdown,
+  newGame, isValidGame, applyGuess, shuffle, emptyStats, normaliseStats,
+  recordResult, shareText,
+} from './logic.js';
+
+/* ---------- Storage (tolerates private mode / disabled storage) ---------- */
+
+const KEYS = { game: 'borderlines.game.v1', stats: 'borderlines.stats.v1', help: 'borderlines.seenHelp' };
+const memory = {};
+const store = {
+  get(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw == null ? null : JSON.parse(raw);
+    } catch {
+      return memory[key] ?? null;
+    }
+  },
+  set(key, value) {
+    memory[key] = value;
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
+  },
+};
+
+/* ---------- Helpers ---------- */
+
+const $ = (id) => document.getElementById(id);
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion() ? 0 : ms));
+const svgUse = (id) => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const escapeHTML = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const listJoin = (items) => items.join(', ');
+
+function puzzleForDay(day) {
+  const raw = PUZZLES[(day - 1) % PUZZLES.length];
+  return {
+    groups: raw.map(([title, level, tiles, note]) => ({ title, level, tiles, note })),
+  };
+}
+
+/* ---------- State ---------- */
+
+let today = dayNumber(EPOCH);
+let puzzle = puzzleForDay(today);
+let game = loadGame();
+let stats = normaliseStats(store.get(KEYS.stats) || emptyStats(), today);
+let busy = false;
+let toastTimer = 0;
+
+function loadGame() {
+  const saved = store.get(KEYS.game);
+  if (isValidGame(saved, puzzle, today)) return saved;
+  return newGame(puzzle, today);
+}
+function saveGame() { store.set(KEYS.game, game); }
+
+/* ---------- Rendering ---------- */
+
+const els = {
+  edition: $('edition'),
+  grid: $('grid'),
+  solved: $('solved'),
+  legend: $('legend'),
+  scalebar: $('scalebar'),
+  triesSr: $('tries-sr'),
+  tries: $('tries'),
+  controls: $('controls'),
+  shuffle: $('shuffle-btn'),
+  clear: $('clear-btn'),
+  submit: $('submit-btn'),
+  result: $('result'),
+  resultTitle: $('result-title'),
+  resultSub: $('result-sub'),
+  toast: $('toast'),
+  lede: $('lede'),
+};
+
+function renderEdition() {
+  const date = dateForDay(EPOCH, today);
+  const label = date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  els.edition.textContent = `No. ${today} · ${label}`;
+}
+
+function bandHTML(group, { missed = false, reveal = false } = {}) {
+  const lv = LEVELS[group.level - 1];
+  const note = group.note ? `<span class="band-note">${escapeHTML(group.note)}</span>` : '';
+  const missedTag = missed ? '<span class="band-missed"> · not found</span>' : '';
+  return `<div class="band band-${group.level}${missed ? ' missed' : ''}${reveal ? ' reveal' : ''}" role="group" aria-label="${lv.name} level: ${escapeHTML(group.title)}${missed ? ', not found' : ''}">
+    <span class="band-level">${svgUse(lv.key)}${lv.name}${missedTag}</span>
+    <span class="band-title">${escapeHTML(group.title)}</span>
+    <span class="band-tiles">${escapeHTML(listJoin(group.tiles))}</span>
+    ${note}
+  </div>`;
+}
+
+/** Groups to show as bands: solved ones, then (after a loss) the rest. */
+function shownGroups() {
+  const shown = game.solved.map((i) => ({ i, missed: false }));
+  if (game.status === 'lost') {
+    [0, 1, 2, 3]
+      .filter((i) => !game.solved.includes(i))
+      .sort((a, b) => puzzle.groups[a].level - puzzle.groups[b].level)
+      .forEach((i) => shown.push({ i, missed: true }));
+  }
+  return shown;
+}
+
+function renderKey(revealIndex = -1) {
+  const shown = shownGroups();
+
+  // Mobile: bands stacked above the grid, in the order found.
+  els.solved.innerHTML = shown
+    .map(({ i, missed }) => bandHTML(puzzle.groups[i], { missed, reveal: i === revealIndex }))
+    .join('');
+
+  // Desktop: a map key with one slot per level.
+  const byLevel = [1, 2, 3, 4].map((lvl) => {
+    const gi = puzzle.groups.findIndex((g) => g.level === lvl);
+    const s = shown.find((x) => x.i === gi);
+    if (s) return bandHTML(puzzle.groups[gi], { missed: s.missed, reveal: gi === revealIndex });
+    const lv = LEVELS[lvl - 1];
+    return `<div class="slot band-${lvl}">
+      <span class="slot-swatch">${svgUse(lv.key)}</span>
+      <span><span class="slot-name">${lv.name}</span><span class="slot-hint">${lv.hint}. Not found yet.</span></span>
+    </div>`;
+  });
+  els.legend.innerHTML = `<h2 class="key-heading">Key</h2>${byLevel.join('')}`;
+}
+
+function renderGrid() {
+  const focusedTile = document.activeElement?.dataset?.tile;
+  els.grid.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  game.order.forEach((tile, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tile';
+    b.dataset.tile = tile;
+    b.setAttribute('aria-pressed', String(game.selected.includes(tile)));
+    b.tabIndex = -1;
+    const span = document.createElement('span');
+    span.className = 'tile-label';
+    span.lang = 'en';
+    span.textContent = tile;
+    b.append(span);
+    frag.append(b);
+    if (idx === 0) b.tabIndex = 0;
+  });
+  els.grid.append(frag);
+  const tiles = [...els.grid.children];
+  const keep = tiles.find((t) => t.dataset.tile === focusedTile);
+  if (keep) {
+    tiles.forEach((t) => { t.tabIndex = -1; });
+    keep.tabIndex = 0;
+    keep.focus({ preventScroll: true });
+  }
+  fitTiles();
+}
+
+/** Shrink long names until they fit inside their tile. */
+function fitTiles() {
+  const tiles = [...els.grid.children];
+  if (!tiles.length) return;
+  const base = parseFloat(getComputedStyle(tiles[0]).fontSize) || 16;
+  const max = Math.min(base * 1.06, window.innerWidth < 420 ? 15.5 : 18);
+  for (const tile of tiles) {
+    const label = tile.firstChild;
+    let size = max;
+    label.style.setProperty('--fs', `${size}px`);
+    const room = () => ({ w: tile.clientWidth - 8, h: tile.clientHeight - 6 });
+    let guard = 0;
+    while (guard++ < 30 && size > 9.5) {
+      const { w, h } = room();
+      if (label.scrollWidth <= w && label.scrollHeight <= h) break;
+      size -= 0.5;
+      label.style.setProperty('--fs', `${size}px`);
+    }
+  }
+}
+
+function renderTries() {
+  const left = MAX_MISTAKES - game.mistakes;
+  [...els.scalebar.children].forEach((seg, i) => seg.classList.toggle('used', i >= left));
+  els.triesSr.textContent = `${left} of ${MAX_MISTAKES}`;
+}
+
+function renderControls() {
+  const playing = game.status === 'playing';
+  els.controls.hidden = !playing;
+  els.tries.hidden = !playing;
+  els.lede.hidden = !playing;
+  els.shuffle.disabled = busy;
+  els.clear.disabled = busy || game.selected.length === 0;
+  els.submit.disabled = busy || game.selected.length !== 4;
+}
+
+function renderResult() {
+  const done = game.status !== 'playing';
+  els.result.hidden = !done;
+  if (!done) return;
+  if (game.status === 'won') {
+    els.resultTitle.textContent = game.mistakes === 0 ? 'Flawless' : 'Solved';
+    const m = game.mistakes;
+    els.resultSub.textContent = m === 0 ? 'All four groups, no mistakes.' : `All four groups, with ${m} mistake${m === 1 ? '' : 's'}.`;
+  } else {
+    els.resultTitle.textContent = 'Out of tries';
+    els.resultSub.textContent = `You found ${game.solved.length} of 4 groups. The rest are shown above.`;
+  }
+}
+
+function render(opts = {}) {
+  renderEdition();
+  renderKey(opts.revealIndex);
+  renderGrid();
+  renderTries();
+  renderControls();
+  renderResult();
+}
+
+/* ---------- Feedback ---------- */
+
+function toast(message, ms = 1800) {
+  clearTimeout(toastTimer);
+  els.toast.hidden = false;
+  els.toast.textContent = message;
+  toastTimer = setTimeout(() => { els.toast.hidden = true; els.toast.textContent = ''; }, ms);
+}
+
+/* ---------- Actions ---------- */
+
+function toggleTile(tile) {
+  if (game.status !== 'playing' || busy) return;
+  const i = game.selected.indexOf(tile);
+  if (i >= 0) {
+    game.selected.splice(i, 1);
+  } else if (game.selected.length < 4) {
+    game.selected.push(tile);
+  } else {
+    toast('Four at a time');
+    return;
+  }
+  saveGame();
+  const btn = els.grid.querySelector(`[data-tile="${CSS.escape(tile)}"]`);
+  if (btn) btn.setAttribute('aria-pressed', String(game.selected.includes(tile)));
+  renderControls();
+}
+
+function doShuffle() {
+  if (game.status !== 'playing' || busy) return;
+  game.order = shuffle(game.order);
+  saveGame();
+  renderGrid();
+  toast('Shuffled', 900);
+}
+
+function doClear() {
+  if (busy) return;
+  game.selected = [];
+  saveGame();
+  renderGrid();
+  renderControls();
+}
+
+async function doSubmit() {
+  if (game.status !== 'playing' || busy || game.selected.length !== 4) return;
+  const tiles = game.selected.slice();
+  const { game: next, result } = applyGuess(puzzle, game, tiles);
+
+  if (result.kind === 'duplicate') {
+    toast('Already tried that one');
+    return;
+  }
+
+  busy = true;
+  renderControls();
+  const buttons = tiles.map((t) => els.grid.querySelector(`[data-tile="${CSS.escape(t)}"]`)).filter(Boolean);
+
+  if (result.kind === 'correct') {
+    for (const [n, b] of buttons.entries()) {
+      setTimeout(() => b.classList.add('lift'), reduceMotion() ? 0 : n * 70);
+    }
+    await wait(520);
+    game = next;
+    saveGame();
+    const g = puzzle.groups[result.group];
+    busy = false;
+    render({ revealIndex: result.group });
+    toast(`${LEVELS[g.level - 1].name}: ${g.title}`, 1600);
+    els.toast.setAttribute('aria-hidden', 'false');
+    focusAfterChange();
+    if (game.status === 'won') await finish();
+  } else {
+    buttons.forEach((b) => b.classList.add('shake'));
+    await wait(380);
+    buttons.forEach((b) => b.classList.remove('shake'));
+    game = next;
+    saveGame();
+    const left = MAX_MISTAKES - game.mistakes;
+    busy = false;
+    if (game.status === 'lost') {
+      toast('Out of tries', 1600);
+      await revealRemaining();
+      await finish();
+    } else {
+      const lead = result.oneAway ? 'One away' : 'Not a group';
+      toast(`${lead}. ${left} ${left === 1 ? 'mistake' : 'mistakes'} left`, 2000);
+      render();
+    }
+  }
+}
+
+async function revealRemaining() {
+  busy = true;
+  render();
+  await wait(300);
+  busy = false;
+}
+
+function focusAfterChange() {
+  const first = els.grid.querySelector('.tile');
+  if (first && document.activeElement === document.body) first.focus({ preventScroll: true });
+  if (!els.grid.contains(document.activeElement) && first && document.activeElement?.closest('.grid, .controls') == null) {
+    // keep focus where the user is (often the Submit button)
+  }
+  if (els.submit.disabled && document.activeElement === els.submit && first) first.focus({ preventScroll: true });
+}
+
+async function finish() {
+  stats = recordResult(stats, game);
+  store.set(KEYS.stats, stats);
+  render();
+  await wait(250);
+  els.resultTitle.focus({ preventScroll: false });
+  await wait(900);
+  openStats();
+}
+
+/* ---------- Sharing ---------- */
+
+function shareURL() {
+  const { origin, pathname } = window.location;
+  return origin.startsWith('http') ? origin + pathname.replace(/index\.html$/, '') : '';
+}
+
+async function doShare() {
+  if (game.status === 'playing') return;
+  const text = shareText(puzzle, game, shareURL());
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  if (navigator.share && coarse) {
+    try {
+      await navigator.share({ text });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  if (await copyText(text)) toast('Result copied to clipboard');
+  else toast('Could not copy. Try again?');
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.append(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
+}
+
+/* ---------- Dialogs ---------- */
+
+const helpDialog = $('help-dialog');
+const statsDialog = $('stats-dialog');
+
+function openDialog(dlg) {
+  if (dlg.open) return;
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+  else dlg.setAttribute('open', '');
+}
+function closeDialog(dlg) {
+  if (typeof dlg.close === 'function') dlg.close();
+  else dlg.removeAttribute('open');
+}
+
+function renderLevelsList() {
+  $('levels-list').innerHTML = LEVELS.map((lv, i) => `<li class="band-${i + 1}">
+    <span class="slot-swatch">${svgUse(lv.key)}</span>
+    <span><span class="slot-name">${lv.name}</span><span class="slot-hint">${lv.hint}</span></span>
+  </li>`).join('');
+}
+
+function renderStats() {
+  const s = normaliseStats(stats, today);
+  const winPct = s.played ? Math.round((s.wins / s.played) * 100) : 0;
+  $('figures').innerHTML = [
+    ['Played', s.played],
+    ['Win %', winPct],
+    ['Current streak', s.currentStreak],
+    ['Best streak', s.maxStreak],
+  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+  const rows = [
+    ['None', s.byMistakes[0], game.status === 'won' && game.mistakes === 0],
+    ['One', s.byMistakes[1], game.status === 'won' && game.mistakes === 1],
+    ['Two', s.byMistakes[2], game.status === 'won' && game.mistakes === 2],
+    ['Three', s.byMistakes[3], game.status === 'won' && game.mistakes === 3],
+    ['Unsolved', s.losses, game.status === 'lost'],
+  ];
+  const top = Math.max(1, ...rows.map((r) => r[1]));
+  $('dist').innerHTML = rows.map(([label, n, isToday]) => {
+    const w = Math.max(8, Math.round((n / top) * 100));
+    const sr = isToday ? ' (today)' : '';
+    return `<li class="${isToday ? 'today' : ''}"><span class="dist-label">${label}</span><span class="dist-bar" style="--w:${w}%">${n}<span class="visually-hidden"> ${n === 1 ? 'puzzle' : 'puzzles'}${sr}</span></span></li>`;
+  }).join('');
+
+  const done = game.status !== 'playing';
+  $('share-btn-2').hidden = !done;
+}
+
+function openStats() {
+  renderStats();
+  openDialog(statsDialog);
+}
+
+/* ---------- Countdown & day rollover ---------- */
+
+function tick() {
+  const text = formatCountdown(msUntilMidnight());
+  $('countdown').textContent = text;
+  $('countdown-2').textContent = text;
+  const now = dayNumber(EPOCH);
+  if (now !== today && game.status !== 'playing') startDay(now);
+}
+
+function startDay(day) {
+  today = day;
+  puzzle = puzzleForDay(today);
+  game = loadGame();
+  stats = normaliseStats(store.get(KEYS.stats) || emptyStats(), today);
+  render();
+}
+
+/* ---------- Keyboard navigation in the grid ---------- */
+
+function onGridKey(e) {
+  const tiles = [...els.grid.querySelectorAll('.tile')];
+  const i = tiles.indexOf(document.activeElement);
+  if (i < 0) return;
+  let j = i;
+  switch (e.key) {
+    case 'ArrowRight': j = Math.min(tiles.length - 1, i + 1); break;
+    case 'ArrowLeft': j = Math.max(0, i - 1); break;
+    case 'ArrowDown': j = i + 4 < tiles.length ? i + 4 : i; break;
+    case 'ArrowUp': j = i - 4 >= 0 ? i - 4 : i; break;
+    case 'Home': j = 0; break;
+    case 'End': j = tiles.length - 1; break;
+    default: return;
+  }
+  e.preventDefault();
+  tiles[i].tabIndex = -1;
+  tiles[j].tabIndex = 0;
+  tiles[j].focus();
+}
+
+/* ---------- Wire up ---------- */
+
+els.grid.addEventListener('click', (e) => {
+  const btn = e.target.closest('.tile');
+  if (!btn) return;
+  [...els.grid.children].forEach((t) => { t.tabIndex = -1; });
+  btn.tabIndex = 0;
+  toggleTile(btn.dataset.tile);
+});
+els.grid.addEventListener('keydown', onGridKey);
+els.shuffle.addEventListener('click', doShuffle);
+els.clear.addEventListener('click', doClear);
+els.submit.addEventListener('click', doSubmit);
+$('share-btn').addEventListener('click', doShare);
+$('share-btn-2').addEventListener('click', doShare);
+$('result-stats-btn').addEventListener('click', openStats);
+$('help-btn').addEventListener('click', () => openDialog(helpDialog));
+$('stats-btn').addEventListener('click', openStats);
+
+for (const dlg of [helpDialog, statsDialog]) {
+  dlg.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) closeDialog(dlg);
+    else if (e.target === dlg) closeDialog(dlg); // click on the backdrop
+  });
+}
+helpDialog.addEventListener('close', () => store.set(KEYS.help, true));
+
+let resizeTimer = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(fitTiles, 100);
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+if (document.fonts?.ready) document.fonts.ready.then(fitTiles);
+
+renderLevelsList();
+render();
+tick();
+setInterval(tick, 1000);
+
+if (!store.get(KEYS.help) && game.guesses.length === 0) openDialog(helpDialog);
+
+if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+// Exposed for automated tests only.
+window.__borderlines = { get game() { return game; }, get puzzle() { return puzzle; }, get stats() { return stats; } };

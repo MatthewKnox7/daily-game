@@ -1,0 +1,103 @@
+// Every tile that appears in a puzzle, with the readings it can have beyond the
+// ones the checker works out for itself (country names, capitals, and anything
+// listed as a member of a category). The checker refuses a tile with no entry,
+// so each new tile gets looked at once: is it also a river? an island? a city?
+//
+// Types: river lake island mountain volcano range sea strait canal gulf desert
+// waterfall region us-state au-state province uk-nation territory city town
+// former-name.
+
+const T = {};
+const add = (types, ...tiles) => { for (const t of tiles) T[t] = [...(T[t] || []), ...types]; };
+
+// Nothing to add beyond what the checker already knows.
+add([],
+  'Nile', 'Zambezi', 'Limpopo', 'Niger', 'Bolivia', 'Mongolia', 'Nepal', 'Lima', 'Bern', 'Oslo', 'Doha', 'Peru',
+  'Yemen', 'Spain', 'Oman', 'Crete', 'Corfu', 'Naxos', 'Herm', 'Muck', 'Yell', 'Hoy', 'Vienna', 'Bratislava',
+  'Budapest', 'Belgrade', 'Muscat', 'Moscow', 'Athens', 'Bucharest', 'Huron', 'Amazon', 'Orinoco', 'Uruguay',
+  'Paraguay', 'Austria', 'Laos', 'Zimbabwe', 'Brazil', 'Andorra', 'Mali', 'Everest', 'Aconcagua', 'Kilimanjaro',
+  'Elbrus', 'Tanganyika', 'Turkana', 'Queensland', 'New South Wales', 'Valletta', 'Fiji', 'Tuvalu', 'New Zealand',
+  'Qatar', 'Bahrain', 'Saudi Arabia', 'Kazakhstan', 'Azerbaijan', 'Iran', 'Russia', 'Astana', 'Tashkent',
+  'Bishkek', 'Dushanbe', 'Ashgabat', 'Rabat', 'Khartoum', 'Baikal', 'Titicaca', 'Ladoga', 'Zambia', 'Uganda',
+  'Rwanda', 'Burundi', 'Ecuador', 'Gabon', 'Kenya', 'Somalia', 'France', 'Greece', 'Chad', 'Mont Blanc',
+  'Matterhorn', 'Jungfrau', 'Titlis', 'Elbe', 'Weser', 'Rhine', 'Seine', 'Garonne', 'Test', 'Dart', 'Mole',
+  'Japan', 'Australia', 'Pakistan', 'Djibouti', 'Singapore', 'Monaco', 'Sunda', 'Barents', 'Weddell', 'Laptev',
+  'Juneau', 'Pierre', 'Magellan', 'Bering', 'Torres', 'Fuji', 'Teide', 'Pinatubo', 'Kilauea', 'K2', 'Lhotse',
+  'Makalu', 'Vinson', 'Kosciuszko', 'Rainier', 'Whitney', 'Sahara', 'Mojave', 'Kalahari', 'Atacama', 'Gobi', 'Thar',
+  'Taklamakan', 'Negev', 'Simpson', 'Gibson', 'Tanami', 'Great Victoria', 'Portugal', 'Lesotho', 'Haiti', 'Gambia',
+  'Thames', 'Severn', 'Trent', 'Mersey', 'Boston', 'Lincoln', 'Richmond', 'Sonoran', 'Painted', 'Utah', 'Arizona',
+  'New Mexico', 'North Carolina', 'West Virginia', 'Louisiana', 'Virginia', 'Etna', 'Vesuvius', 'Norway', 'Sweden',
+  'Finland', 'Poland', 'Switzerland', 'Thailand', 'Estonia', 'Latvia', 'Lithuania', 'Germany', 'Bothnia', 'Nairobi',
+  'Accra', 'Dakar', 'Addis Ababa', 'Quito', 'Bogotá', 'Thimphu', 'Mexico City', 'Monrovia', 'Gaborone',
+  'Brazzaville', 'Port Louis', 'Juba', 'Lomé', 'Apia', 'Suva', 'Volga', 'Amur', 'Kama', 'Oka', 'Yenisei', 'Lena',
+  'Swan', 'Darling', 'Milk', 'Hobart', 'Halifax', 'Edmonton', 'Yarra', 'Murrumbidgee', 'Lachlan', 'Amundsen',
+  'Togo', 'Samoa', 'Vanuatu', 'Kiribati', 'Palau', 'Colombia', 'Somalia', 'Indonesia', 'Israel', 'Tonga',
+  'Majorca', 'Menorca', 'Ibiza', 'Formentera', 'Tenerife', 'Lanzarote', 'Fuerteventura', 'La Palma', 'Catalonia',
+  'Andalusia', 'Aragon', 'Navarre', 'Bohemia', 'Silesia', 'Transylvania', 'Galicia', 'Skye', 'Arran', 'Islay', 'Mull',
+  'Pennines', 'Pyrenees', 'Dolomites', 'Helvellyn', 'Skiddaw', 'Cairn Gorm', 'Pen y Fan', 'Ben Nevis', 'Snowdon',
+  'Scafell Pike', 'Slieve Donard', 'Angel', 'Iguazu', 'Edward', 'Kivu', 'Caledonian', 'Rhodesia', 'Abyssinia',
+  'Dahomey', 'Aegean', 'Ionian', 'Tyrrhenian', 'Ligurian', 'Lebanon', 'Tunisia', 'Croatia', 'Montenegro', 'Albania',
+  'Slovenia', 'India', 'Turkey', 'Bulgaria', 'Romania', 'Ukraine', 'Belarus', 'Armenia', 'Moldova', 'Hungary',
+  'Serbia', 'Slovakia', 'South Carolina', 'Maryland', 'Garda', 'Maggiore', 'Brienz', 'Denver', 'Austin', 'Phoenix',
+  'Fredericton', 'Charlottetown', 'Whitehorse', 'New Orleans', 'St Louis', 'Baton Rouge', 'Jefferson City', 'Kerala',
+  'Goa', 'Punjab', 'Assam', 'Ganges', 'Yamuna', 'Godavari', 'Brahmaputra', 'Yangtze', 'Salween', 'Pearl', 'Hekla',
+  'Krakatoa', 'Mayon', 'Eiger', 'Pilatus', 'Säntis', 'Weisshorn', 'Meru', 'Elgon', 'Toubkal', 'Damavand', 'Zugspitze',
+  'Triglav', 'Olympus', 'Texas', 'Carpentaria', 'Andes', 'Rockies', 'Appalachians', 'Cascades', 'Himalayas',
+  'Karakoram', 'Hindu Kush', 'Pamirs', 'Drakensberg', 'Rwenzori', 'Tibesti', 'Atlas', 'Carpathians', 'Apennines',
+  'Sierra Nevada', 'Baffin', 'Sumatra', 'Borneo', 'Potomac', 'Rio Grande', 'Ohio', 'Illinois', 'Wisconsin',
+  'Minnesota', 'Helena', 'Salem', 'Juan de Fuca', 'Kuwait', 'Guyana', 'Chile', 'Venezuela', 'Namibia', 'Botswana',
+  'Marshall Islands', 'Solomon Islands', 'Philippines', 'Malaysia', 'Vietnam', 'Cambodia', 'Myanmar', 'Algeria',
+  'Italy', 'San Marino', 'Vatican City', 'Denmark', 'Netherlands', 'Belgium', 'Luxembourg', 'Guatemala', 'Bhutan',
+  'Kyiv', 'Baku', 'Dili', 'Rome', 'Riga', 'China', 'Guinea', 'Maldives', 'Comoros', 'Mauritius', 'Seychelles',
+  'Lugano', 'Garda', 'Yellowstone', 'Sri Lanka', 'Georgia', 'Tasman', 'Logan', 'Ross', 'Beaufort', 'Iseo',
+  'Mauna Loa', 'Loire', 'Charente', 'Poitou', 'Neckar',
+);
+
+// Islands, and island nations.
+add(['island'], 'Barbados', 'Grenada', 'Saint Lucia', 'Dominica', 'Cuba', 'Jamaica', 'Ireland', 'Iceland', 'Malta',
+  'Cyprus', 'Madagascar', 'Bikini', 'Christmas', 'Easter', 'Ascension', 'Pentecost', 'Newfoundland', 'Java',
+  'Timor', 'Greenland', 'Hispaniola', 'Capri', 'Elba', 'Rhodes', 'Rum', 'Alderney', 'Honshu', 'Kyushu', 'Hokkaido',
+  'Shikoku', 'Sicily', 'Sardinia', 'Puerto Rico', 'Hormuz', 'Stromboli', 'Vulcano', 'Hawaii', 'Tasmania', 'Jura');
+add(['territory'], 'Jersey', 'Guernsey', 'Bermuda', 'Puerto Rico', 'Greenland', 'Yukon', 'Cook');
+add(['island'], 'Jersey', 'Guernsey', 'Bermuda', 'Ceylon', 'Victoria', 'Ross', 'Bass');
+
+// Cities and towns.
+add(['city'], 'Suez', 'Panama', 'Kiel', 'Corinth', 'Erie', 'Monaco', 'Kuwait', 'Akita', 'Chihuahua', 'Constance',
+  'Geneva', 'Neuchâtel', 'Zurich', 'Lucerne', 'Zug', 'Thun', 'Lugano', 'Como', 'Koblenz', 'Strasbourg', 'Mainz',
+  'Cologne', 'Messina', 'Malacca', 'Dover', 'Juneau', 'Pierre', 'Bismarck', 'Oxford', 'Reading', 'Kingston',
+  'Boston', 'Lincoln', 'Richmond', 'Derby', 'Hereford', 'Parma', 'Asti', 'Gouda', 'Aden', 'Perth', 'Hobart',
+  'Adelaide', 'Brisbane', 'Regina', 'Halifax', 'Edmonton', 'Denver', 'Austin', 'Phoenix', 'Sacramento',
+  'Fredericton', 'Charlottetown', 'Whitehorse', 'Winnipeg', 'Memphis', 'New Orleans', 'St Louis', 'Baton Rouge',
+  'Jackson', 'Madison', 'Jefferson City', 'Columbia', 'Boise', 'Helena', 'Salem', 'Manchester', 'Aqaba',
+  'Leningrad', 'Stalingrad', 'Sverdlovsk', 'Königsberg', 'York', 'Georgetown', 'Wellington', 'Victoria', 'Stanley',
+  'Darjeeling', 'Mocha', 'Erie', 'Valletta');
+add(['town'], 'Balaclava', 'Cardigan', 'Tuxedo', 'Windsor', 'Cheddar', 'Edam', 'Stilton', 'Roquefort', 'Cognac',
+  'Tequila', 'Gorgonzola', 'Asiago', 'Taleggio', 'Gruyère', 'Marsala', 'Prosecco', 'Glarus', 'Orange', 'Albert',
+  'Brienz', 'Angus');
+
+// Regions, counties, provinces and states.
+add(['region'], 'Hampshire', 'Devon', 'Ayrshire', 'Galloway', 'Angus', 'Limousin', 'Champagne', 'Burgundy',
+  'Brittany', 'Picardy', 'Lorraine', 'Provence', 'Tuscany', 'Lombardy', 'Piedmont', 'Umbria', 'Emmental', 'Brie',
+  'Chianti', 'Akita', 'Chihuahua', 'Labrador', 'Moselle', 'Dordogne', 'Somme', 'Lot', 'Paraná', 'Malacca',
+  'Tonkin', 'Turkana', 'Honshu', 'Kyushu', 'Hokkaido', 'Shikoku', 'Ticino', 'Uri', 'Valais', 'Glarus', 'Jura');
+add(['province'], 'Labrador', 'Newfoundland');
+
+// Other waters and landforms.
+add(['river'], 'Devon', 'Ticino', 'Zaire', 'Boise', 'Jordan');
+add(['sea'], 'Red', 'Black', 'White', 'Yellow', 'Labrador', 'Bismarck', 'Ross', 'Davis');
+add(['lake'], 'Manitoba', 'Chad', 'Victoria');
+add(['range'], 'Mackenzie', 'Jura');
+add(['mountain'], 'Washington', 'Cook', 'Stanley', 'Kenya', 'Olympus');
+add(['strait'], 'Victoria', 'Hudson', 'Davis', 'Cook', 'Dover', 'Georgia');
+add(['gulf'], 'Suez', 'Corinth', 'Panama', 'Mexico', 'Ob', 'Riga', 'Finland', 'Thailand', 'Aden', 'Oman', 'Guinea',
+  'California', 'Alaska', 'Aqaba');
+add(['canal'], 'Suez', 'Panama', 'Kiel', 'Corinth', 'Erie', 'Albert', 'Welland', 'Manchester', 'Caledonian');
+add(['former-name'], 'Zaire', 'Ceylon', 'Tanganyika', 'York', 'Rhodesia', 'Abyssinia', 'Dahomey');
+
+// Everything else is fully described by its category memberships.
+add([], 'Orange', 'Snake', 'Main', 'Wear', 'Superior', 'Michigan', 'Ontario', 'Alberta', 'Yukon', 'Mexico', 'Jersey',
+  'Suriname', 'Malawi', 'Albert', 'Washington', 'Santiago', 'Constance', 'Moselle', 'Somme', 'Dordogne', 'Lot',
+  'Hormuz', 'Messina', 'Hudson', 'Mackenzie', 'Colorado', 'Ob', 'Don', 'Murray', 'Davis', 'Niagara', 'Welland',
+  'Aqaba', 'California', 'Alaska', 'Columbia', 'Tennessee', 'Delaware', 'Kingston', 'Ceylon', 'Zaire', 'Cook');
+
+export default T;

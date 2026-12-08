@@ -1,0 +1,3883 @@
+{
+ "AFG": {
+  "iso": "AFG",
+  "name": "Afghanistan",
+  "aliases": [],
+  "capital": "Kabul",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Southern Asia",
+  "neighbours": [
+   "CHN",
+   "IRN",
+   "PAK",
+   "TJK",
+   "TKM",
+   "UZB"
+  ],
+  "partiallyRecognised": false
+ },
+ "AGO": {
+  "iso": "AGO",
+  "name": "Angola",
+  "aliases": [],
+  "capital": "Luanda",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Middle Africa",
+  "neighbours": [
+   "COD",
+   "COG",
+   "NAM",
+   "ZMB"
+  ],
+  "partiallyRecognised": false
+ },
+ "ALB": {
+  "iso": "ALB",
+  "name": "Albania",
+  "aliases": [],
+  "capital": "Tirana",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southeast Europe",
+  "neighbours": [
+   "GRC",
+   "MKD",
+   "MNE",
+   "UNK"
+  ],
+  "partiallyRecognised": false
+ },
+ "AND": {
+  "iso": "AND",
+  "name": "Andorra",
+  "aliases": [],
+  "capital": "Andorra la Vella",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southern Europe",
+  "neighbours": [
+   "ESP",
+   "FRA"
+  ],
+  "partiallyRecognised": false
+ },
+ "ARE": {
+  "iso": "ARE",
+  "name": "United Arab Emirates",
+  "aliases": [],
+  "capital": "Abu Dhabi",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "OMN",
+   "SAU"
+  ],
+  "partiallyRecognised": false
+ },
+ "ARG": {
+  "iso": "ARG",
+  "name": "Argentina",
+  "aliases": [],
+  "capital": "Buenos Aires",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "BOL",
+   "BRA",
+   "CHL",
+   "PRY",
+   "URY"
+  ],
+  "partiallyRecognised": false
+ },
+ "ARM": {
+  "iso": "ARM",
+  "name": "Armenia",
+  "aliases": [],
+  "capital": "Yerevan",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "AZE",
+   "GEO",
+   "IRN",
+   "TUR"
+  ],
+  "partiallyRecognised": false
+ },
+ "ATG": {
+  "iso": "ATG",
+  "name": "Antigua and Barbuda",
+  "aliases": [],
+  "capital": "St John's",
+  "capitalAliases": [
+   "Saint John's"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "AUS": {
+  "iso": "AUS",
+  "name": "Australia",
+  "aliases": [],
+  "capital": "Canberra",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Australia and New Zealand",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "AUT": {
+  "iso": "AUT",
+  "name": "Austria",
+  "aliases": [],
+  "capital": "Vienna",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Central Europe",
+  "neighbours": [
+   "CHE",
+   "CZE",
+   "DEU",
+   "HUN",
+   "ITA",
+   "LIE",
+   "SVK",
+   "SVN"
+  ],
+  "partiallyRecognised": false
+ },
+ "AZE": {
+  "iso": "AZE",
+  "name": "Azerbaijan",
+  "aliases": [],
+  "capital": "Baku",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": true,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "ARM",
+   "GEO",
+   "IRN",
+   "RUS",
+   "TUR"
+  ],
+  "partiallyRecognised": false
+ },
+ "BDI": {
+  "iso": "BDI",
+  "name": "Burundi",
+  "aliases": [],
+  "capital": "Gitega",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Bujumbura"
+  ],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "COD",
+   "RWA",
+   "TZA"
+  ],
+  "partiallyRecognised": false
+ },
+ "BEL": {
+  "iso": "BEL",
+  "name": "Belgium",
+  "aliases": [],
+  "capital": "Brussels",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Western Europe",
+  "neighbours": [
+   "DEU",
+   "FRA",
+   "LUX",
+   "NLD"
+  ],
+  "partiallyRecognised": false
+ },
+ "BEN": {
+  "iso": "BEN",
+  "name": "Benin",
+  "aliases": [],
+  "capital": "Porto-Novo",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Cotonou"
+  ],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "BFA",
+   "NER",
+   "NGA",
+   "TGO"
+  ],
+  "partiallyRecognised": false
+ },
+ "BFA": {
+  "iso": "BFA",
+  "name": "Burkina Faso",
+  "aliases": [],
+  "capital": "Ouagadougou",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "BEN",
+   "CIV",
+   "GHA",
+   "MLI",
+   "NER",
+   "TGO"
+  ],
+  "partiallyRecognised": false
+ },
+ "BGD": {
+  "iso": "BGD",
+  "name": "Bangladesh",
+  "aliases": [],
+  "capital": "Dhaka",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Southern Asia",
+  "neighbours": [
+   "IND",
+   "MMR"
+  ],
+  "partiallyRecognised": false
+ },
+ "BGR": {
+  "iso": "BGR",
+  "name": "Bulgaria",
+  "aliases": [],
+  "capital": "Sofia",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southeast Europe",
+  "neighbours": [
+   "GRC",
+   "MKD",
+   "ROU",
+   "SRB",
+   "TUR"
+  ],
+  "partiallyRecognised": false
+ },
+ "BHR": {
+  "iso": "BHR",
+  "name": "Bahrain",
+  "aliases": [],
+  "capital": "Manama",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "BHS": {
+  "iso": "BHS",
+  "name": "Bahamas",
+  "aliases": [
+   "The Bahamas"
+  ],
+  "capital": "Nassau",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "BIH": {
+  "iso": "BIH",
+  "name": "Bosnia and Herzegovina",
+  "aliases": [],
+  "capital": "Sarajevo",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southeast Europe",
+  "neighbours": [
+   "HRV",
+   "MNE",
+   "SRB"
+  ],
+  "partiallyRecognised": false
+ },
+ "BLR": {
+  "iso": "BLR",
+  "name": "Belarus",
+  "aliases": [],
+  "capital": "Minsk",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Eastern Europe",
+  "neighbours": [
+   "LTU",
+   "LVA",
+   "POL",
+   "RUS",
+   "UKR"
+  ],
+  "partiallyRecognised": false
+ },
+ "BLZ": {
+  "iso": "BLZ",
+  "name": "Belize",
+  "aliases": [],
+  "capital": "Belmopan",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Central America",
+  "neighbours": [
+   "GTM",
+   "MEX"
+  ],
+  "partiallyRecognised": false
+ },
+ "BOL": {
+  "iso": "BOL",
+  "name": "Bolivia",
+  "aliases": [],
+  "capital": "Sucre",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "La Paz"
+  ],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "ARG",
+   "BRA",
+   "CHL",
+   "PER",
+   "PRY"
+  ],
+  "partiallyRecognised": false
+ },
+ "BRA": {
+  "iso": "BRA",
+  "name": "Brazil",
+  "aliases": [],
+  "capital": "Brasília",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "ARG",
+   "BOL",
+   "COL",
+   "FRA",
+   "GUY",
+   "PER",
+   "PRY",
+   "SUR",
+   "URY",
+   "VEN"
+  ],
+  "partiallyRecognised": false
+ },
+ "BRB": {
+  "iso": "BRB",
+  "name": "Barbados",
+  "aliases": [],
+  "capital": "Bridgetown",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "BRN": {
+  "iso": "BRN",
+  "name": "Brunei",
+  "aliases": [],
+  "capital": "Bandar Seri Begawan",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "South-Eastern Asia",
+  "neighbours": [
+   "MYS"
+  ],
+  "partiallyRecognised": false
+ },
+ "BTN": {
+  "iso": "BTN",
+  "name": "Bhutan",
+  "aliases": [],
+  "capital": "Thimphu",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Southern Asia",
+  "neighbours": [
+   "CHN",
+   "IND"
+  ],
+  "partiallyRecognised": false
+ },
+ "BWA": {
+  "iso": "BWA",
+  "name": "Botswana",
+  "aliases": [],
+  "capital": "Gaborone",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Southern Africa",
+  "neighbours": [
+   "NAM",
+   "ZAF",
+   "ZMB",
+   "ZWE"
+  ],
+  "partiallyRecognised": false
+ },
+ "CAF": {
+  "iso": "CAF",
+  "name": "Central African Republic",
+  "aliases": [],
+  "capital": "Bangui",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Middle Africa",
+  "neighbours": [
+   "CMR",
+   "COD",
+   "COG",
+   "SDN",
+   "SSD",
+   "TCD"
+  ],
+  "partiallyRecognised": false
+ },
+ "CAN": {
+  "iso": "CAN",
+  "name": "Canada",
+  "aliases": [],
+  "capital": "Ottawa",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "North America",
+  "neighbours": [
+   "DNK",
+   "USA"
+  ],
+  "partiallyRecognised": false
+ },
+ "CHE": {
+  "iso": "CHE",
+  "name": "Switzerland",
+  "aliases": [],
+  "capital": "Bern",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Western Europe",
+  "neighbours": [
+   "AUT",
+   "DEU",
+   "FRA",
+   "ITA",
+   "LIE"
+  ],
+  "partiallyRecognised": false
+ },
+ "CHL": {
+  "iso": "CHL",
+  "name": "Chile",
+  "aliases": [],
+  "capital": "Santiago",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Valparaíso"
+  ],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "ARG",
+   "BOL",
+   "PER"
+  ],
+  "partiallyRecognised": false
+ },
+ "CHN": {
+  "iso": "CHN",
+  "name": "China",
+  "aliases": [],
+  "capital": "Beijing",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Eastern Asia",
+  "neighbours": [
+   "AFG",
+   "BTN",
+   "IND",
+   "KAZ",
+   "KGZ",
+   "LAO",
+   "MMR",
+   "MNG",
+   "NPL",
+   "PAK",
+   "PRK",
+   "RUS",
+   "TJK",
+   "VNM"
+  ],
+  "partiallyRecognised": false
+ },
+ "CIV": {
+  "iso": "CIV",
+  "name": "Ivory Coast",
+  "aliases": [
+   "Côte d'Ivoire"
+  ],
+  "capital": "Yamoussoukro",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Abidjan"
+  ],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "BFA",
+   "GHA",
+   "GIN",
+   "LBR",
+   "MLI"
+  ],
+  "partiallyRecognised": false
+ },
+ "CMR": {
+  "iso": "CMR",
+  "name": "Cameroon",
+  "aliases": [],
+  "capital": "Yaoundé",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Middle Africa",
+  "neighbours": [
+   "CAF",
+   "COG",
+   "GAB",
+   "GNQ",
+   "NGA",
+   "TCD"
+  ],
+  "partiallyRecognised": false
+ },
+ "COD": {
+  "iso": "COD",
+  "name": "DR Congo",
+  "aliases": [
+   "Congo",
+   "Democratic Republic of the Congo",
+   "Zaire"
+  ],
+  "capital": "Kinshasa",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Middle Africa",
+  "neighbours": [
+   "AGO",
+   "BDI",
+   "CAF",
+   "COG",
+   "RWA",
+   "SSD",
+   "TZA",
+   "UGA",
+   "ZMB"
+  ],
+  "partiallyRecognised": false
+ },
+ "COG": {
+  "iso": "COG",
+  "name": "Republic of the Congo",
+  "aliases": [
+   "Congo",
+   "Congo-Brazzaville"
+  ],
+  "capital": "Brazzaville",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Middle Africa",
+  "neighbours": [
+   "AGO",
+   "CAF",
+   "CMR",
+   "COD",
+   "GAB"
+  ],
+  "partiallyRecognised": false
+ },
+ "COL": {
+  "iso": "COL",
+  "name": "Colombia",
+  "aliases": [],
+  "capital": "Bogotá",
+  "capitalAliases": [
+   "Bogota"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "BRA",
+   "ECU",
+   "PAN",
+   "PER",
+   "VEN"
+  ],
+  "partiallyRecognised": false
+ },
+ "COM": {
+  "iso": "COM",
+  "name": "Comoros",
+  "aliases": [],
+  "capital": "Moroni",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "CPV": {
+  "iso": "CPV",
+  "name": "Cape Verde",
+  "aliases": [
+   "Cabo Verde"
+  ],
+  "capital": "Praia",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "CRI": {
+  "iso": "CRI",
+  "name": "Costa Rica",
+  "aliases": [],
+  "capital": "San José",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Central America",
+  "neighbours": [
+   "NIC",
+   "PAN"
+  ],
+  "partiallyRecognised": false
+ },
+ "CUB": {
+  "iso": "CUB",
+  "name": "Cuba",
+  "aliases": [],
+  "capital": "Havana",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "CYP": {
+  "iso": "CYP",
+  "name": "Cyprus",
+  "aliases": [],
+  "capital": "Nicosia",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southern Europe",
+  "neighbours": [
+   "GBR"
+  ],
+  "partiallyRecognised": false
+ },
+ "CZE": {
+  "iso": "CZE",
+  "name": "Czechia",
+  "aliases": [
+   "Czech Republic"
+  ],
+  "capital": "Prague",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Central Europe",
+  "neighbours": [
+   "AUT",
+   "DEU",
+   "POL",
+   "SVK"
+  ],
+  "partiallyRecognised": false
+ },
+ "DEU": {
+  "iso": "DEU",
+  "name": "Germany",
+  "aliases": [],
+  "capital": "Berlin",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Western Europe",
+  "neighbours": [
+   "AUT",
+   "BEL",
+   "CHE",
+   "CZE",
+   "DNK",
+   "FRA",
+   "LUX",
+   "NLD",
+   "POL"
+  ],
+  "partiallyRecognised": false
+ },
+ "DJI": {
+  "iso": "DJI",
+  "name": "Djibouti",
+  "aliases": [],
+  "capital": "Djibouti",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "ERI",
+   "ETH",
+   "SOM"
+  ],
+  "partiallyRecognised": false
+ },
+ "DMA": {
+  "iso": "DMA",
+  "name": "Dominica",
+  "aliases": [],
+  "capital": "Roseau",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "DNK": {
+  "iso": "DNK",
+  "name": "Denmark",
+  "aliases": [],
+  "capital": "Copenhagen",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Northern Europe",
+  "neighbours": [
+   "CAN",
+   "DEU"
+  ],
+  "partiallyRecognised": false
+ },
+ "DOM": {
+  "iso": "DOM",
+  "name": "Dominican Republic",
+  "aliases": [
+   "Dominican Republic"
+  ],
+  "capital": "Santo Domingo",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [
+   "HTI"
+  ],
+  "partiallyRecognised": false
+ },
+ "DZA": {
+  "iso": "DZA",
+  "name": "Algeria",
+  "aliases": [],
+  "capital": "Algiers",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Northern Africa",
+  "neighbours": [
+   "LBY",
+   "MAR",
+   "MLI",
+   "MRT",
+   "NER",
+   "TUN"
+  ],
+  "partiallyRecognised": false
+ },
+ "ECU": {
+  "iso": "ECU",
+  "name": "Ecuador",
+  "aliases": [],
+  "capital": "Quito",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "COL",
+   "PER"
+  ],
+  "partiallyRecognised": false
+ },
+ "EGY": {
+  "iso": "EGY",
+  "name": "Egypt",
+  "aliases": [],
+  "capital": "Cairo",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Northern Africa",
+  "neighbours": [
+   "ISR",
+   "LBY",
+   "PSE",
+   "SDN"
+  ],
+  "partiallyRecognised": false
+ },
+ "ERI": {
+  "iso": "ERI",
+  "name": "Eritrea",
+  "aliases": [],
+  "capital": "Asmara",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "DJI",
+   "ETH",
+   "SDN"
+  ],
+  "partiallyRecognised": false
+ },
+ "ESP": {
+  "iso": "ESP",
+  "name": "Spain",
+  "aliases": [],
+  "capital": "Madrid",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southern Europe",
+  "neighbours": [
+   "AND",
+   "FRA",
+   "GBR",
+   "MAR",
+   "PRT"
+  ],
+  "partiallyRecognised": false
+ },
+ "EST": {
+  "iso": "EST",
+  "name": "Estonia",
+  "aliases": [],
+  "capital": "Tallinn",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Northern Europe",
+  "neighbours": [
+   "LVA",
+   "RUS"
+  ],
+  "partiallyRecognised": false
+ },
+ "ETH": {
+  "iso": "ETH",
+  "name": "Ethiopia",
+  "aliases": [],
+  "capital": "Addis Ababa",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "DJI",
+   "ERI",
+   "KEN",
+   "SDN",
+   "SOM",
+   "SSD"
+  ],
+  "partiallyRecognised": false
+ },
+ "FIN": {
+  "iso": "FIN",
+  "name": "Finland",
+  "aliases": [],
+  "capital": "Helsinki",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Northern Europe",
+  "neighbours": [
+   "NOR",
+   "RUS",
+   "SWE"
+  ],
+  "partiallyRecognised": false
+ },
+ "FJI": {
+  "iso": "FJI",
+  "name": "Fiji",
+  "aliases": [],
+  "capital": "Suva",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Melanesia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "FRA": {
+  "iso": "FRA",
+  "name": "France",
+  "aliases": [],
+  "capital": "Paris",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Western Europe",
+  "neighbours": [
+   "AND",
+   "BEL",
+   "BRA",
+   "CHE",
+   "DEU",
+   "ESP",
+   "ITA",
+   "LUX",
+   "MCO",
+   "NLD",
+   "SUR"
+  ],
+  "partiallyRecognised": false
+ },
+ "FSM": {
+  "iso": "FSM",
+  "name": "Micronesia",
+  "aliases": [
+   "Federated States of Micronesia"
+  ],
+  "capital": "Palikir",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Micronesia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "GAB": {
+  "iso": "GAB",
+  "name": "Gabon",
+  "aliases": [],
+  "capital": "Libreville",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Middle Africa",
+  "neighbours": [
+   "CMR",
+   "COG",
+   "GNQ"
+  ],
+  "partiallyRecognised": false
+ },
+ "GBR": {
+  "iso": "GBR",
+  "name": "United Kingdom",
+  "aliases": [
+   "UK",
+   "Britain",
+   "Great Britain"
+  ],
+  "capital": "London",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Northern Europe",
+  "neighbours": [
+   "CYP",
+   "ESP",
+   "IRL"
+  ],
+  "partiallyRecognised": false
+ },
+ "GEO": {
+  "iso": "GEO",
+  "name": "Georgia",
+  "aliases": [],
+  "capital": "Tbilisi",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "ARM",
+   "AZE",
+   "RUS",
+   "TUR"
+  ],
+  "partiallyRecognised": false
+ },
+ "GHA": {
+  "iso": "GHA",
+  "name": "Ghana",
+  "aliases": [],
+  "capital": "Accra",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "BFA",
+   "CIV",
+   "TGO"
+  ],
+  "partiallyRecognised": false
+ },
+ "GIN": {
+  "iso": "GIN",
+  "name": "Guinea",
+  "aliases": [],
+  "capital": "Conakry",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "CIV",
+   "GNB",
+   "LBR",
+   "MLI",
+   "SEN",
+   "SLE"
+  ],
+  "partiallyRecognised": false
+ },
+ "GMB": {
+  "iso": "GMB",
+  "name": "Gambia",
+  "aliases": [
+   "The Gambia"
+  ],
+  "capital": "Banjul",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "SEN"
+  ],
+  "partiallyRecognised": false
+ },
+ "GNB": {
+  "iso": "GNB",
+  "name": "Guinea-Bissau",
+  "aliases": [],
+  "capital": "Bissau",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "GIN",
+   "SEN"
+  ],
+  "partiallyRecognised": false
+ },
+ "GNQ": {
+  "iso": "GNQ",
+  "name": "Equatorial Guinea",
+  "aliases": [],
+  "capital": "Malabo",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Ciudad de la Paz"
+  ],
+  "capitalDisputed": true,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Middle Africa",
+  "neighbours": [
+   "CMR",
+   "GAB"
+  ],
+  "partiallyRecognised": false
+ },
+ "GRC": {
+  "iso": "GRC",
+  "name": "Greece",
+  "aliases": [],
+  "capital": "Athens",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southern Europe",
+  "neighbours": [
+   "ALB",
+   "BGR",
+   "MKD",
+   "TUR"
+  ],
+  "partiallyRecognised": false
+ },
+ "GRD": {
+  "iso": "GRD",
+  "name": "Grenada",
+  "aliases": [],
+  "capital": "St George's",
+  "capitalAliases": [
+   "Saint George's"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "GTM": {
+  "iso": "GTM",
+  "name": "Guatemala",
+  "aliases": [],
+  "capital": "Guatemala City",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Central America",
+  "neighbours": [
+   "BLZ",
+   "HND",
+   "MEX",
+   "SLV"
+  ],
+  "partiallyRecognised": false
+ },
+ "GUY": {
+  "iso": "GUY",
+  "name": "Guyana",
+  "aliases": [],
+  "capital": "Georgetown",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "BRA",
+   "SUR",
+   "VEN"
+  ],
+  "partiallyRecognised": false
+ },
+ "HND": {
+  "iso": "HND",
+  "name": "Honduras",
+  "aliases": [],
+  "capital": "Tegucigalpa",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Central America",
+  "neighbours": [
+   "GTM",
+   "NIC",
+   "SLV"
+  ],
+  "partiallyRecognised": false
+ },
+ "HRV": {
+  "iso": "HRV",
+  "name": "Croatia",
+  "aliases": [],
+  "capital": "Zagreb",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southeast Europe",
+  "neighbours": [
+   "BIH",
+   "HUN",
+   "MNE",
+   "SRB",
+   "SVN"
+  ],
+  "partiallyRecognised": false
+ },
+ "HTI": {
+  "iso": "HTI",
+  "name": "Haiti",
+  "aliases": [],
+  "capital": "Port-au-Prince",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [
+   "DOM"
+  ],
+  "partiallyRecognised": false
+ },
+ "HUN": {
+  "iso": "HUN",
+  "name": "Hungary",
+  "aliases": [],
+  "capital": "Budapest",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Central Europe",
+  "neighbours": [
+   "AUT",
+   "HRV",
+   "ROU",
+   "SRB",
+   "SVK",
+   "SVN",
+   "UKR"
+  ],
+  "partiallyRecognised": false
+ },
+ "IDN": {
+  "iso": "IDN",
+  "name": "Indonesia",
+  "aliases": [],
+  "capital": "Jakarta",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Nusantara"
+  ],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "South-Eastern Asia",
+  "neighbours": [
+   "MYS",
+   "PNG",
+   "TLS"
+  ],
+  "partiallyRecognised": false
+ },
+ "IND": {
+  "iso": "IND",
+  "name": "India",
+  "aliases": [],
+  "capital": "New Delhi",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Southern Asia",
+  "neighbours": [
+   "BGD",
+   "BTN",
+   "CHN",
+   "MMR",
+   "NPL",
+   "PAK"
+  ],
+  "partiallyRecognised": false
+ },
+ "IRL": {
+  "iso": "IRL",
+  "name": "Ireland",
+  "aliases": [],
+  "capital": "Dublin",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Northern Europe",
+  "neighbours": [
+   "GBR"
+  ],
+  "partiallyRecognised": false
+ },
+ "IRN": {
+  "iso": "IRN",
+  "name": "Iran",
+  "aliases": [
+   "Persia"
+  ],
+  "capital": "Tehran",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Southern Asia",
+  "neighbours": [
+   "AFG",
+   "ARM",
+   "AZE",
+   "IRQ",
+   "PAK",
+   "TKM",
+   "TUR"
+  ],
+  "partiallyRecognised": false
+ },
+ "IRQ": {
+  "iso": "IRQ",
+  "name": "Iraq",
+  "aliases": [],
+  "capital": "Baghdad",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "IRN",
+   "JOR",
+   "KWT",
+   "SAU",
+   "SYR",
+   "TUR"
+  ],
+  "partiallyRecognised": false
+ },
+ "ISL": {
+  "iso": "ISL",
+  "name": "Iceland",
+  "aliases": [],
+  "capital": "Reykjavík",
+  "capitalAliases": [
+   "Reykjavik"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Northern Europe",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "ISR": {
+  "iso": "ISR",
+  "name": "Israel",
+  "aliases": [],
+  "capital": "Jerusalem",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Tel Aviv"
+  ],
+  "capitalDisputed": true,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "EGY",
+   "JOR",
+   "LBN",
+   "PSE",
+   "SYR"
+  ],
+  "partiallyRecognised": false
+ },
+ "ITA": {
+  "iso": "ITA",
+  "name": "Italy",
+  "aliases": [],
+  "capital": "Rome",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southern Europe",
+  "neighbours": [
+   "AUT",
+   "CHE",
+   "FRA",
+   "SMR",
+   "SVN",
+   "VAT"
+  ],
+  "partiallyRecognised": false
+ },
+ "JAM": {
+  "iso": "JAM",
+  "name": "Jamaica",
+  "aliases": [],
+  "capital": "Kingston",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "JOR": {
+  "iso": "JOR",
+  "name": "Jordan",
+  "aliases": [],
+  "capital": "Amman",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "IRQ",
+   "ISR",
+   "PSE",
+   "SAU",
+   "SYR"
+  ],
+  "partiallyRecognised": false
+ },
+ "JPN": {
+  "iso": "JPN",
+  "name": "Japan",
+  "aliases": [],
+  "capital": "Tokyo",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Eastern Asia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "KAZ": {
+  "iso": "KAZ",
+  "name": "Kazakhstan",
+  "aliases": [],
+  "capital": "Astana",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": true,
+  "region": "Asia",
+  "subregion": "Central Asia",
+  "neighbours": [
+   "CHN",
+   "KGZ",
+   "RUS",
+   "TKM",
+   "UZB"
+  ],
+  "partiallyRecognised": false
+ },
+ "KEN": {
+  "iso": "KEN",
+  "name": "Kenya",
+  "aliases": [],
+  "capital": "Nairobi",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "ETH",
+   "SOM",
+   "SSD",
+   "TZA",
+   "UGA"
+  ],
+  "partiallyRecognised": false
+ },
+ "KGZ": {
+  "iso": "KGZ",
+  "name": "Kyrgyzstan",
+  "aliases": [],
+  "capital": "Bishkek",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Central Asia",
+  "neighbours": [
+   "CHN",
+   "KAZ",
+   "TJK",
+   "UZB"
+  ],
+  "partiallyRecognised": false
+ },
+ "KHM": {
+  "iso": "KHM",
+  "name": "Cambodia",
+  "aliases": [],
+  "capital": "Phnom Penh",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "South-Eastern Asia",
+  "neighbours": [
+   "LAO",
+   "THA",
+   "VNM"
+  ],
+  "partiallyRecognised": false
+ },
+ "KIR": {
+  "iso": "KIR",
+  "name": "Kiribati",
+  "aliases": [],
+  "capital": "South Tarawa",
+  "capitalAliases": [
+   "Tarawa"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Micronesia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "KNA": {
+  "iso": "KNA",
+  "name": "Saint Kitts and Nevis",
+  "aliases": [],
+  "capital": "Basseterre",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "KOR": {
+  "iso": "KOR",
+  "name": "South Korea",
+  "aliases": [
+   "Korea"
+  ],
+  "capital": "Seoul",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Eastern Asia",
+  "neighbours": [
+   "PRK"
+  ],
+  "partiallyRecognised": false
+ },
+ "KWT": {
+  "iso": "KWT",
+  "name": "Kuwait",
+  "aliases": [],
+  "capital": "Kuwait City",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "IRQ",
+   "SAU"
+  ],
+  "partiallyRecognised": false
+ },
+ "LAO": {
+  "iso": "LAO",
+  "name": "Laos",
+  "aliases": [],
+  "capital": "Vientiane",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "South-Eastern Asia",
+  "neighbours": [
+   "CHN",
+   "KHM",
+   "MMR",
+   "THA",
+   "VNM"
+  ],
+  "partiallyRecognised": false
+ },
+ "LBN": {
+  "iso": "LBN",
+  "name": "Lebanon",
+  "aliases": [],
+  "capital": "Beirut",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "ISR",
+   "SYR"
+  ],
+  "partiallyRecognised": false
+ },
+ "LBR": {
+  "iso": "LBR",
+  "name": "Liberia",
+  "aliases": [],
+  "capital": "Monrovia",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "CIV",
+   "GIN",
+   "SLE"
+  ],
+  "partiallyRecognised": false
+ },
+ "LBY": {
+  "iso": "LBY",
+  "name": "Libya",
+  "aliases": [],
+  "capital": "Tripoli",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Northern Africa",
+  "neighbours": [
+   "DZA",
+   "EGY",
+   "NER",
+   "SDN",
+   "TCD",
+   "TUN"
+  ],
+  "partiallyRecognised": false
+ },
+ "LCA": {
+  "iso": "LCA",
+  "name": "Saint Lucia",
+  "aliases": [],
+  "capital": "Castries",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "LIE": {
+  "iso": "LIE",
+  "name": "Liechtenstein",
+  "aliases": [],
+  "capital": "Vaduz",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Western Europe",
+  "neighbours": [
+   "AUT",
+   "CHE"
+  ],
+  "partiallyRecognised": false
+ },
+ "LKA": {
+  "iso": "LKA",
+  "name": "Sri Lanka",
+  "aliases": [
+   "Ceylon"
+  ],
+  "capital": "Sri Jayawardenepura Kotte",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Colombo"
+  ],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Southern Asia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "LSO": {
+  "iso": "LSO",
+  "name": "Lesotho",
+  "aliases": [],
+  "capital": "Maseru",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Southern Africa",
+  "neighbours": [
+   "ZAF"
+  ],
+  "partiallyRecognised": false
+ },
+ "LTU": {
+  "iso": "LTU",
+  "name": "Lithuania",
+  "aliases": [],
+  "capital": "Vilnius",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Northern Europe",
+  "neighbours": [
+   "BLR",
+   "LVA",
+   "POL",
+   "RUS"
+  ],
+  "partiallyRecognised": false
+ },
+ "LUX": {
+  "iso": "LUX",
+  "name": "Luxembourg",
+  "aliases": [],
+  "capital": "Luxembourg",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Western Europe",
+  "neighbours": [
+   "BEL",
+   "DEU",
+   "FRA"
+  ],
+  "partiallyRecognised": false
+ },
+ "LVA": {
+  "iso": "LVA",
+  "name": "Latvia",
+  "aliases": [],
+  "capital": "Riga",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Northern Europe",
+  "neighbours": [
+   "BLR",
+   "EST",
+   "LTU",
+   "RUS"
+  ],
+  "partiallyRecognised": false
+ },
+ "MAR": {
+  "iso": "MAR",
+  "name": "Morocco",
+  "aliases": [],
+  "capital": "Rabat",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Northern Africa",
+  "neighbours": [
+   "DZA",
+   "ESP"
+  ],
+  "partiallyRecognised": false
+ },
+ "MCO": {
+  "iso": "MCO",
+  "name": "Monaco",
+  "aliases": [],
+  "capital": "Monaco",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Western Europe",
+  "neighbours": [
+   "FRA"
+  ],
+  "partiallyRecognised": false
+ },
+ "MDA": {
+  "iso": "MDA",
+  "name": "Moldova",
+  "aliases": [],
+  "capital": "Chișinău",
+  "capitalAliases": [
+   "Chisinau"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Eastern Europe",
+  "neighbours": [
+   "ROU",
+   "UKR"
+  ],
+  "partiallyRecognised": false
+ },
+ "MDG": {
+  "iso": "MDG",
+  "name": "Madagascar",
+  "aliases": [],
+  "capital": "Antananarivo",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "MDV": {
+  "iso": "MDV",
+  "name": "Maldives",
+  "aliases": [],
+  "capital": "Malé",
+  "capitalAliases": [
+   "Male"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Southern Asia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "MEX": {
+  "iso": "MEX",
+  "name": "Mexico",
+  "aliases": [],
+  "capital": "Mexico City",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "North America",
+  "neighbours": [
+   "BLZ",
+   "GTM",
+   "USA"
+  ],
+  "partiallyRecognised": false
+ },
+ "MHL": {
+  "iso": "MHL",
+  "name": "Marshall Islands",
+  "aliases": [],
+  "capital": "Majuro",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Micronesia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "MKD": {
+  "iso": "MKD",
+  "name": "North Macedonia",
+  "aliases": [
+   "Macedonia"
+  ],
+  "capital": "Skopje",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southeast Europe",
+  "neighbours": [
+   "ALB",
+   "BGR",
+   "GRC",
+   "SRB",
+   "UNK"
+  ],
+  "partiallyRecognised": false
+ },
+ "MLI": {
+  "iso": "MLI",
+  "name": "Mali",
+  "aliases": [],
+  "capital": "Bamako",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "BFA",
+   "CIV",
+   "DZA",
+   "GIN",
+   "MRT",
+   "NER",
+   "SEN"
+  ],
+  "partiallyRecognised": false
+ },
+ "MLT": {
+  "iso": "MLT",
+  "name": "Malta",
+  "aliases": [],
+  "capital": "Valletta",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southern Europe",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "MMR": {
+  "iso": "MMR",
+  "name": "Myanmar",
+  "aliases": [
+   "Burma"
+  ],
+  "capital": "Naypyidaw",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "South-Eastern Asia",
+  "neighbours": [
+   "BGD",
+   "CHN",
+   "IND",
+   "LAO",
+   "THA"
+  ],
+  "partiallyRecognised": false
+ },
+ "MNE": {
+  "iso": "MNE",
+  "name": "Montenegro",
+  "aliases": [],
+  "capital": "Podgorica",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Cetinje"
+  ],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southeast Europe",
+  "neighbours": [
+   "ALB",
+   "BIH",
+   "HRV",
+   "SRB",
+   "UNK"
+  ],
+  "partiallyRecognised": false
+ },
+ "MNG": {
+  "iso": "MNG",
+  "name": "Mongolia",
+  "aliases": [],
+  "capital": "Ulaanbaatar",
+  "capitalAliases": [
+   "Ulan Bator"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Eastern Asia",
+  "neighbours": [
+   "CHN",
+   "RUS"
+  ],
+  "partiallyRecognised": false
+ },
+ "MOZ": {
+  "iso": "MOZ",
+  "name": "Mozambique",
+  "aliases": [],
+  "capital": "Maputo",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "MWI",
+   "SWZ",
+   "TZA",
+   "ZAF",
+   "ZMB",
+   "ZWE"
+  ],
+  "partiallyRecognised": false
+ },
+ "MRT": {
+  "iso": "MRT",
+  "name": "Mauritania",
+  "aliases": [],
+  "capital": "Nouakchott",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "DZA",
+   "MLI",
+   "SEN"
+  ],
+  "partiallyRecognised": false
+ },
+ "MUS": {
+  "iso": "MUS",
+  "name": "Mauritius",
+  "aliases": [],
+  "capital": "Port Louis",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "MWI": {
+  "iso": "MWI",
+  "name": "Malawi",
+  "aliases": [],
+  "capital": "Lilongwe",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "MOZ",
+   "TZA",
+   "ZMB"
+  ],
+  "partiallyRecognised": false
+ },
+ "MYS": {
+  "iso": "MYS",
+  "name": "Malaysia",
+  "aliases": [],
+  "capital": "Kuala Lumpur",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Putrajaya"
+  ],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "South-Eastern Asia",
+  "neighbours": [
+   "BRN",
+   "IDN",
+   "THA"
+  ],
+  "partiallyRecognised": false
+ },
+ "NAM": {
+  "iso": "NAM",
+  "name": "Namibia",
+  "aliases": [],
+  "capital": "Windhoek",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Southern Africa",
+  "neighbours": [
+   "AGO",
+   "BWA",
+   "ZAF",
+   "ZMB"
+  ],
+  "partiallyRecognised": false
+ },
+ "NER": {
+  "iso": "NER",
+  "name": "Niger",
+  "aliases": [],
+  "capital": "Niamey",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "BEN",
+   "BFA",
+   "DZA",
+   "LBY",
+   "MLI",
+   "NGA",
+   "TCD"
+  ],
+  "partiallyRecognised": false
+ },
+ "NGA": {
+  "iso": "NGA",
+  "name": "Nigeria",
+  "aliases": [],
+  "capital": "Abuja",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "BEN",
+   "CMR",
+   "NER",
+   "TCD"
+  ],
+  "partiallyRecognised": false
+ },
+ "NIC": {
+  "iso": "NIC",
+  "name": "Nicaragua",
+  "aliases": [],
+  "capital": "Managua",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Central America",
+  "neighbours": [
+   "CRI",
+   "HND"
+  ],
+  "partiallyRecognised": false
+ },
+ "NLD": {
+  "iso": "NLD",
+  "name": "Netherlands",
+  "aliases": [
+   "Holland"
+  ],
+  "capital": "Amsterdam",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "The Hague"
+  ],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Western Europe",
+  "neighbours": [
+   "BEL",
+   "DEU",
+   "FRA"
+  ],
+  "partiallyRecognised": false
+ },
+ "NOR": {
+  "iso": "NOR",
+  "name": "Norway",
+  "aliases": [],
+  "capital": "Oslo",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Northern Europe",
+  "neighbours": [
+   "FIN",
+   "RUS",
+   "SWE"
+  ],
+  "partiallyRecognised": false
+ },
+ "NPL": {
+  "iso": "NPL",
+  "name": "Nepal",
+  "aliases": [],
+  "capital": "Kathmandu",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Southern Asia",
+  "neighbours": [
+   "CHN",
+   "IND"
+  ],
+  "partiallyRecognised": false
+ },
+ "NRU": {
+  "iso": "NRU",
+  "name": "Nauru",
+  "aliases": [],
+  "capital": "Yaren",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": true,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Micronesia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "NZL": {
+  "iso": "NZL",
+  "name": "New Zealand",
+  "aliases": [],
+  "capital": "Wellington",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Australia and New Zealand",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "OMN": {
+  "iso": "OMN",
+  "name": "Oman",
+  "aliases": [],
+  "capital": "Muscat",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "ARE",
+   "SAU",
+   "YEM"
+  ],
+  "partiallyRecognised": false
+ },
+ "PAK": {
+  "iso": "PAK",
+  "name": "Pakistan",
+  "aliases": [],
+  "capital": "Islamabad",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Southern Asia",
+  "neighbours": [
+   "AFG",
+   "CHN",
+   "IND",
+   "IRN"
+  ],
+  "partiallyRecognised": false
+ },
+ "PAN": {
+  "iso": "PAN",
+  "name": "Panama",
+  "aliases": [],
+  "capital": "Panama City",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Central America",
+  "neighbours": [
+   "COL",
+   "CRI"
+  ],
+  "partiallyRecognised": false
+ },
+ "PER": {
+  "iso": "PER",
+  "name": "Peru",
+  "aliases": [],
+  "capital": "Lima",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "BOL",
+   "BRA",
+   "CHL",
+   "COL",
+   "ECU"
+  ],
+  "partiallyRecognised": false
+ },
+ "PHL": {
+  "iso": "PHL",
+  "name": "Philippines",
+  "aliases": [],
+  "capital": "Manila",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "South-Eastern Asia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "PLW": {
+  "iso": "PLW",
+  "name": "Palau",
+  "aliases": [],
+  "capital": "Ngerulmud",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Micronesia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "PNG": {
+  "iso": "PNG",
+  "name": "Papua New Guinea",
+  "aliases": [],
+  "capital": "Port Moresby",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Melanesia",
+  "neighbours": [
+   "IDN"
+  ],
+  "partiallyRecognised": false
+ },
+ "POL": {
+  "iso": "POL",
+  "name": "Poland",
+  "aliases": [],
+  "capital": "Warsaw",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Central Europe",
+  "neighbours": [
+   "BLR",
+   "CZE",
+   "DEU",
+   "LTU",
+   "RUS",
+   "SVK",
+   "UKR"
+  ],
+  "partiallyRecognised": false
+ },
+ "PRK": {
+  "iso": "PRK",
+  "name": "North Korea",
+  "aliases": [
+   "Korea"
+  ],
+  "capital": "Pyongyang",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Eastern Asia",
+  "neighbours": [
+   "CHN",
+   "KOR",
+   "RUS"
+  ],
+  "partiallyRecognised": false
+ },
+ "PRT": {
+  "iso": "PRT",
+  "name": "Portugal",
+  "aliases": [],
+  "capital": "Lisbon",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southern Europe",
+  "neighbours": [
+   "ESP"
+  ],
+  "partiallyRecognised": false
+ },
+ "PRY": {
+  "iso": "PRY",
+  "name": "Paraguay",
+  "aliases": [],
+  "capital": "Asunción",
+  "capitalAliases": [
+   "Asuncion"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "ARG",
+   "BOL",
+   "BRA"
+  ],
+  "partiallyRecognised": false
+ },
+ "PSE": {
+  "iso": "PSE",
+  "name": "Palestine",
+  "aliases": [],
+  "capital": "Ramallah",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "East Jerusalem"
+  ],
+  "capitalDisputed": true,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "EGY",
+   "ISR",
+   "JOR"
+  ],
+  "partiallyRecognised": true
+ },
+ "QAT": {
+  "iso": "QAT",
+  "name": "Qatar",
+  "aliases": [],
+  "capital": "Doha",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "SAU"
+  ],
+  "partiallyRecognised": false
+ },
+ "ROU": {
+  "iso": "ROU",
+  "name": "Romania",
+  "aliases": [],
+  "capital": "Bucharest",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southeast Europe",
+  "neighbours": [
+   "BGR",
+   "HUN",
+   "MDA",
+   "SRB",
+   "UKR"
+  ],
+  "partiallyRecognised": false
+ },
+ "RUS": {
+  "iso": "RUS",
+  "name": "Russia",
+  "aliases": [],
+  "capital": "Moscow",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Eastern Europe",
+  "neighbours": [
+   "AZE",
+   "BLR",
+   "CHN",
+   "EST",
+   "FIN",
+   "GEO",
+   "KAZ",
+   "LTU",
+   "LVA",
+   "MNG",
+   "NOR",
+   "POL",
+   "PRK",
+   "UKR"
+  ],
+  "partiallyRecognised": false
+ },
+ "RWA": {
+  "iso": "RWA",
+  "name": "Rwanda",
+  "aliases": [],
+  "capital": "Kigali",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "BDI",
+   "COD",
+   "TZA",
+   "UGA"
+  ],
+  "partiallyRecognised": false
+ },
+ "SAU": {
+  "iso": "SAU",
+  "name": "Saudi Arabia",
+  "aliases": [],
+  "capital": "Riyadh",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "ARE",
+   "IRQ",
+   "JOR",
+   "KWT",
+   "OMN",
+   "QAT",
+   "YEM"
+  ],
+  "partiallyRecognised": false
+ },
+ "SDN": {
+  "iso": "SDN",
+  "name": "Sudan",
+  "aliases": [],
+  "capital": "Khartoum",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Northern Africa",
+  "neighbours": [
+   "CAF",
+   "EGY",
+   "ERI",
+   "ETH",
+   "LBY",
+   "SSD",
+   "TCD"
+  ],
+  "partiallyRecognised": false
+ },
+ "SEN": {
+  "iso": "SEN",
+  "name": "Senegal",
+  "aliases": [],
+  "capital": "Dakar",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "GIN",
+   "GMB",
+   "GNB",
+   "MLI",
+   "MRT"
+  ],
+  "partiallyRecognised": false
+ },
+ "SGP": {
+  "iso": "SGP",
+  "name": "Singapore",
+  "aliases": [],
+  "capital": "Singapore",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "South-Eastern Asia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "SLB": {
+  "iso": "SLB",
+  "name": "Solomon Islands",
+  "aliases": [],
+  "capital": "Honiara",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Melanesia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "SLE": {
+  "iso": "SLE",
+  "name": "Sierra Leone",
+  "aliases": [],
+  "capital": "Freetown",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "GIN",
+   "LBR"
+  ],
+  "partiallyRecognised": false
+ },
+ "SLV": {
+  "iso": "SLV",
+  "name": "El Salvador",
+  "aliases": [],
+  "capital": "San Salvador",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Central America",
+  "neighbours": [
+   "GTM",
+   "HND"
+  ],
+  "partiallyRecognised": false
+ },
+ "SMR": {
+  "iso": "SMR",
+  "name": "San Marino",
+  "aliases": [
+   "San Marino"
+  ],
+  "capital": "San Marino",
+  "capitalAliases": [
+   "City of San Marino"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southern Europe",
+  "neighbours": [
+   "ITA"
+  ],
+  "partiallyRecognised": false
+ },
+ "SOM": {
+  "iso": "SOM",
+  "name": "Somalia",
+  "aliases": [],
+  "capital": "Mogadishu",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "DJI",
+   "ETH",
+   "KEN"
+  ],
+  "partiallyRecognised": false
+ },
+ "SRB": {
+  "iso": "SRB",
+  "name": "Serbia",
+  "aliases": [],
+  "capital": "Belgrade",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southeast Europe",
+  "neighbours": [
+   "BGR",
+   "BIH",
+   "HRV",
+   "HUN",
+   "MKD",
+   "MNE",
+   "ROU",
+   "UNK"
+  ],
+  "partiallyRecognised": false
+ },
+ "SSD": {
+  "iso": "SSD",
+  "name": "South Sudan",
+  "aliases": [],
+  "capital": "Juba",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Middle Africa",
+  "neighbours": [
+   "CAF",
+   "COD",
+   "ETH",
+   "KEN",
+   "SDN",
+   "UGA"
+  ],
+  "partiallyRecognised": false
+ },
+ "STP": {
+  "iso": "STP",
+  "name": "São Tomé and Príncipe",
+  "aliases": [
+   "São Tomé",
+   "Sao Tome"
+  ],
+  "capital": "São Tomé",
+  "capitalAliases": [
+   "Sao Tome"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Middle Africa",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "SUR": {
+  "iso": "SUR",
+  "name": "Suriname",
+  "aliases": [],
+  "capital": "Paramaribo",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "BRA",
+   "FRA",
+   "GUY"
+  ],
+  "partiallyRecognised": false
+ },
+ "SVK": {
+  "iso": "SVK",
+  "name": "Slovakia",
+  "aliases": [],
+  "capital": "Bratislava",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Central Europe",
+  "neighbours": [
+   "AUT",
+   "CZE",
+   "HUN",
+   "POL",
+   "UKR"
+  ],
+  "partiallyRecognised": false
+ },
+ "SVN": {
+  "iso": "SVN",
+  "name": "Slovenia",
+  "aliases": [],
+  "capital": "Ljubljana",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Central Europe",
+  "neighbours": [
+   "AUT",
+   "HRV",
+   "HUN",
+   "ITA"
+  ],
+  "partiallyRecognised": false
+ },
+ "SWE": {
+  "iso": "SWE",
+  "name": "Sweden",
+  "aliases": [],
+  "capital": "Stockholm",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Northern Europe",
+  "neighbours": [
+   "FIN",
+   "NOR"
+  ],
+  "partiallyRecognised": false
+ },
+ "SWZ": {
+  "iso": "SWZ",
+  "name": "Eswatini",
+  "aliases": [
+   "Swaziland"
+  ],
+  "capital": "Mbabane",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Lobamba"
+  ],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Southern Africa",
+  "neighbours": [
+   "MOZ",
+   "ZAF"
+  ],
+  "partiallyRecognised": false
+ },
+ "SYC": {
+  "iso": "SYC",
+  "name": "Seychelles",
+  "aliases": [],
+  "capital": "Victoria",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "SYR": {
+  "iso": "SYR",
+  "name": "Syria",
+  "aliases": [],
+  "capital": "Damascus",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "IRQ",
+   "ISR",
+   "JOR",
+   "LBN",
+   "TUR"
+  ],
+  "partiallyRecognised": false
+ },
+ "TCD": {
+  "iso": "TCD",
+  "name": "Chad",
+  "aliases": [],
+  "capital": "N'Djamena",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Middle Africa",
+  "neighbours": [
+   "CAF",
+   "CMR",
+   "LBY",
+   "NER",
+   "NGA",
+   "SDN"
+  ],
+  "partiallyRecognised": false
+ },
+ "TGO": {
+  "iso": "TGO",
+  "name": "Togo",
+  "aliases": [],
+  "capital": "Lomé",
+  "capitalAliases": [
+   "Lome"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Western Africa",
+  "neighbours": [
+   "BEN",
+   "BFA",
+   "GHA"
+  ],
+  "partiallyRecognised": false
+ },
+ "THA": {
+  "iso": "THA",
+  "name": "Thailand",
+  "aliases": [
+   "Siam"
+  ],
+  "capital": "Bangkok",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "South-Eastern Asia",
+  "neighbours": [
+   "KHM",
+   "LAO",
+   "MMR",
+   "MYS"
+  ],
+  "partiallyRecognised": false
+ },
+ "TJK": {
+  "iso": "TJK",
+  "name": "Tajikistan",
+  "aliases": [],
+  "capital": "Dushanbe",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Central Asia",
+  "neighbours": [
+   "AFG",
+   "CHN",
+   "KGZ",
+   "UZB"
+  ],
+  "partiallyRecognised": false
+ },
+ "TKM": {
+  "iso": "TKM",
+  "name": "Turkmenistan",
+  "aliases": [],
+  "capital": "Ashgabat",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": true,
+  "region": "Asia",
+  "subregion": "Central Asia",
+  "neighbours": [
+   "AFG",
+   "IRN",
+   "KAZ",
+   "UZB"
+  ],
+  "partiallyRecognised": false
+ },
+ "TLS": {
+  "iso": "TLS",
+  "name": "Timor-Leste",
+  "aliases": [
+   "East Timor"
+  ],
+  "capital": "Dili",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "South-Eastern Asia",
+  "neighbours": [
+   "IDN"
+  ],
+  "partiallyRecognised": false
+ },
+ "TON": {
+  "iso": "TON",
+  "name": "Tonga",
+  "aliases": [],
+  "capital": "Nuku'alofa",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Polynesia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "TTO": {
+  "iso": "TTO",
+  "name": "Trinidad and Tobago",
+  "aliases": [],
+  "capital": "Port of Spain",
+  "capitalAliases": [
+   "Port-of-Spain"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "TUN": {
+  "iso": "TUN",
+  "name": "Tunisia",
+  "aliases": [],
+  "capital": "Tunis",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Northern Africa",
+  "neighbours": [
+   "DZA",
+   "LBY"
+  ],
+  "partiallyRecognised": false
+ },
+ "TUR": {
+  "iso": "TUR",
+  "name": "Turkey",
+  "aliases": [
+   "Türkiye"
+  ],
+  "capital": "Ankara",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "ARM",
+   "AZE",
+   "BGR",
+   "GEO",
+   "GRC",
+   "IRN",
+   "IRQ",
+   "SYR"
+  ],
+  "partiallyRecognised": false
+ },
+ "TUV": {
+  "iso": "TUV",
+  "name": "Tuvalu",
+  "aliases": [],
+  "capital": "Funafuti",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Polynesia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "TWN": {
+  "iso": "TWN",
+  "name": "Taiwan",
+  "aliases": [],
+  "capital": "Taipei",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Eastern Asia",
+  "neighbours": [],
+  "partiallyRecognised": true
+ },
+ "TZA": {
+  "iso": "TZA",
+  "name": "Tanzania",
+  "aliases": [],
+  "capital": "Dodoma",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Dar es Salaam"
+  ],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "BDI",
+   "COD",
+   "KEN",
+   "MOZ",
+   "MWI",
+   "RWA",
+   "UGA",
+   "ZMB"
+  ],
+  "partiallyRecognised": false
+ },
+ "UGA": {
+  "iso": "UGA",
+  "name": "Uganda",
+  "aliases": [],
+  "capital": "Kampala",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "COD",
+   "KEN",
+   "RWA",
+   "SSD",
+   "TZA"
+  ],
+  "partiallyRecognised": false
+ },
+ "UKR": {
+  "iso": "UKR",
+  "name": "Ukraine",
+  "aliases": [],
+  "capital": "Kyiv",
+  "capitalAliases": [
+   "Kiev"
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Eastern Europe",
+  "neighbours": [
+   "BLR",
+   "HUN",
+   "MDA",
+   "POL",
+   "ROU",
+   "RUS",
+   "SVK"
+  ],
+  "partiallyRecognised": false
+ },
+ "UNK": {
+  "iso": "UNK",
+  "name": "Kosovo",
+  "aliases": [],
+  "capital": "Pristina",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southeast Europe",
+  "neighbours": [
+   "ALB",
+   "MKD",
+   "MNE",
+   "SRB"
+  ],
+  "partiallyRecognised": true
+ },
+ "URY": {
+  "iso": "URY",
+  "name": "Uruguay",
+  "aliases": [],
+  "capital": "Montevideo",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "ARG",
+   "BRA"
+  ],
+  "partiallyRecognised": false
+ },
+ "USA": {
+  "iso": "USA",
+  "name": "United States",
+  "aliases": [
+   "USA",
+   "America"
+  ],
+  "capital": "Washington",
+  "capitalAliases": [
+   "Washington, D.C.",
+   "Washington D.C."
+  ],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "North America",
+  "neighbours": [
+   "CAN",
+   "MEX"
+  ],
+  "partiallyRecognised": false
+ },
+ "UZB": {
+  "iso": "UZB",
+  "name": "Uzbekistan",
+  "aliases": [],
+  "capital": "Tashkent",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Central Asia",
+  "neighbours": [
+   "AFG",
+   "KAZ",
+   "KGZ",
+   "TJK",
+   "TKM"
+  ],
+  "partiallyRecognised": false
+ },
+ "VAT": {
+  "iso": "VAT",
+  "name": "Vatican City",
+  "aliases": [
+   "Vatican",
+   "Holy See"
+  ],
+  "capital": "Vatican City",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Europe",
+  "subregion": "Southern Europe",
+  "neighbours": [
+   "ITA"
+  ],
+  "partiallyRecognised": false
+ },
+ "VCT": {
+  "iso": "VCT",
+  "name": "Saint Vincent and the Grenadines",
+  "aliases": [],
+  "capital": "Kingstown",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "Caribbean",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "VEN": {
+  "iso": "VEN",
+  "name": "Venezuela",
+  "aliases": [],
+  "capital": "Caracas",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Americas",
+  "subregion": "South America",
+  "neighbours": [
+   "BRA",
+   "COL",
+   "GUY"
+  ],
+  "partiallyRecognised": false
+ },
+ "VNM": {
+  "iso": "VNM",
+  "name": "Vietnam",
+  "aliases": [],
+  "capital": "Hanoi",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "South-Eastern Asia",
+  "neighbours": [
+   "CHN",
+   "KHM",
+   "LAO"
+  ],
+  "partiallyRecognised": false
+ },
+ "VUT": {
+  "iso": "VUT",
+  "name": "Vanuatu",
+  "aliases": [],
+  "capital": "Port Vila",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Melanesia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "WSM": {
+  "iso": "WSM",
+  "name": "Samoa",
+  "aliases": [],
+  "capital": "Apia",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Oceania",
+  "subregion": "Polynesia",
+  "neighbours": [],
+  "partiallyRecognised": false
+ },
+ "YEM": {
+  "iso": "YEM",
+  "name": "Yemen",
+  "aliases": [],
+  "capital": "Sana'a",
+  "capitalAliases": [
+   "Sanaa"
+  ],
+  "capitalAlt": [
+   "Aden"
+  ],
+  "capitalDisputed": true,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Asia",
+  "subregion": "Western Asia",
+  "neighbours": [
+   "OMN",
+   "SAU"
+  ],
+  "partiallyRecognised": false
+ },
+ "ZAF": {
+  "iso": "ZAF",
+  "name": "South Africa",
+  "aliases": [],
+  "capital": "Pretoria",
+  "capitalAliases": [],
+  "capitalAlt": [
+   "Cape Town",
+   "Bloemfontein"
+  ],
+  "capitalDisputed": false,
+  "landlocked": false,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Southern Africa",
+  "neighbours": [
+   "BWA",
+   "LSO",
+   "MOZ",
+   "NAM",
+   "SWZ",
+   "ZWE"
+  ],
+  "partiallyRecognised": false
+ },
+ "ZMB": {
+  "iso": "ZMB",
+  "name": "Zambia",
+  "aliases": [],
+  "capital": "Lusaka",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "AGO",
+   "BWA",
+   "COD",
+   "MOZ",
+   "MWI",
+   "NAM",
+   "TZA",
+   "ZWE"
+  ],
+  "partiallyRecognised": false
+ },
+ "ZWE": {
+  "iso": "ZWE",
+  "name": "Zimbabwe",
+  "aliases": [],
+  "capital": "Harare",
+  "capitalAliases": [],
+  "capitalAlt": [],
+  "capitalDisputed": false,
+  "landlocked": true,
+  "landlockedArguable": false,
+  "region": "Africa",
+  "subregion": "Eastern Africa",
+  "neighbours": [
+   "BWA",
+   "MOZ",
+   "ZAF",
+   "ZMB"
+  ],
+  "partiallyRecognised": false
+ }
+}
