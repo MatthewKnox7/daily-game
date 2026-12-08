@@ -60,15 +60,24 @@ const tile = (page, name) => page.locator(`#grid .tile[data-tile="${name.replace
 async function dismissHelp(page) {
   const help = page.locator('#help-dialog');
   if (await help.evaluate((d) => d.open)) await help.locator('.btn-wide[data-close]').click();
+  await closed(page, '#help-dialog');
 }
+
+/** Dialogs animate out before they close. */
+async function closed(page, selector) {
+  await page.waitForFunction((sel) => !document.querySelector(sel).open, selector, { timeout: 3000 });
+}
+
+/** Stats figures roll into place, so read the value each one is given rather than its text mid-roll. */
+const figuresOf = (page) => page.$$eval('#figures dd', (dds) => dds.map((d) => d.dataset.value));
 
 async function guess(page, tiles) {
   for (const t of tiles) await tile(page, t).click();
   await page.locator('#submit-btn').click();
   // Wait for the animation and re-render to finish (Submit re-enables or the game ends).
   await page.waitForFunction(() => {
-    const g = window.__borderlines.game;
-    return g.selected.length === 0 || g.status !== 'playing';
+    const b = window.__borderlines;
+    return !b.busy && (b.game.selected.length === 0 || b.game.status !== 'playing');
   });
   await page.waitForTimeout(50);
 }
@@ -114,7 +123,8 @@ async function newPage(browser, { name, viewport, scheme, device, reducedMotion 
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.clock.setFixedTime(NOW);
+  // Start at a fixed time but let it run: GSAP reads Date.now, so a frozen clock would freeze every animation.
+  await page.clock.install({ time: NOW });
   // Record what the Web Share API would have been given, instead of opening a share sheet.
   await page.addInitScript(() => {
     if (navigator.share || window.matchMedia('(pointer: coarse)').matches) {
@@ -152,7 +162,7 @@ async function scenarioWin(browser, opts) {
   await step(`${name} win`, async () => {
     check(await page.locator('#help-dialog').evaluate((d) => d.open), `${name}: how-to-play opens on first visit`);
     check(await page.evaluate(() => document.activeElement.id === 'help-title'), `${name}: focus starts at the top of how-to-play`);
-    await page.waitForTimeout(300); // let the sheet finish fading in
+    await page.waitForTimeout(800); // let the sheet finish coming in
     await page.screenshot({ path: `${OUT}${name}-help.png` });
     await dismissHelp(page);
     await layoutChecks(page, `${name} start`);
@@ -197,9 +207,9 @@ async function scenarioWin(browser, opts) {
     check(s.status === 'won', `${name}: game is won`);
     check(/Solved/.test(await page.locator('#result-title').textContent()), `${name}: result says Solved`);
     await page.waitForFunction(() => document.getElementById('stats-dialog').open, null, { timeout: 5000 });
-    const figures = await page.locator('#figures dd').allTextContents();
+    const figures = await figuresOf(page);
     check(figures.join() === '1,100,1,1', `${name}: stats show 1 played, 100%, streak 1 (got ${figures.join()})`);
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(1600); // let the figures finish rolling
     await page.screenshot({ path: `${OUT}${name}-stats.png` });
 
     // Share from the stats sheet.
@@ -211,7 +221,12 @@ async function scenarioWin(browser, opts) {
     const rows = shared.split('\n').filter((l) => /^[\u{1F7E6}\u{1F7E9}\u{1F7E8}\u{1F7EB}]{4}$/u.test(l));
     check(rows.length === 5, `${name}: share grid has one row per guess (${rows.length})`);
     check(shared.includes(URL_), `${name}: share text links to the game`);
+    if (!(await page.evaluate(() => window.__shared))) {
+      // Copied rather than shared: the button itself confirms it, since the toast sits behind the open sheet.
+      check((await page.locator('#share-btn-2 span').textContent()) === 'Copied', `${name}: share button says Copied`);
+    }
     await page.locator('#stats-dialog .close-btn').click();
+    await closed(page, '#stats-dialog');
     check(!(await page.locator('#controls').isVisible()) && !(await page.locator('#tries').isVisible()), `${name}: controls are hidden once the game is over`);
     check(await page.locator('#result').isVisible(), `${name}: result panel is shown`);
     await layoutChecks(page, `${name} finished`);
@@ -262,13 +277,14 @@ async function scenarioLossAndReload(browser, opts) {
     check(await page.locator('#solved .band.missed').count() === 3, `${name}: missed groups are revealed`);
     check(await page.locator('#solved .band-missed').count() === 3, `${name}: missed groups are labelled in words`);
     await page.waitForFunction(() => document.getElementById('stats-dialog').open, null, { timeout: 5000 });
-    const figures = await page.locator('#figures dd').allTextContents();
+    const figures = await figuresOf(page);
     check(figures.join() === '1,0,0,0', `${name}: loss recorded, streak 0 (got ${figures.join()})`);
     await page.locator('#share-btn-2').click();
     await page.waitForTimeout(100);
     const shared = await page.evaluate(async () => window.__shared || (await navigator.clipboard.readText().catch(() => '')));
     check(shared.includes('Not solved this time'), `${name}: share text for a loss`);
     await page.locator('#stats-dialog .close-btn').click();
+    await closed(page, '#stats-dialog');
     await layoutChecks(page, `${name} lost`);
     await contrastChecks(page, `${name} lost`);
     await page.screenshot({ path: `${OUT}${name}-lost.png`, fullPage: true });
@@ -282,6 +298,7 @@ async function scenarioKeyboard(browser, opts) {
   await step(`${name} keyboard`, async () => {
     // The help sheet traps focus; Escape closes it.
     await page.keyboard.press('Escape');
+    await closed(page, '#help-dialog').catch(() => {});
     check(!(await page.locator('#help-dialog').evaluate((d) => d.open)), `${name}: Escape closes how-to-play`);
 
     // Tab from the top reaches the first tile, with a visible focus ring.

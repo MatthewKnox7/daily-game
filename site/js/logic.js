@@ -1,11 +1,12 @@
 // Pure game logic: dates, seeded shuffling, guess evaluation, stats and share text.
 // No DOM access here, so it can be tested in Node.
 
+// Difficulty levels. The colour only says how hard a group is; it is never a clue to the theme.
 export const LEVELS = [
-  { key: 'sea', name: 'Sea', hint: 'The gentlest group', square: '\u{1F7E6}' },
-  { key: 'forest', name: 'Forest', hint: 'A little harder', square: '\u{1F7E9}' },
-  { key: 'desert', name: 'Desert', hint: 'Tricky', square: '\u{1F7E8}' },
-  { key: 'mountain', name: 'Mountain', hint: 'The trickiest group', square: '\u{1F7EB}' },
+  { key: 'easy', name: 'Easy', hint: 'The most straightforward link', square: '\u{1F7E6}' },
+  { key: 'medium', name: 'Medium', hint: 'A little harder', square: '\u{1F7E9}' },
+  { key: 'hard', name: 'Hard', hint: 'Takes some thought', square: '\u{1F7E8}' },
+  { key: 'hardest', name: 'Hardest', hint: 'The trickiest link', square: '\u{1F7EB}' },
 ];
 
 export const MAX_MISTAKES = 4;
