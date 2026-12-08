@@ -202,8 +202,9 @@ svg { display: block; }
   align-items: center;
   gap: 4px;
   max-width: 100%;
-  margin: -11px 0 -11px;
-  padding: 13px 8px 13px 10px;
+  min-height: 46px; /* a little over 44px, so rounding never takes it under */
+  margin: -12px 0;
+  padding: 0 8px 0 10px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -235,7 +236,7 @@ svg { display: block; }
 .edition::before {
   content: "";
   position: absolute;
-  inset: 10px 0;
+  inset: 11px 0;
   z-index: -1;
   border-radius: 999px;
   transition: background-color 200ms var(--ease-out);
