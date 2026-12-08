@@ -85,7 +85,7 @@ Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The ch
 | File | What it holds |
 | --- | --- |
 | `tools/content/puzzles.mjs` | Every puzzle: four groups, each `[category id, four tiles]`, from Easy to Hardest. |
-| `tools/content/categories.mjs` | The category bank. Country categories are computed from `tools/data/countries.json`; the rest are member lists. Each has `members`, `maybe` (arguable, so never used beside that category) and `no` (checked non-members). |
+| `tools/content/categories.mjs` | The category bank. Country categories are computed from `tools/data/countries.json`; the rest are member lists. Each has `members`, `maybe` (arguable, so never used beside that category) and `no` (checked non-members). At the end, `EASY` lists the categories allowed as an Easy group, each with the members famous enough to use there. |
 | `tools/content/tiles.mjs` | Every tile that appears, with what else it can be (river, island, region, city…). The checker refuses a tile with no entry, so each new tile is looked at once. |
 | `tools/content/hints.mjs` | One hint per category: a nudge towards the theme that must not give it away. Every `border-*` category shares one. |
 | `tools/content/facts.mjs` | One short line per tile for "About these places". A tile that means different things in different groups (Victoria: a lake, an island, a state…) has one line per category id or type. |
@@ -123,8 +123,10 @@ Puzzles are written in `tools/content/` and checked by `tools/check.mjs`. The ch
 - Every group has a hint that doesn't give it away: no word shared with the group's title (so "Canals" can't hint "canal") and none of the puzzle's tiles.
 - Every group can be worked out from places people know. `SPECIALIST` in `tiles.mjs` lists the places a well-read player could fairly never have heard of (Lake Walen, the Kolyma, Ras Dashen). A puzzle may use at most two, at most one per group, and only in the Hard and Hardest groups.
 - Every tile has a line in `facts.mjs` (or one made from the country data), under 110 characters, that doesn't open by repeating the tile's name.
+- From No. 9 on, the Easy group is a plain kind of place: a category from `EASY` in `categories.mjs`, using only the famous members listed there. No border or latitude reasoning, wordplay or trivia in Easy. For example, *Nordic capitals: Reykjavik, Stockholm, Copenhagen, Helsinki*.
+- From No. 9 on, at most two tiles may truly fit a second group, and only one on Mondays.
 
-It also counts red herrings: tiles that really do fit a second group. Every puzzle should have at least two, and the checker warns when one doesn't. Herrings are safest when all the double-fitters for a pair of groups sit on the same side. For example, Mali and Burkina Faso both border Ivory Coast and lie on the Prime Meridian, so both go in the border group, and the Prime Meridian group gets tiles that fit only there.
+It also counts red herrings: tiles that really do fit a second group. Keep them few: one or two make a puzzle interesting, more make it a slog. Herrings are safest when all the double-fitters for a pair of groups sit on the same side. For example, Mali and Burkina Faso both border Ivory Coast and lie on the Prime Meridian, so both go in the border group, and the Prime Meridian group gets tiles that fit only there.
 
 Other useful commands:
 
@@ -142,7 +144,7 @@ node tools/suggest.mjs spec.json
 
 - `--report` prints every puzzle with its traps.
 - `--questions` lists every pair still waiting for a hand-checked answer.
-- `suggest.mjs` takes a pool of candidate tiles for each of four categories and finds 16-tile selections with exactly one solution and the most red herrings. Its header explains the format. To rework an existing puzzle, set `EDIT` to its position so its own tiles don't count against it.
+- `suggest.mjs` takes a pool of candidate tiles for each of four categories and finds 16-tile selections with exactly one solution, ranked by red herrings (keep within the limit above). Its header explains the format. To rework an existing puzzle, set `EDIT` to its position so its own tiles don't count against it.
 
 ### The schedule
 

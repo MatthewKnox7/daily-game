@@ -138,6 +138,19 @@ add([], 'Monte Rosa', 'Grossglockner', 'Table Mountain', 'Ararat', 'Annapurna', 
   'Peloponnese', 'Polska', 'Suomi', 'España', 'Sverige', 'Norge', 'Libyan', 'La Paz', 'Sucre', 'St Helens', 'Taal', 'Tambora', 'Merapi', 'São Tomé and Príncipe',
   'Antananarivo', 'Santo Domingo', 'Eswatini', 'Mauritius', 'Maputo', 'Harare', 'Lilongwe', 'Windhoek', 'Pretoria');
 
+// Famous members for Easy groups (see EASY in categories.mjs).
+add(['city'], 'Naples', 'Venice', 'Murcia', 'Brandenburg', 'New York', 'London');
+add(['river'], 'Alabama', 'Connecticut', 'Kansas', 'Kentucky', 'Avon', 'Dee');
+add(['island'], 'Rhode Island');
+add(['region'], 'Galilee', 'Madrid');
+add([], 'Reykjavik', 'Berlin', 'Amsterdam', 'Brussels', 'Sydney', 'Melbourne', 'Trinidad and Tobago', 'Spree', 'Clyde',
+  'Humber', 'Loch Lomond', 'Lough Neagh', 'Great Salt Lake', 'Kefalonia', 'Ithaca', 'Sark', 'Gran Canaria', 'Orkney',
+  'Shetland', 'Iberian', 'Scandinavian', 'Balkan', 'Korean', 'Malay', 'Baja California', 'Popocatépetl', 'Grand',
+  'Persian', 'Normandy', 'Gascony', 'Languedoc', 'Savoy', 'Apulia', 'Asturias', 'Bavaria', 'Saxony', 'Lower Saxony',
+  'Thuringia', 'Rajasthan', 'Gujarat', 'Bihar', 'West Bengal', 'Tamil Nadu', 'Iowa', 'Massachusetts', 'Nebraska',
+  'Nevada', 'New Hampshire', 'New Jersey', 'North Dakota', 'Oklahoma', 'South Dakota', 'Wyoming', 'South Australia',
+  'Western Australia');
+
 export default T;
 add(['territory'], 'Falkland Islands', 'Cayman Islands');
 
