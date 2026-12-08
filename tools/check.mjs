@@ -9,7 +9,8 @@
 //   1. every tile fits its own group (a clear yes);
 //   2. no tile is arguable for any group in the puzzle;
 //   3. exactly ONE way exists to split the 16 tiles into the four categories;
-//   4. every tile/category pair the data can't settle has been decided by hand.
+//   4. every tile/category pair the data can't settle has been decided by hand;
+//   5. a category used again repeats at most one tile from each earlier group.
 // It also counts red herrings: tiles that genuinely fit another group too,
 // and decoys that look like they might (e.g. a river that isn't African).
 
@@ -268,6 +269,21 @@ PUZZLES.forEach((p) => p.groups.forEach(([id, ...tiles]) => {
   catUse.set(id, (catUse.get(id) || 0) + 1);
   tiles.forEach((t) => tileUse.set(t, (tileUse.get(t) || 0) + 1));
 }));
+// Freshness: when a category comes back, it may repeat at most one tile from
+// each earlier group of that category, so a returning theme is a new puzzle.
+const seenGroups = new Map();
+PUZZLES.forEach((p, i) => p.groups.forEach(([id, ...tiles]) => {
+  for (const [j, earlier] of seenGroups.get(id) || []) {
+    const shared = tiles.filter((t) => earlier.includes(t));
+    if (shared.length > 1) {
+      failed++;
+      console.log(`\n✗ Puzzle ${i + 1}: "${id}" repeats ${shared.join(', ')} from puzzle ${j + 1} (at most one tile may repeat)`);
+    }
+  }
+  if (!seenGroups.has(id)) seenGroups.set(id, []);
+  seenGroups.get(id).push([i, tiles]);
+}));
+
 const overusedCats = [...catUse].filter(([, n]) => n > 3);
 const overusedTiles = [...tileUse].filter(([, n]) => n > 3);
 
