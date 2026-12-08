@@ -496,6 +496,9 @@ html:not(.motion) .tile:active { scale: 0.97; }
   .btn { padding: 0 10px; font-size: 0.9375rem; }
   .controls .btn svg { display: none; }
 }
+@media (max-width: 389px) {
+  .edition .weekday { display: none; }
+}
 
 /* ---------- Key and bands ---------- */
 

@@ -83,8 +83,10 @@ const els = {
 
 function renderEdition() {
   const date = dateForDay(EPOCH, today);
-  const label = date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-  els.edition.textContent = `No. ${today} · ${label}`;
+  const weekday = date.toLocaleDateString('en-GB', { weekday: 'long' });
+  const dayMonth = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  // The weekday is dropped on narrow screens (CSS) so the line never cuts off.
+  els.edition.innerHTML = `No. ${today} · <span class="weekday">${weekday} </span>${dayMonth}`;
 }
 
 function bandHTML(group, { missed = false, reveal = false } = {}) {
