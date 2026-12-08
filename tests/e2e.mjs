@@ -137,22 +137,29 @@ async function newPage(browser, { name, viewport, scheme, device, reducedMotion 
 }
 
 async function layoutChecks(page, label) {
-  const { scroll, inner, clipped, small } = await page.evaluate(() => {
+  const { scroll, inner, clipped, small, overhang } = await page.evaluate(() => {
     const clippedTiles = [...document.querySelectorAll('#grid .tile')].filter((t) => {
       const l = t.firstChild;
       return l.scrollWidth > t.clientWidth || l.scrollHeight > t.clientHeight;
     }).map((t) => t.dataset.tile);
-    const targets = [...document.querySelectorAll('button, a')].filter((b) => b.getClientRects().length && !b.closest('dialog:not([open])') && !b.classList.contains('skip-link'));
+    // Links inside a sentence (.text-btn) are exempt, as WCAG allows for inline targets.
+    const targets = [...document.querySelectorAll('button, a')].filter((b) => b.getClientRects().length && !b.closest('dialog:not([open])') && !b.classList.contains('skip-link') && !b.classList.contains('text-btn'));
     const tooSmall = targets.filter((b) => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).map((b) => b.id || b.className || b.textContent.trim());
-    return { scroll: document.documentElement.scrollWidth, inner: window.innerWidth, clipped: clippedTiles, small: tooSmall };
+    // The controls row must line up with the grid, not poke out past it.
+    const grid = document.getElementById('grid').getBoundingClientRect();
+    const overhang = [...document.querySelectorAll('#controls .btn')].filter((b) => b.getClientRects().length)
+      .filter((b) => { const r = b.getBoundingClientRect(); return r.left < grid.left - 0.5 || r.right > grid.right + 0.5; })
+      .map((b) => b.id);
+    return { scroll: document.documentElement.scrollWidth, inner: window.innerWidth, clipped: clippedTiles, small: tooSmall, overhang };
   });
   check(scroll <= inner, `${label}: no horizontal scroll (scrollWidth ${scroll} > ${inner})`);
   check(clipped.length === 0, `${label}: tile labels fit (${clipped.join(', ')})`);
   check(small.length === 0, `${label}: touch targets at least 44px (${small.join(', ')})`);
+  check(overhang.length === 0, `${label}: controls stay within the grid (${overhang.join(', ')})`);
 }
 
 async function contrastChecks(page, label) {
-  const pairs = await contrasts(page, '#grid .tile-label, .btn, .wordmark, .edition, .lede, .tries-label, .colophon p, .band-title, .band-tiles, .band-level, .slot-name, .slot-hint');
+  const pairs = await contrasts(page, '#grid .tile-label, .btn, .wordmark, .edition, .lede, .tries-label, .colophon p, .band-title, .band-tiles, .band-level, .slot-name, .slot-hint, .archive-label, .pill-btn, .text-btn, .result-more');
   const bad = pairs.filter((p) => contrast(p.fg, p.bg) < 4.5).map((p) => `${p.text} ${contrast(p.fg, p.bg).toFixed(2)}`);
   check(bad.length === 0, `${label}: text contrast at least 4.5:1 (${bad.slice(0, 5).join('; ')})`);
 }
@@ -343,6 +350,121 @@ async function scenarioKeyboard(browser, opts) {
   await context.close();
 }
 
+async function scenarioArchive(browser, opts) {
+  const { context, page, errors, name } = await newPage(browser, opts);
+  await step(`${name} archive`, async () => {
+    await dismissHelp(page);
+    const today = await page.evaluate(() => window.__borderlines.today);
+    check(today === 9, `${name}: 9 December is puzzle No. 9, counting from 1 December (got ${today})`);
+
+    // The date under the title opens the archive.
+    await page.locator('#edition-btn').click();
+    await page.waitForFunction(() => document.getElementById('archive-dialog').open);
+    check(await page.locator('#months button[data-day]').count() === 9, `${name}: archive offers days 1 to 9`);
+    check(await page.locator('#months .day.future').count() === 22, `${name}: the rest of December is shown as still to come`);
+    check((await page.locator('#months button[data-day="9"]').getAttribute('class')).includes('is-today'), `${name}: today is marked`);
+    check(/^0 of 9 solved$/.test(await page.locator('#archive-tally').textContent()), `${name}: tally starts at 0 of 9`);
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${OUT}${name}-archive.png` });
+
+    // Play No. 7: it must still be the 7 December puzzle.
+    await page.locator('#months button[data-day="7"]').click();
+    await closed(page, '#archive-dialog');
+    await page.waitForFunction(() => window.__borderlines.viewing === 7 && !window.__borderlines.busy);
+    check(await page.evaluate(() => window.location.hash) === '#7', `${name}: the address links to No. 7`);
+    check(await page.locator('#archive-bar').isVisible(), `${name}: "From the archive" bar is shown`);
+    check(/^No\. 7 ·/.test(await page.locator('#edition').textContent()), `${name}: the date line shows No. 7`);
+    const groups = await answer(page);
+    check(groups.some((g) => g.title === 'The Great Lakes'), `${name}: No. 7 is still the Great Lakes puzzle`);
+    await page.waitForTimeout(500);
+    await layoutChecks(page, `${name} archive puzzle`);
+    await contrastChecks(page, `${name} archive puzzle`);
+    await page.screenshot({ path: `${OUT}${name}-archive-day.png` });
+
+    for (const g of groups) await guess(page, g.tiles);
+    check((await state(page)).status === 'won', `${name}: an archive puzzle can be solved`);
+    await page.waitForTimeout(1600);
+    check(!(await page.locator('#stats-dialog').evaluate((d) => d.open)), `${name}: statistics don't pop up after an archive game`);
+    check((await page.evaluate(() => window.__borderlines.stats.played)) === 0, `${name}: archive games are not counted`);
+    check(await page.locator('#result-archive-btn').isVisible() && !(await page.locator('#result-stats-btn').isVisible()),
+      `${name}: an archive result offers more from the archive`);
+    check(!(await page.locator('#result-countdown').isVisible()), `${name}: no countdown under an archive result`);
+    await page.locator('#share-btn').click();
+    await page.waitForTimeout(100);
+    const shared = await page.evaluate(async () => window.__shared || (await navigator.clipboard.readText().catch(() => '')));
+    check(shared.startsWith('Borderlines No. 7\n') && shared.includes(`${URL_}#7`), `${name}: archive share text links to No. 7`);
+    await layoutChecks(page, `${name} archive finished`);
+    await page.screenshot({ path: `${OUT}${name}-archive-won.png`, fullPage: true });
+
+    // The calendar now shows it solved.
+    await page.locator('#edition-btn').click();
+    await page.waitForFunction(() => document.getElementById('archive-dialog').open);
+    check((await page.locator('#months button[data-day="7"]').getAttribute('class')).includes('won'), `${name}: No. 7 shows as solved`);
+    check(/^1 of 9 solved$/.test(await page.locator('#archive-tally').textContent()), `${name}: tally counts it`);
+    await page.keyboard.press('Escape');
+    await closed(page, '#archive-dialog');
+
+    // Back to today, and the browser's Back button returns to No. 7.
+    await page.locator('#today-btn').click();
+    await page.waitForFunction(() => window.__borderlines.viewing === 9);
+    check(await page.evaluate(() => window.location.hash) === '', `${name}: today's puzzle has a plain address`);
+    check(!(await page.locator('#archive-bar').isVisible()), `${name}: archive bar hidden for today's puzzle`);
+    await page.goBack();
+    await page.waitForFunction(() => window.__borderlines.viewing === 7);
+    check(true, `${name}: Back returns to No. 7`);
+
+    // Links: a day still to come opens today's puzzle; an archive link opens that day directly.
+    await page.evaluate(() => { window.location.hash = '#40'; });
+    await page.waitForFunction(() => window.__borderlines.viewing === 9);
+    check(await page.evaluate(() => window.location.hash) === '', `${name}: a link to a future day opens today's puzzle`);
+    await page.evaluate(() => { window.location.hash = '#3'; });
+    await page.reload();
+    await page.waitForFunction(() => window.__borderlines && window.__borderlines.viewing === 3);
+    check(await page.locator('#archive-bar').isVisible(), `${name}: opening a #3 link starts on No. 3`);
+  });
+  check(errors.length === 0, `${name}: no console errors (${errors.join(' | ')})`);
+  await context.close();
+}
+
+/** Someone who played before the archive existed, when 8 December was No. 2. */
+async function scenarioMigration(browser, opts) {
+  const { context, page, errors, name } = await newPage(browser, { ...opts, reducedMotion: 'reduce' });
+  await step(`${name} migration`, async () => {
+    await page.evaluate(async () => {
+      const { PUZZLES } = await import('./js/puzzles.js');
+      const groups = PUZZLES[7].map(([, , tiles]) => tiles); // 8 December under the new numbering
+      localStorage.clear();
+      localStorage.setItem('borderlines.seenHelp', 'true');
+      localStorage.setItem('borderlines.game.v1', JSON.stringify({
+        v: 1, day: 2, order: [], selected: [], solved: [0, 1, 2, 3], guesses: groups, mistakes: 0, status: 'won',
+      }));
+      localStorage.setItem('borderlines.stats.v1', JSON.stringify({
+        v: 1, played: 1, wins: 1, currentStreak: 1, maxStreak: 1, byMistakes: [1, 0, 0, 0], losses: 0, lastDay: 2, lastWinDay: 2,
+      }));
+    });
+    await page.reload();
+    await page.waitForFunction(() => window.__borderlines);
+    const saved = await page.evaluate(() => ({
+      stats: window.__borderlines.stats,
+      games: JSON.parse(localStorage.getItem('borderlines.games.v1') || '{}'),
+      legacy: localStorage.getItem('borderlines.game.v1'),
+      epoch: JSON.parse(localStorage.getItem('borderlines.epoch')),
+    }));
+    check(saved.stats.lastDay === 8 && saved.stats.lastWinDay === 8, `${name}: stats renumbered (lastDay ${saved.stats.lastDay})`);
+    check(saved.stats.currentStreak === 1, `${name}: yesterday's win keeps the streak alive`);
+    check(saved.games[8] && saved.games[8].day === 8 && saved.games[8].status === 'won', `${name}: the old game is now No. 8`);
+    check(saved.legacy === null && saved.epoch === '2026-12-01', `${name}: old key removed, new start date recorded`);
+    await page.locator('#edition-btn').click();
+    await page.waitForFunction(() => document.getElementById('archive-dialog').open);
+    check((await page.locator('#months button[data-day="8"]').getAttribute('class')).includes('won'), `${name}: the archive shows 8 December solved`);
+    await page.locator('#months button[data-day="8"]').click();
+    await page.waitForFunction(() => window.__borderlines.viewing === 8);
+    check(/Flawless/.test(await page.locator('#result-title').textContent()), `${name}: 8 December opens on its finished result`);
+  });
+  check(errors.length === 0, `${name}: no console errors (${errors.join(' | ')})`);
+  await context.close();
+}
+
 /* ---------- Run ---------- */
 
 await mkdir(OUT, { recursive: true });
@@ -360,6 +482,8 @@ for (const run of runs) {
   await scenarioWin(browser, run);
   await scenarioLossAndReload(browser, { ...run, name: `${run.name}-loss` });
   if (!run.device) await scenarioKeyboard(browser, { ...run, name: `${run.name}-kbd` });
+  await scenarioArchive(browser, { ...run, name: `${run.name}-archive` });
+  if (run.name === 'desktop-light') await scenarioMigration(browser, { ...run, name: `${run.name}-migration` });
 }
 await browser.close();
 server.close();

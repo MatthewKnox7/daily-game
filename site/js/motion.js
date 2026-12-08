@@ -33,6 +33,12 @@ export function pauseScroll(paused) {
   else lenis.start();
 }
 
+/** Jump to the top of the page (through Lenis when it is running). */
+export function toTop() {
+  if (lenis) lenis.scrollTo(0, { immediate: true });
+  else window.scrollTo(0, 0);
+}
+
 /** Scroll an element into view, gently if we can. */
 export function reveal(el, offset = -24) {
   if (!el) return;
@@ -51,6 +57,12 @@ export function intro({ boundary, brand, tiles }) {
     .from(brand, { opacity: 0, y: 6, duration: 0.6 }, 0.05)
     .from(tiles, { opacity: 0, y: 10, duration: 0.55, stagger: 0.022, clearProps: 'transform,opacity' }, 0.12);
   return tl.then();
+}
+
+/** A different day's puzzle settles onto the board. */
+export function swap(els) {
+  if (!animated() || !els.length) return done;
+  return gsap().from(els, { opacity: 0, y: 8, duration: 0.45, stagger: 0.014, clearProps: 'transform,opacity' }).then();
 }
 
 /* ---------- Tiles ---------- */

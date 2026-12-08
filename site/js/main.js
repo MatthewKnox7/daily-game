@@ -2,16 +2,24 @@ import { EPOCH, PUZZLES } from './puzzles.js';
 import {
   LEVELS, MAX_MISTAKES, dayNumber, dateForDay, msUntilMidnight, formatCountdown,
   newGame, isValidGame, applyGuess, shuffle, emptyStats, normaliseStats,
-  recordResult, shareText,
+  recordResult, shareText, epochShift, shiftSaved, progressOf,
 } from './logic.js';
 import {
   animated, reduceMotion, initMotion, pauseScroll, reveal, intro, press, hop, shake, positions, flip, union,
-  morph, rise, odometer, growBars, toastIn, toastOut, dialogIn, dialogOut, resultIn, spotlight,
+  morph, rise, odometer, growBars, toastIn, toastOut, dialogIn, dialogOut, resultIn, spotlight, swap, toTop,
 } from './motion.js';
 
 /* ---------- Storage (tolerates private mode / disabled storage) ---------- */
 
-const KEYS = { game: 'borderlines.game.v1', stats: 'borderlines.stats.v1', help: 'borderlines.seenHelp' };
+const KEYS = {
+  games: 'borderlines.games.v1',  // every game started, keyed by puzzle number
+  stats: 'borderlines.stats.v1',
+  help: 'borderlines.seenHelp',
+  epoch: 'borderlines.epoch',     // the start date the saved puzzle numbers count from
+  legacyGame: 'borderlines.game.v1', // before the archive: today's game only
+};
+// Puzzle No. 1 was 7 December until the archive moved it back to 1 December.
+const LEGACY_EPOCH = '2026-12-07';
 const memory = {};
 const store = {
   get(key) {
@@ -26,7 +34,35 @@ const store = {
     memory[key] = value;
     try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
   },
+  remove(key) {
+    delete memory[key];
+    try { localStorage.removeItem(key); } catch { /* ignore */ }
+  },
 };
+
+/**
+ * Bring saved data up to date: fold the old single saved game into the
+ * per-day store, and renumber everything if the start date has moved, so
+ * a game played on 8 December is still the 8 December game.
+ */
+function migrateStorage() {
+  const raw = store.get(KEYS.games);
+  let saved = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  let stats = store.get(KEYS.stats);
+  const legacy = store.get(KEYS.legacyGame);
+  if (legacy && Number.isInteger(legacy.day)) saved = { ...saved, [legacy.day]: legacy };
+  const hasData = Boolean(legacy || stats || Object.keys(saved).length);
+  const from = store.get(KEYS.epoch) || (hasData ? LEGACY_EPOCH : EPOCH);
+  const shift = epochShift(from, EPOCH);
+  if (shift) ({ games: saved, stats } = shiftSaved(saved, stats, shift));
+  if (shift || legacy) {
+    store.set(KEYS.games, saved);
+    if (stats) store.set(KEYS.stats, stats);
+    store.remove(KEYS.legacyGame);
+  }
+  if (from !== EPOCH || !store.get(KEYS.epoch)) store.set(KEYS.epoch, EPOCH);
+  return saved;
+}
 
 /* ---------- Helpers ---------- */
 
@@ -46,19 +82,33 @@ function puzzleForDay(day) {
 
 /* ---------- State ---------- */
 
+const games = migrateStorage();
 let today = dayNumber(EPOCH);
-let puzzle = puzzleForDay(today);
-let game = loadGame();
+let viewing = dayFromURL() ?? today; // the puzzle on the board: today's, or one from the archive
+if (viewing >= today || viewing < 1) viewing = today;
+let puzzle = puzzleForDay(viewing);
+let game = loadGame(viewing, puzzle);
 let stats = normaliseStats(store.get(KEYS.stats) || emptyStats(), today);
 let busy = false;
 let toastTimer = 0;
 
-function loadGame() {
-  const saved = store.get(KEYS.game);
-  if (isValidGame(saved, puzzle, today)) return saved;
-  return newGame(puzzle, today);
+/** True while an earlier day is on the board. Archive games never touch the stats. */
+const isArchive = () => viewing < today;
+
+function loadGame(day, puz) {
+  const saved = games[day];
+  return isValidGame(saved, puz, day) ? saved : newGame(puz, day);
 }
-function saveGame() { store.set(KEYS.game, game); }
+function saveGame() {
+  games[game.day] = game;
+  store.set(KEYS.games, games);
+}
+
+/** A puzzle number in the address (#12), or null. Other anchors, like #board, are not days. */
+function dayFromURL() {
+  const m = window.location.hash.match(/^#(\d{1,6})$/);
+  return m ? Number(m[1]) : null;
+}
 
 /* ---------- Rendering ---------- */
 
@@ -79,14 +129,22 @@ const els = {
   resultSub: $('result-sub'),
   toast: $('toast'),
   lede: $('lede'),
+  editionBtn: $('edition-btn'),
+  archiveBar: $('archive-bar'),
+  archiveLabel: $('archive-label'),
 };
 
+const longDate = (day) => dateForDay(EPOCH, day).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+
 function renderEdition() {
-  const date = dateForDay(EPOCH, today);
+  const date = dateForDay(EPOCH, viewing);
   const weekday = date.toLocaleDateString('en-GB', { weekday: 'long' });
   const dayMonth = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
   // The weekday is dropped on narrow screens (CSS) so the line never cuts off.
-  els.edition.innerHTML = `No. ${today} · <span class="weekday">${weekday} </span>${dayMonth}`;
+  els.edition.innerHTML = `No. ${viewing} · <span class="weekday">${weekday} </span>${dayMonth}`;
+  els.editionBtn.setAttribute('aria-label', `No. ${viewing}, ${longDate(viewing)}. Open the archive`);
+  els.archiveBar.hidden = !isArchive();
+  els.archiveLabel.innerHTML = isArchive() ? `From the archive<span class="visually-hidden">: No. ${viewing}, ${longDate(viewing)}</span>` : '';
 }
 
 function bandHTML(group, { missed = false, reveal = false } = {}) {
@@ -206,6 +264,11 @@ function renderResult() {
   const done = game.status !== 'playing';
   els.result.hidden = !done;
   if (!done) return;
+  const archive = isArchive();
+  $('result-stats-btn').hidden = archive;
+  $('result-archive-btn').hidden = !archive;
+  $('result-countdown').hidden = archive;
+  $('result-more').hidden = archive;
   if (game.status === 'won') {
     els.resultTitle.textContent = game.mistakes === 0 ? 'Flawless' : 'Solved';
     const m = game.mistakes;
@@ -377,22 +440,29 @@ function focusAfterChange() {
 }
 
 async function finish() {
-  stats = recordResult(stats, game);
-  store.set(KEYS.stats, stats);
+  const day = game.day;
+  const daily = !isArchive();
+  if (daily) {
+    stats = recordResult(stats, game);
+    store.set(KEYS.stats, stats);
+  }
   render();
   resultIn(els.result);
   await wait(250);
   els.resultTitle.focus({ preventScroll: true });
   reveal(els.result);
+  if (!daily) return;
   await wait(1100);
-  openStats();
+  if (viewing === day) openStats();
 }
 
 /* ---------- Sharing ---------- */
 
 function shareURL() {
   const { origin, pathname } = window.location;
-  return origin.startsWith('http') ? origin + pathname.replace(/index\.html$/, '') : '';
+  if (!origin.startsWith('http')) return '';
+  // An archive result links to that puzzle; today's links to the game.
+  return origin + pathname.replace(/index\.html$/, '') + (isArchive() ? `#${game.day}` : '');
 }
 
 async function doShare(event) {
@@ -453,6 +523,7 @@ async function copyText(text) {
 
 const helpDialog = $('help-dialog');
 const statsDialog = $('stats-dialog');
+const archiveDialog = $('archive-dialog');
 
 function openDialog(dlg) {
   if (dlg.open) return;
@@ -487,12 +558,14 @@ function renderStats() {
   $('figures').innerHTML = figures.map(([k]) => `<div><dt>${k}</dt><dd></dd></div>`).join('');
   $('figures').querySelectorAll('dd').forEach((dd, i) => odometer(dd, figures[i][1], 0.1 + i * 0.06));
 
+  // Highlight today's result, never an archive game's.
+  const g = isArchive() ? null : game;
   const rows = [
-    ['None', s.byMistakes[0], game.status === 'won' && game.mistakes === 0],
-    ['One', s.byMistakes[1], game.status === 'won' && game.mistakes === 1],
-    ['Two', s.byMistakes[2], game.status === 'won' && game.mistakes === 2],
-    ['Three', s.byMistakes[3], game.status === 'won' && game.mistakes === 3],
-    ['Unsolved', s.losses, game.status === 'lost'],
+    ['None', s.byMistakes[0], g?.status === 'won' && g.mistakes === 0],
+    ['One', s.byMistakes[1], g?.status === 'won' && g.mistakes === 1],
+    ['Two', s.byMistakes[2], g?.status === 'won' && g.mistakes === 2],
+    ['Three', s.byMistakes[3], g?.status === 'won' && g.mistakes === 3],
+    ['Unsolved', s.losses, g?.status === 'lost'],
   ];
   const top = Math.max(1, ...rows.map((r) => r[1]));
   $('dist').innerHTML = rows.map(([label, n, isToday]) => {
@@ -503,8 +576,7 @@ function renderStats() {
 
   growBars([...$('dist').querySelectorAll('.dist-bar')]);
 
-  const done = game.status !== 'playing';
-  $('share-btn-2').hidden = !done;
+  $('share-btn-2').hidden = !g || g.status === 'playing';
 }
 
 function openStats() {
@@ -519,15 +591,100 @@ function tick() {
   $('countdown').textContent = text;
   $('countdown-2').textContent = text;
   const now = dayNumber(EPOCH);
-  if (now !== today && game.status !== 'playing') startDay(now);
+  if (now === today) return;
+  if (isArchive()) {
+    // Midnight passed while playing an old puzzle: leave it on the board.
+    today = now;
+    stats = normaliseStats(store.get(KEYS.stats) || emptyStats(), today);
+  } else if (game.status !== 'playing') {
+    startDay(now);
+  }
 }
 
 function startDay(day) {
   today = day;
-  puzzle = puzzleForDay(today);
-  game = loadGame();
+  viewing = day;
+  puzzle = puzzleForDay(viewing);
+  game = loadGame(viewing, puzzle);
   stats = normaliseStats(store.get(KEYS.stats) || emptyStats(), today);
   render();
+}
+
+/* ---------- Archive ---------- */
+
+/** Put another day's puzzle on the board. Days from today on mean today's puzzle. */
+function openDay(day, { push = true } = {}) {
+  if (busy) return false;
+  today = dayNumber(EPOCH);
+  const target = Number.isInteger(day) && day >= 1 && day < today ? day : today;
+  // Keep the address in step: #12 for an archive puzzle, nothing for today's.
+  const hash = target < today ? `#${target}` : '';
+  if (window.location.hash !== hash) {
+    const url = hash || window.location.pathname + window.location.search;
+    if (push) history.pushState(null, '', url);
+    else history.replaceState(null, '', url); // e.g. a link to a day still to come
+  }
+  if (target === viewing) return false;
+  viewing = target;
+  puzzle = puzzleForDay(viewing);
+  game = loadGame(viewing, puzzle);
+  stats = normaliseStats(store.get(KEYS.stats) || emptyStats(), today);
+  render();
+  toTop();
+  swap([els.archiveBar, ...document.querySelectorAll('#solved .band, #legend > *'), ...tileEls(), els.result]
+    .filter((el) => el && el.getClientRects().length));
+  // Move focus to the new puzzle, saying where it is from.
+  const where = isArchive() ? els.archiveLabel : els.grid.querySelector('.tile') || els.resultTitle;
+  where?.focus({ preventScroll: true });
+  return true;
+}
+
+const STATUS_WORDS = { won: 'solved', lost: 'not solved', started: 'started', new: 'not played yet' };
+
+function renderArchive() {
+  const latest = dayNumber(EPOCH); // may be ahead of `today` if a game was left running over midnight
+  const days = Array.from({ length: latest }, (_, i) => i + 1);
+  const progress = (d) => progressOf(games[d] && isValidGame(games[d], puzzleForDay(d), d) ? games[d] : null);
+  const solved = days.filter((d) => progress(d) === 'won').length;
+  $('archive-tally').textContent = `${solved} of ${latest} solved`;
+
+  // One calendar per month, newest first, with weeks running Monday to Sunday.
+  const months = new Map();
+  for (const d of days) {
+    const date = dateForDay(EPOCH, d);
+    const key = `${date.getFullYear()}-${date.getMonth()}`;
+    if (!months.has(key)) months.set(key, { date, days: [] });
+    months.get(key).days.push(d);
+  }
+  const heads = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l) => `<span>${l}</span>`).join('');
+  $('months').innerHTML = [...months.values()].reverse().map(({ date, days: list }) => {
+    const title = date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    const first = dateForDay(EPOCH, list[0]);
+    const offset = (first.getDay() + 6) % 7; // Monday = 0
+    const lastOfMonth = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const cells = list.map((d, i) => {
+      const p = progress(d);
+      const isToday = d === latest;
+      const classes = ['day', p, isToday ? 'is-today' : '', d === viewing ? 'is-current' : ''].filter(Boolean).join(' ');
+      const label = `No. ${d}, ${longDate(d)}: ${isToday ? `today’s puzzle, ${STATUS_WORDS[p]}` : STATUS_WORDS[p]}`;
+      const start = i === 0 && offset ? ` style="grid-column-start:${offset + 1}"` : '';
+      return `<li${start}><button type="button" class="${classes}" data-day="${d}" aria-label="${label}"${d === viewing ? ' aria-current="date"' : ''}>${dateForDay(EPOCH, d).getDate()}</button></li>`;
+    });
+    // The rest of this month, still to come.
+    const lastDate = dateForDay(EPOCH, list[list.length - 1]).getDate();
+    for (let n = lastDate + 1; n <= lastOfMonth; n++) cells.push(`<li aria-hidden="true"><span class="day future">${n}</span></li>`);
+    return `<section class="month" aria-label="${title}">
+      <h3 class="month-title">${title}</h3>
+      <div class="cal-head" aria-hidden="true">${heads}</div>
+      <ol class="cal">${cells.join('')}</ol>
+    </section>`;
+  }).join('');
+}
+
+function openArchive() {
+  if (busy) return;
+  renderArchive();
+  openDialog(archiveDialog);
 }
 
 /* ---------- Keyboard navigation in the grid ---------- */
@@ -570,14 +727,32 @@ $('share-btn-2').addEventListener('click', doShare);
 $('result-stats-btn').addEventListener('click', openStats);
 $('help-btn').addEventListener('click', () => openDialog(helpDialog));
 $('stats-btn').addEventListener('click', openStats);
+els.editionBtn.addEventListener('click', openArchive);
+$('today-btn').addEventListener('click', () => openDay(today));
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-open-archive]')) openArchive();
+});
+$('months').addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-day]');
+  if (!btn) return;
+  await closeDialog(archiveDialog);
+  openDay(Number(btn.dataset.day));
+});
+// Back and forward move between days opened from the archive.
+window.addEventListener('popstate', () => {
+  const day = dayFromURL();
+  if (day === null && window.location.hash) return; // an in-page anchor such as #board
+  openDay(day ?? today, { push: false });
+});
 
-for (const dlg of [helpDialog, statsDialog]) {
+const dialogs = [helpDialog, statsDialog, archiveDialog];
+for (const dlg of dialogs) {
   dlg.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) closeDialog(dlg);
     else if (e.target === dlg) closeDialog(dlg); // click on the backdrop
   });
 }
-for (const dlg of [helpDialog, statsDialog]) {
+for (const dlg of dialogs) {
   // Escape closes with the same animation as the close button.
   dlg.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { e.preventDefault(); closeDialog(dlg); }
@@ -593,6 +768,9 @@ window.addEventListener('resize', () => {
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 if (document.fonts?.ready) document.fonts.ready.then(fitTiles);
+
+// A link to today's (or a future) puzzle number just opens today's puzzle.
+if (dayFromURL() !== null && !isArchive()) history.replaceState(null, '', window.location.pathname + window.location.search);
 
 initMotion();
 renderLevelsList();
@@ -613,4 +791,5 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
 // Exposed for automated tests only.
 window.__borderlines = {
   get game() { return game; }, get puzzle() { return puzzle; }, get stats() { return stats; }, get busy() { return busy; },
+  get today() { return today; }, get viewing() { return viewing; },
 };
