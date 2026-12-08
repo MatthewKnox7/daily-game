@@ -503,6 +503,19 @@ export default [
     no: {},
   },
   {
+    // Islands in the Mediterranean or one of its arms (Aegean, Adriatic, Ionian, Tyrrhenian...).
+    // The Sea of Marmara is usually treated separately, so its islands are arguable.
+    id: 'med-islands', title: 'Mediterranean islands', kind: 'set', level: 1, types: ['island'],
+    closed: true,
+    members: ['Sicily', 'Sardinia', 'Cyprus', 'Corsica', 'Crete', 'Euboea', 'Majorca', 'Mallorca', 'Menorca', 'Minorca',
+      'Ibiza', 'Formentera', 'Cabrera', 'Dragonera', 'Lesbos', 'Rhodes', 'Chios', 'Kefalonia', 'Cephalonia', 'Corfu',
+      'Zakynthos', 'Lefkada', 'Naxos', 'Santorini', 'Mykonos', 'Paros', 'Samos', 'Kos', 'Lemnos', 'Thasos', 'Patmos',
+      'Malta', 'Gozo', 'Comino', 'Djerba', 'Elba', 'Capri', 'Ischia', 'Procida', 'Giglio', 'Lampedusa', 'Pantelleria',
+      'Stromboli', 'Vulcano', 'Lipari', 'Krk', 'Hvar', 'Brač', 'Korčula', 'Mljet', 'Cres'],
+    maybe: ['Marmara'],
+    no: {},
+  },
+  {
     id: 'balearics', title: 'Balearic Islands', kind: 'set', level: 2, types: ['island'],
     closed: true,
     members: ['Majorca', 'Mallorca', 'Menorca', 'Minorca', 'Ibiza', 'Formentera', 'Cabrera', 'Dragonera'],
@@ -702,7 +715,7 @@ export default [
     id: 'ranges-asia', title: 'Asian mountain ranges', kind: 'set', level: 1, types: ['range'],
     closed: true,
     members: ['Himalayas', 'Karakoram', 'Hindu Kush', 'Pamirs', 'Tian Shan', 'Altai', 'Kunlun', 'Zagros', 'Alborz',
-      'Taurus', 'Western Ghats', 'Eastern Ghats', 'Hengduan', 'Qinling', 'Annamite', 'Japanese Alps', 'Sayan',
+      'Taurus', 'Western Ghats', 'Eastern Ghats', 'Hengduan', 'Qinling', 'Annamite', 'Japanese Alps', 'Sierra Madre', 'Sayan',
       'Verkhoyansk', 'Stanovoy', 'Hijaz', 'Pontic', 'Kopet Dag', 'Sulaiman', 'Vindhya', 'Aravalli'],
     maybe: ['Urals', 'Caucasus'],
     no: {},
@@ -1072,6 +1085,13 @@ export default [
     id: 'former-yugoslavia', title: 'Once part of Yugoslavia', kind: 'country', level: 2,
     test: inList('SVN', 'HRV', 'BIH', 'SRB', 'MNE', 'MKD'),
     maybeIso: ['UNK'],
+  },
+  {
+    id: 'island-nations', title: 'Countries made up entirely of islands', kind: 'country', level: 1,
+    test: inList('ATG', 'BHS', 'BRB', 'CPV', 'COM', 'CUB', 'CYP', 'DMA', 'DOM', 'FJI', 'GRD', 'HTI', 'ISL', 'IDN', 'IRL',
+      'JAM', 'JPN', 'KIR', 'MDG', 'MDV', 'MLT', 'MHL', 'MUS', 'FSM', 'NRU', 'NZL', 'PLW', 'PNG', 'PHL', 'KNA', 'LCA', 'VCT',
+      'WSM', 'STP', 'SYC', 'SGP', 'SLB', 'LKA', 'TLS', 'TON', 'TTO', 'TUV', 'GBR', 'VUT', 'BHR', 'TWN'),
+    maybeIso: ['BRN'], // all on Borneo, but rarely listed as an island country
   },
   {
     id: 'oceania-islands', title: 'Island nations of Oceania', kind: 'country', level: 1,

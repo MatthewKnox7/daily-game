@@ -288,7 +288,6 @@ async function doSubmit() {
     busy = false;
     render({ revealIndex: result.group });
     toast(`${LEVELS[g.level - 1].name}: ${g.title}`, 1600);
-    els.toast.setAttribute('aria-hidden', 'false');
     focusAfterChange();
     if (game.status === 'won') await finish();
   } else {
@@ -318,13 +317,13 @@ async function revealRemaining() {
   busy = false;
 }
 
+// Re-rendering removes the solved tiles and disables Submit, which can strand
+// keyboard focus on <body> or a disabled button. Move it to the first tile then.
 function focusAfterChange() {
+  const active = document.activeElement;
+  const stranded = !active || active === document.body || (active === els.submit && els.submit.disabled);
   const first = els.grid.querySelector('.tile');
-  if (first && document.activeElement === document.body) first.focus({ preventScroll: true });
-  if (!els.grid.contains(document.activeElement) && first && document.activeElement?.closest('.grid, .controls') == null) {
-    // keep focus where the user is (often the Submit button)
-  }
-  if (els.submit.disabled && document.activeElement === els.submit && first) first.focus({ preventScroll: true });
+  if (stranded && first) first.focus({ preventScroll: true });
 }
 
 async function finish() {

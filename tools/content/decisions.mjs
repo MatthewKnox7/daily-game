@@ -99,6 +99,13 @@ const D = {
 
 // Later answers, merged into the table above (a category may appear more than once here).
 const MORE = [
+  ['union-jack', { no: ['New Brunswick', 'Nunavut', 'Alberta', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Yukon'] }], // their flags carry no Union Jack
+  ['regions-spain', { no: ['Sicily', 'Corsica'] }], // regions of Italy and France
+  ['regions-italy', { no: ['Corsica'] }], // French since 1768, though Genoese before
+  ['historic-regions', { no: ['Sicily', 'Corsica'] }],
+  ['volcanoes', { no: ['Carstensz', 'Puncak Jaya'] }], // limestone
+  ['highest-peaks', { no: ['Licancabur', 'Tupungato', 'Baker'] }],
+  ['peaks-people', { no: ['Licancabur', 'Tupungato'] }],
   ['highest-peaks', { no: ['Cader Idris', 'Tryfan', 'Ben Lomond'] }],
   ['peaks-people', { no: ['Tryfan', 'Ben Lomond', 'Rysy'], maybe: ['Cader Idris'] }], // the chair of Idris, a legendary giant
   ['highest-peaks', { no: ['Alpamayo', 'Cerro Torre', 'Helvellyn', 'Skiddaw', 'Ben Macdui', 'Pen y Fan', 'Cotopaxi', 'Illimani',

@@ -123,5 +123,11 @@ add([], 'Afghanistan', 'Nanga Parbat', 'Broad Peak', 'Gasherbrum', 'Veneto', 'Li
 add([], 'Tanzania', 'Karisimbi', 'Ras Dashen', 'Tugela', 'Murchison', 'Kalambo', 'Augrabies');
 add([], 'Cameroon', 'Central African Republic', 'Emi Koussi', 'Mulanje', 'Jebel Marra', 'Virunga', 'Aberdare', 'Ethiopian Highlands', 'Tryfan', 'Ben Lomond', 'Elbert', 'Hood', 'Wilhelm', 'Tweed', 'Exe', 'Ural', 'Pechora', 'Neman', 'Narva', 'Torne', 'Kemijoki', 'Altai', 'Sayan', 'Verkhoyansk', 'Stanovoy');
 add([], 'Bali', 'Flores', 'Banda', 'Lombok', 'Komodo', 'Sulawesi', 'Sumba', 'Great Britain', 'Ellesmere', 'Cretan', 'Alboran', 'Thracian', 'Crimea', 'Kamchatka', 'Yucatán', 'Jutland', 'Karakum', 'Kyzylkum', 'Lanai', 'Niihau', 'Kahoolawe');
+add([], 'Carstensz', 'Chihuahuan', 'Yosemite', 'Terek', 'Moskva', 'Kolyma', 'Northern Dvina', 'Türkiye', 'Oregon', 'Vermont', 'Montana', 'Idaho', 'Luzon', 'Cebu', 'Leyte', 'Negros', 'Sibuyan', 'Camotes', 'Hebrides', 'Andaman', 'Coll', 'Eigg', 'Hydra', 'Paros', 'Milos', 'Zakynthos', 'Hamburg', 'Bremen', 'Lübeck', 'Rostock', 'Saxony-Anhalt', 'Rhineland-Palatinate', 'Baden-Württemberg', 'Hesse', 'Tallinn', 'Dublin', 'Duisburg', 'Speyer', 'Worms', 'Cotopaxi', 'Illimani', 'El Misti', 'Alpamayo', 'Musala', 'Fitz Roy', 'Pico Bolívar', 'Ucayali', 'Marañón', 'Putumayo', 'Pilcomayo', 'Palawan', 'Samar', 'Mindanao', 'Bohol', 'Seram', 'Halmahera', 'Madura', 'Nias', 'Ambon', 'Nauru', 'Micronesia', 'Papua New Guinea', 'Sinai', 'Gallipoli', 'Kola', 'Absheron', 'Bahamas', 'Ivory Coast', 'Liberia', 'Sierra Leone');
+add(['endonym'], 'Shqipëria', 'Hrvatska', 'Magyarország', 'Eesti', 'Sakartvelo', 'Hayastan', 'Hellas', 'Nippon', 'Deutschland', 'Italia', 'Nederland', 'Türkiye');
+add([], 'Dom', 'Panay', 'Mindoro');
+add([], 'Corsica');
+add([], 'Campania', 'Calabria', 'Lazio', 'Lipari', 'Djerba', 'Gozo', 'New Brunswick', 'Nunavut', 'Toronto', 'Yellowknife', 'Iqaluit', 'Formosa', 'Gold Coast', 'Upper Volta', 'Nyasaland');
 
 export default T;
+add(['territory'], 'Falkland Islands', 'Cayman Islands');
